@@ -193,7 +193,9 @@ riders and connected components.
 - [ ] Clone, run the app, run `pytest`
 - [ ] Read `greedy.py`, `min_cost_flow.py` and `routing.py` until you can explain every line
 - [ ] Work the existing 2-driver / 3-rider test (`tests/test_matchers.py::two_by_three`) by hand and check the expected answer
-- [ ] Run `greedy_trap` with each algorithm in the app; screenshot the difference (or use `docs/screenshots/greedy_trap_compare.png`)
+- [ ] Open `data/scenarios/greedy_trap.json` and `scripts/make_greedy_trap.py`. Draw the trap on paper and explain why greedy loses a rider
+- [ ] Run `greedy_trap` with all three algorithms in the app; screenshot the difference (or use `docs/screenshots/greedy_trap_compare.png`)
+- [ ] Run the capacity tests (`pytest tests/test_matchers.py -k "seats or capacity"`) and explain why no driver can get more riders than seats in the flow model
 - [ ] Run `normal` and note "repair rounds / pairs removed" for each algorithm (Compare tab)
 - [ ] **Your one real change (a):** add a SECOND hand-worked min-cost flow test with a different small B (e.g. 2–3 drivers, 3–4 riders), answer worked out by hand in a comment
 - [ ] **Your one real change (b):** write `docs/greedy_trap_walkthrough.md`: the four detours, what greedy picks and why, what flow picks and why. Open one PR with both.
@@ -209,7 +211,7 @@ riders and connected components.
 | Why integer costs? | NetworkX's min-cost flow is only exact with integers, so detours are stored in seconds. |
 | When is greedy as good as flow? | When there are plenty of seats and riders don't compete for the same driver. It loses when seats are scarce or a rider has only one option (`greedy_trap`). |
 | What if a driver's full trip is too long? | Iterative repair: remove the one pair whose removal saves that driver the most time, rerun the same matcher, and repeat until every car's whole trip passes. |
-| Is the repaired result optimal? | No, see the gotchas below. Repair is a heuristic. |
+| Is the repaired result optimal? | Flow is optimal on the reduced B it ends with. The team plan says "optimal among routes that are actually feasible"; say "on the reduced B" instead, because repair is a heuristic and never puts a removed pair back (gotchas 2–3). |
 
 ---
 
@@ -244,9 +246,11 @@ riders and connected components.
 <!-- role5-checklist-start -->
 - [ ] Clone, run the app, run `pytest`
 - [ ] Read `stable.py`, `stability_check.py`, `constricted.py` and `cost_sharing.py` until you can explain every line
+- [ ] Run Gale–Shapley by hand on `tiny` (3 drivers, 5 riders) and check it matches the app (Stable)
+- [ ] Run `normal` and record the blocking pairs for greedy, flow and stable (Compare tab)
 - [ ] **Your one real change (a):** add a hand-solved Gale–Shapley test on a small case you design (2–3 drivers, 3–5 riders): write both sides' preference lists and every proposal/rejection round in a comment, then assert `stable.match` gives your answer
 - [ ] **Your one real change (b):** write `docs/constricted_set_scarce.md`: run `scarce`, open the Compatibility graph tab, record S, N(S), |S| and seats(N(S)), and explain why some riders can't be served whatever algorithm we use (screenshot welcome)
-- [ ] **Your one real change (c):** add a hand-worked test for `whole_trip_blocking_pairs` on a case different from the existing one (e.g. a full driver who would swap a less-preferred rider), with the reasoning in a comment
+- [ ] *Optional extra (not in the team plan):* add a hand-worked test for `whole_trip_blocking_pairs` on a case different from the existing one (e.g. a full driver who would swap a less-preferred rider), with the reasoning in a comment
 - [ ] Check cost sharing on `normal`: every matched rider pays less than driving alone? (Compare tab, "Riders paying less than driving alone")
 - [ ] Slides: (1) Gale–Shapley and blocking pairs; (2) constricted sets (why some riders can't be served); (3) incentives: cost sharing, and greedy vs optimal
 - [ ] Report: the CECS 427 part of Network Perspective, and Evaluation (with Pavan)
@@ -290,7 +294,7 @@ The built app in `frontend/dist` is committed and served by FastAPI at `/`.
 - [ ] Clone, run the app (`uvicorn app.main:app`), click every control in every tab
 - [ ] Install Node 20+ (nodejs.org), then `cd frontend && npm install && npm run dev` (keep uvicorn running; dev server on http://localhost:5173)
 - [ ] Post any bug as a GitHub issue with a screenshot (or fix it: see below)
-- [ ] **Your one real change:** write `docs/demo_script.md`: exact clicks in order for ~3.5 min (suggested: tiny → greedy → flow → Compare tab → close a road → move the detour slider → Add yourself), what to say at each click, and a fallback if something breaks. Include any front-end fixes you make (run `npm run build` and commit `frontend/dist` with them). Open a PR.
+- [ ] **Your one real change:** write `docs/demo_script.md`: exact clicks in order for ~3.5 min (suggested: `tiny` → `greedy_trap` (greedy vs. flow) → `scarce` on the Compare tab → close a road → rush hour on → detour slider → Add yourself; use `scarce` and `greedy_trap` to show differences, because `normal` has plenty of seats and the algorithms look alike there), what to say at each click, and a fallback if something breaks. Include any front-end fixes you make (run `npm run build` and commit `frontend/dist` with them). Open a PR.
 - [ ] Rehearse the demo twice with a timer; screen-record one clean run as a backup
 - [ ] Slides: one title slide; your slot is the live demo (~3.5 min)
 - [ ] Report: front-end half of Implementation, and the screenshots for Testing and Results
@@ -340,7 +344,7 @@ The built app in `frontend/dist` is committed and served by FastAPI at `/`.
 | Question | Short answer |
 |---|---|
 | How do you know the answers are right? | Unit tests on small graphs with hand-worked answers, plus Dijkstra checked against NetworkX on 100 random graphs. |
-| What do the results show? | On `normal`, flow serves 60/60 with the least detour (64.0 min). Stable serves 60/60 with 0 blocking pairs on repaired B but 113.3 min of detour. Greedy serves 59. On `scarce` all three fill all 28 seats. |
+| What do the results show? | On `normal`, flow serves 60/60 with the least detour (64.0 min). Stable serves 60/60 with 0 blocking pairs on repaired B but 113.3 min of detour. Greedy serves 59. On `scarce` all three fill all 28 seats. Rush hour cuts compatible pairs from 1,532 to 989. Quote numbers from `results/metrics.csv`. |
 | Why does the detour sweep level off? | From 14 minutes up, B stops growing (1,667 pairs): arrival deadlines, not the detour limit, decide who is compatible. |
 
 ---

@@ -130,9 +130,11 @@ Write your own words when you speak. If you change a number, re-check it in
 ### Slide 6.1: Title slide only
 * "RideLink: live demo"
 * The full click script is `docs/demo_script.md`, which Role 6 writes.
-* **Backup images if the demo breaks:**
+* Demo order from the team plan: `tiny` → `greedy_trap` (greedy vs. flow) → `scarce` on the Compare tab → close a road → rush hour on → detour slider → Add yourself.
+* **Backup images if the demo breaks**, in demo order:
   * `map_tiny_flow.png`
-  * `compare_normal.png`
+  * `greedy_trap_compare.png`
+  * `compare_scarce.png`
   * `map_road_closure.png`
   * `add_yourself.png`
 
