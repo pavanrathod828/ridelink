@@ -124,3 +124,4 @@ class MatchResult(BaseModel):
     metrics: dict
     costSharing: list[CostShareRow]
     blockingPairs: list[list[str]]  # [[driverId, riderId], ...]
+    closedRoadCoords: list[list[list[float]]] = Field(default_factory=list)  # for drawing closures
