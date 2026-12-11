@@ -159,6 +159,7 @@ The tests check, among other things:
 | pytest, httpx | Tests and the API test client | `requirements.txt` |
 | OSMnx | Downloading the map, once, in `scripts/build_map.py` only | `requirements-dev.txt` |
 | matplotlib | Charts in `scripts/run_scenarios.py` | `requirements-dev.txt` |
+| Playwright | `scripts/take_screenshots.py` (images in `docs/screenshots/`) | `requirements-dev.txt` |
 | React, Vite, React-Leaflet, Leaflet, react-force-graph-2d, Recharts, Axios, Overpass font | Front end | `frontend/package.json` |
 
 Built and tested with Python 3.11.5 (NetworkX 3.6, FastAPI 0.167, OSMnx 2.1) and Node 25.
@@ -233,7 +234,7 @@ app/
   pipeline.py          run_pipeline(scenario, algorithm, overrides) -> MatchResult
 frontend/              React source (src/) and the committed build (dist/)
 data/                  roads.json + scenarios/*.json
-scripts/               build_map.py, generate_scenario.py, make_greedy_trap.py, run_scenarios.py
+scripts/               build_map.py, generate_scenario.py, make_greedy_trap.py, run_scenarios.py, take_screenshots.py
 tests/                 pytest
 results/               metrics.csv, summary.md, detour_sweep.png, compare_normal.png
 docs/                  team tasks, plan, outlines, screenshots, notes added by each role
