@@ -7,7 +7,7 @@ import MapView from './MapView.jsx'
 const REASON = {
   no_compatible_driver: 'No driver can reach you within their detour and arrival limits.',
   seats_taken: 'Some drivers could take you, but their seats went to riders the matching served instead.',
-  dropped_by_route_check: 'A driver was matched to you, but their full route broke a detour or arrival limit.',
+  no_feasible_route: 'A driver could take you, but adding you made their whole trip break a detour or arrival limit, and no other car had room.',
 }
 
 export default function AddYourself({ scenario, requestBody, closedCoords }) {

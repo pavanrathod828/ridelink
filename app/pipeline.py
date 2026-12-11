@@ -28,7 +28,7 @@ from .graph_loader import DATA_DIR, apply_conditions, campus_node, get_road_grap
 from .matchers import greedy, min_cost_flow, stable
 from .metrics import compute_metrics
 from .models import MatchResult, Scenario, s_to_hhmm, hhmm_to_s
-from .routing import plan_routes
+from .routing import match_with_repair
 from .shortest_path import INF, TravelTimes
 from .stability_check import blocking_pairs
 
@@ -107,16 +107,17 @@ def run_algorithm(prep: Prepared, algorithm: str) -> MatchResult:
     sc, tt, B = prep.scenario, prep.tt, prep.B
     t0 = time.perf_counter()
 
-    # Stage 3: match.
-    raw = MATCHERS[algorithm](B, sc.drivers, sc.riders)
+    # Stages 3-4: match, check every full route, and if one fails remove that edge from B
+    # and rerun the same matcher, until every route passes (routing.match_with_repair).
+    rep = match_with_repair(MATCHERS[algorithm], B, sc.drivers, sc.riders, prep.node_of, tt, prep.campus,
+                            prep.max_detour_override)
+    final, plans = rep.matching, rep.plans
     match_ms = (time.perf_counter() - t0) * 1000
 
+    # Blocking pairs of the FINAL matching, judged on the reduced B (pairs whose shared
+    # trip was proven infeasible are no longer edges, so they cannot block).
     seats = {d.id: d.seats for d in sc.drivers}
-    n_blocking, blocking = blocking_pairs(B, raw, seats)
-
-    # Stage 4: routes + full-route check (may drop riders).
-    final, plans, dropped = plan_routes(raw, sc.drivers, sc.riders, prep.node_of, tt, prep.campus,
-                                        prep.max_detour_override)
+    n_blocking, blocking = blocking_pairs(rep.B, final, seats)
 
     # Solo miles for everyone (fastest path to campus), for cost sharing and miles saved.
     solo_miles = {}
@@ -156,22 +157,22 @@ def run_algorithm(prep: Prepared, algorithm: str) -> MatchResult:
 
     # Why is each unmatched rider unmatched?
     matched = {r for rs in final.values() for r in rs}
-    dropped_set = set(dropped)
+    lost_an_edge = {r for _, r in rep.removed_edges}
     unmatched = []
     for r in sc.riders:
         if r.id in matched:
             continue
         if B.degree(r.id) == 0:
-            reason = "no_compatible_driver"
-        elif r.id in dropped_set:
-            reason = "dropped_by_route_check"
+            reason = "no_compatible_driver"  # nobody was compatible even before repair
+        elif r.id in lost_an_edge:
+            reason = "no_feasible_route"  # repair removed at least one of r's pairs, and r ended unmatched
         else:
             reason = "seats_taken"
         unmatched.append({"riderId": r.id, "reason": reason})
 
     metrics = compute_metrics(
         n_riders=len(sc.riders), seats_total=sum(seats.values()), final=final, route_rows=route_rows,
-        blocking_count=n_blocking, dropped=dropped, matched_before=sum(len(v) for v in raw.values()),
+        blocking_count=n_blocking, repair=rep,
         bstats=prep.bstats, runtime_ms=prep.prep_ms + (time.perf_counter() - t0) * 1000,
         match_ms=match_ms, dijkstra_runs=tt.runs,
     )
@@ -179,7 +180,7 @@ def run_algorithm(prep: Prepared, algorithm: str) -> MatchResult:
 
     return MatchResult(
         scenario=sc.name, algorithm=algorithm, assignments=final, routes=routes, unmatched=unmatched,
-        metrics=metrics, costSharing=cost_rows, blockingPairs=blocking,
+        metrics=metrics, costSharing=cost_rows, blockingPairs=blocking, removedEdges=rep.removed_edges,
     )
 
 

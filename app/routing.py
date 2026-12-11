@@ -1,4 +1,4 @@
-"""Build each driver's route and check that the WHOLE trip still works.
+"""Build each driver's route, and repair the matching until every WHOLE trip works.
 
 Why this step exists
 --------------------
@@ -13,16 +13,24 @@ each pair was fine on its own. So after matching we check the full route.
      * total detour = route time - t(home, campus) <= driver's max detour
      * arrival at campus = departAfter + route time <= driver's arriveBy and
        every rider's arriveBy (everyone in the car arrives together)
-3. Repair: if a check fails, remove the rider whose removal saves the most time,
-   mark them "dropped_by_route_check", and check again.
-This applies to every algorithm.
+3. Iterative repair (same for greedy, flow and stable):
+     a. run the matcher on B;
+     b. for every driver whose full route fails a check, find the ONE rider whose
+        removal saves the most time and delete that (driver, rider) EDGE from B;
+     c. rerun the same matcher on the reduced B, and repeat until every route passes.
+   Each round deletes at least one edge, so the loop always ends. The final matching
+   is a genuine output of the matcher on the reduced B, so its guarantees (flow: most
+   riders on that B; stable: no blocking pair in that B) still hold.
 
-Complexity: O(k! * k) per driver, tiny because k <= 4.
+Complexity: one matcher run per repair round, plus O(k! * k) per driver to plan routes (k <= 4).
 """
 
 from __future__ import annotations
 
+from dataclasses import dataclass, field
 from itertools import permutations
+
+import networkx as nx
 
 from .models import hhmm_to_s
 from .shortest_path import INF, TravelTimes
@@ -52,6 +60,8 @@ def best_order(tt: TravelTimes, home, rider_ids: list[str], node_of: dict, campu
 def route_is_feasible(driver, riders_by_id: dict, order: list[str], time_s: float, solo_s: float,
                       max_detour_s: float) -> bool:
     """The two full-route checks: total detour and everyone's arrival deadline."""
+    if not order:
+        return True  # a driver alone is never "repaired": nobody to remove
     if time_s == INF:
         return False
     if time_s - solo_s > max_detour_s + 1e-6:
@@ -61,34 +71,63 @@ def route_is_feasible(driver, riders_by_id: dict, order: list[str], time_s: floa
     return arrival <= deadline + 1e-6
 
 
-def plan_routes(matching: dict, drivers, riders, node_of: dict, tt: TravelTimes, campus,
-                max_detour_override: float | None = None) -> tuple[dict, dict, list[str]]:
-    """Order pickups for every driver and repair infeasible routes.
+@dataclass
+class RepairResult:
+    matching: dict  # final {driverId: [riderIds]}, every route feasible
+    plans: dict  # {driverId: (pickup order, route time in seconds)}
+    B: nx.Graph  # B after the removed edges are gone
+    removed_edges: list = field(default_factory=list)  # [[driverId, riderId], ...] in removal order
+    iterations: int = 0  # repair rounds (matcher reruns)
+    first_matching: dict = field(default_factory=dict)  # the matcher's output on the original B
 
-    Returns (final matching, {driverId: (order, time_s)}, dropped rider ids).
-    """
-    riders_by_id = {r.id: r for r in riders}
-    final, plans, dropped = {}, {}, []
 
+def plan_routes(matching: dict, drivers, riders_by_id: dict, node_of: dict, tt: TravelTimes, campus,
+                max_detour_override: float | None = None) -> tuple[dict, list]:
+    """Fastest pickup order for every driver; also list the drivers whose route fails a check.
+    Returns ({driverId: (order, time_s)}, [(driver, order, time_s, max_detour_s), ...broken])."""
+    plans, broken = {}, []
     for d in drivers:
         home = node_of[d.id]
-        solo = tt.to_campus(home)
-        max_detour_s = 60 * (d.maxDetourMin if max_detour_override is None else max_detour_override)
-        current = list(matching.get(d.id, []))
-
-        order, time_s = best_order(tt, home, current, node_of, campus)
-        while current and not route_is_feasible(d, riders_by_id, order, time_s, solo, max_detour_s):
-            # Remove the rider whose removal gives the fastest remaining route.
-            options = []
-            for r in sorted(current):
-                rest = [x for x in current if x != r]
-                rest_order, rest_time = best_order(tt, home, rest, node_of, campus)
-                options.append((rest_time, r, rest_order))
-            rest_time, r_drop, rest_order = min(options)
-            current.remove(r_drop)
-            dropped.append(r_drop)
-            order, time_s = rest_order, rest_time
-
-        final[d.id] = sorted(current)
+        order, time_s = best_order(tt, home, matching.get(d.id, []), node_of, campus)
         plans[d.id] = (order, time_s)
-    return final, plans, sorted(dropped)
+        max_detour_s = 60 * (d.maxDetourMin if max_detour_override is None else max_detour_override)
+        if not route_is_feasible(d, riders_by_id, order, time_s, tt.to_campus(home), max_detour_s):
+            broken.append((d, order, time_s))
+    return plans, broken
+
+
+def edge_to_remove(d, order: list[str], time_s: float, node_of: dict, tt: TravelTimes, campus) -> str:
+    """The rider of d whose removal saves the most time (ties: smallest rider id)."""
+    best_r, best_saving = None, -INF
+    for r in sorted(order):
+        rest = [x for x in order if x != r]
+        _, rest_time = best_order(tt, node_of[d.id], rest, node_of, campus)
+        saving = time_s - rest_time
+        if saving > best_saving:
+            best_r, best_saving = r, saving
+    return best_r
+
+
+def match_with_repair(match_fn, B: nx.Graph, drivers, riders, node_of: dict, tt: TravelTimes, campus,
+                      max_detour_override: float | None = None) -> RepairResult:
+    """Run `match_fn` and repair B until every driver's full route passes both checks."""
+    riders_by_id = {r.id: r for r in riders}
+    B_work = B.copy()  # never modify the caller's B
+    removed: list[list[str]] = []
+    iterations = 0
+    first = None
+
+    while True:
+        matching = match_fn(B_work, drivers, riders)
+        if first is None:
+            first = matching
+        plans, broken = plan_routes(matching, drivers, riders_by_id, node_of, tt, campus, max_detour_override)
+        if not broken:
+            return RepairResult(matching, plans, B_work, removed, iterations, first)
+
+        # One edge per broken driver: the rider whose removal saves that driver the most time.
+        for d, order, time_s in broken:
+            r = edge_to_remove(d, order, time_s, node_of, tt, campus)
+            B_work.remove_edge(d.id, r)
+            removed.append([d.id, r])
+        iterations += 1

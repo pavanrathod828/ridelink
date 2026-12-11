@@ -10,10 +10,13 @@ from app.cost_sharing import share_costs
 from app.graph_loader import apply_conditions, get_road_graph
 from app.models import hhmm_to_s
 from app.pipeline import compare, load_scenario, prepare
-from app.routing import plan_routes
+from app.matchers import greedy, min_cost_flow, stable
+from app.routing import best_order, match_with_repair, plan_routes
 from app.scenario_gen import generate
 from app.shortest_path import TravelTimes
 from tests.helpers import bipartite, driver, rider, road
+
+ALL_MATCHERS = {"greedy": greedy.match, "flow": min_cost_flow.match, "stable": stable.match}
 
 
 # ------------------------------------------------------------- B respects both rules
@@ -34,35 +37,72 @@ def test_every_b_edge_satisfies_detour_and_arrival_rules():
 
 
 # ------------------------------------------------------------- route repair
-def test_route_repair_drops_a_rider_when_the_full_trip_is_too_long():
-    # H = driver home, C = campus, A and B = rider pickups (seconds):
-    #   H->C 600 (solo)
-    #   H->A 300, A->C 600  -> detour(A) = 300 + 600 - 600 = 300 s = 5 min   OK alone
-    #   H->B 300, B->C 600  -> detour(B) = 5 min                              OK alone
-    #   A<->B 400           -> H-A-B-C = 300 + 400 + 600 = 1300 s, detour 700 s = 11.7 min > 10
-    G = road({("H", "C"): 600, ("H", "A"): 300, ("A", "C"): 600, ("H", "B"): 300,
-              ("B", "C"): 600, ("A", "B"): 400, ("B", "A"): 400})
+# Hand-made road graph (seconds). H = D1's home, K = D2's home, C = campus, A and B = pickups.
+#   H->C 600 (D1 solo)   H->A 300, A->C 600 -> detour(D1, A) = 300 s = 5 min   OK alone
+#                        H->B 300, B->C 600 -> detour(D1, B) = 5 min            OK alone
+#   A<->B 400            H-A-B-C = 1300 s  -> detour 700 s = 11.7 min > 10: D1 cannot take both
+#   K->C 600, K->A 300   detour(D2, A) = 5 min; D2 can only reach B through A (11.7 min): no edge
+REPAIR_ROADS = {("H", "C"): 600, ("H", "A"): 300, ("A", "C"): 600, ("H", "B"): 300, ("B", "C"): 600,
+                ("A", "B"): 400, ("B", "A"): 400, ("K", "C"): 600, ("K", "A"): 300}
+
+
+def repair_setup(with_d2=True):
+    G = road(REPAIR_ROADS)
+    node_of = {"D1": "H", "D2": "K", "RA": "A", "RB": "B"}
+    tt = TravelTimes(G, node_of.values(), "C")
+    drivers = [driver("D1", seats=2, depart="07:00")] + ([driver("D2", seats=1, depart="07:10")] if with_d2 else [])
+    riders = [rider("RA"), rider("RB")]
+    B = build_compatibility_graph(drivers, riders, node_of, tt)
+    return B, drivers, riders, node_of, tt
+
+
+def test_repair_setup_is_pairwise_feasible_but_jointly_not():
+    B, *_ = repair_setup()
+    assert set(map(frozenset, B.edges)) == {frozenset(e) for e in [("D1", "RA"), ("D1", "RB"), ("D2", "RA")]}
+
+
+def test_greedy_repair_removes_one_edge_and_rematches():
+    B, drivers, riders, node_of, tt = repair_setup()
+    rep = match_with_repair(greedy.match, B, drivers, riders, node_of, tt, "C")
+    # Round 1: greedy gives D1 both riders (all detours tie at 5 min; ids break ties) -> D1's trip is too long.
+    assert rep.first_matching == {"D1": ["RA", "RB"], "D2": []}
+    # Removing either rider saves 400 s; the tie goes to RA, so edge (D1, RA) is deleted from B.
+    assert rep.removed_edges == [["D1", "RA"]] and rep.iterations == 1
+    # Round 2 on the reduced B: RA rides with D2 instead. Nobody loses a ride.
+    assert rep.matching == {"D1": ["RB"], "D2": ["RA"]}
+    assert not rep.B.has_edge("D1", "RA") and B.has_edge("D1", "RA")  # the caller's B is untouched
+
+
+@pytest.mark.parametrize("alg", ["greedy", "flow", "stable"])
+def test_every_matcher_ends_with_feasible_routes(alg):
+    B, drivers, riders, node_of, tt = repair_setup()
+    rep = match_with_repair(ALL_MATCHERS[alg], B, drivers, riders, node_of, tt, "C")
+    assert sum(len(v) for v in rep.matching.values()) == 2
+    _, broken = plan_routes(rep.matching, drivers, {r.id: r for r in riders}, node_of, tt, "C")
+    assert broken == []
+
+
+def test_repair_leaves_a_rider_with_no_feasible_route():
+    # Only D1: after (D1, RA) is removed, RA has no edge left and ends unmatched.
+    B, drivers, riders, node_of, tt = repair_setup(with_d2=False)
+    rep = match_with_repair(greedy.match, B, drivers, riders, node_of, tt, "C")
+    assert rep.matching == {"D1": ["RB"]} and rep.removed_edges == [["D1", "RA"]]
+    assert rep.B.degree("RA") == 0
+
+
+def test_repair_enforces_arrival_deadline_of_the_whole_trip():
+    # The detour limit is generous (60 min), so only the deadline can fail. D1 leaves at 08:00 and
+    # RB must arrive by 08:20: RB alone takes 900 s -> 08:15 (OK), but picking up both riders
+    # takes 1300 s -> 08:21:40 (too late for RB).
+    G = road(REPAIR_ROADS)
     node_of = {"D1": "H", "RA": "A", "RB": "B"}
     tt = TravelTimes(G, node_of.values(), "C")
-    d = driver("D1", seats=2, max_detour=10)
-    ra, rb = rider("RA"), rider("RB")
-    assert tt.detour("H", "A") == pytest.approx(300) and tt.detour("H", "B") == pytest.approx(300)
-
-    final, plans, dropped = plan_routes({"D1": ["RA", "RB"]}, [d], [ra, rb], node_of, tt, "C")
-    assert len(dropped) == 1
-    assert len(final["D1"]) == 1
-    order, time_s = plans["D1"]
-    assert time_s - 600 <= 600  # the repaired route is within 10 minutes of detour
-
-
-def test_route_check_also_enforces_arrival_deadline():
-    G = road({("H", "C"): 600, ("H", "A"): 300, ("A", "C"): 600})
-    node_of = {"D1": "H", "RA": "A"}
-    tt = TravelTimes(G, node_of.values(), "C")
-    d = driver("D1", seats=1, depart="08:00", arrive="09:00", max_detour=10)
-    late = rider("RA", arrive="08:10")  # route takes 15 min -> arrives 08:15, too late
-    final, _, dropped = plan_routes({"D1": ["RA"]}, [d], [late], node_of, tt, "C")
-    assert final["D1"] == [] and dropped == ["RA"]
+    drivers = [driver("D1", seats=2, depart="08:00", arrive="09:00", max_detour=60)]
+    riders = [rider("RA"), rider("RB", arrive="08:20")]
+    B = build_compatibility_graph(drivers, riders, node_of, tt)
+    assert B.number_of_edges() == 2  # both pairs fine on their own
+    rep = match_with_repair(greedy.match, B, drivers, riders, node_of, tt, "C")
+    assert len(rep.removed_edges) == 1 and len(rep.matching["D1"]) == 1
 
 
 def test_best_pickup_order_is_fastest():
@@ -70,9 +110,25 @@ def test_best_pickup_order_is_fastest():
               ("H", "B"): 100, ("B", "A"): 500, ("A", "C"): 500, ("H", "C"): 250})
     node_of = {"D1": "H", "RA": "A", "RB": "B"}
     tt = TravelTimes(G, node_of.values(), "C")
-    _, plans, _ = plan_routes({"D1": ["RA", "RB"]}, [driver("D1", seats=2, max_detour=60)],
-                              [rider("RA"), rider("RB")], node_of, tt, "C")
-    assert plans["D1"][0] == ["RA", "RB"]  # H-A-B-C = 300 beats H-B-A-C = 1100
+    assert best_order(tt, "H", ["RB", "RA"], node_of, "C") == (["RA", "RB"], 300)  # H-A-B-C beats H-B-A-C
+
+
+@pytest.mark.parametrize("name", ["tiny", "normal", "scarce", "clustered", "spread", "greedy_trap"])
+def test_final_routes_all_feasible_and_reasons_consistent(name):
+    sc = load_scenario(name)
+    prep = prepare(sc)
+    riders_by_id = {r.id: r for r in sc.riders}
+    for alg, res in compare(sc).items():
+        _, broken = plan_routes(res.assignments, sc.drivers, riders_by_id, prep.node_of, prep.tt, prep.campus)
+        assert broken == [], (name, alg)
+        lost = {r for _, r in res.removedEdges}
+        for u in res.unmatched:
+            if u.reason == "no_compatible_driver":
+                assert prep.B.degree(u.riderId) == 0
+            elif u.reason == "no_feasible_route":
+                assert u.riderId in lost
+            else:
+                assert u.riderId not in lost and prep.B.degree(u.riderId) > 0
 
 
 # ------------------------------------------------------------- constricted sets

@@ -47,7 +47,7 @@ def test_match_by_name(client, alg):
     assert res["algorithm"] == alg
     assert {"assignments", "routes", "unmatched", "metrics", "costSharing", "blockingPairs"} <= res.keys()
     for u in res["unmatched"]:
-        assert u["reason"] in {"no_compatible_driver", "seats_taken", "dropped_by_route_check"}
+        assert u["reason"] in {"no_compatible_driver", "seats_taken", "no_feasible_route"}
     for route in res["routes"]:
         assert len(route["polyline"]) >= 2
 

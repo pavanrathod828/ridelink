@@ -24,8 +24,9 @@ const ROWS = [
   ['carTripsRemoved', 'Car trips removed', 'max'],
   ['milesSaved', 'Miles saved', 'max'],
   ['blockingPairs', 'Blocking pairs', 'min'],
-  ['matchedBeforeRouteCheck', 'Matched before route check', null],
-  ['droppedByRouteCheck', 'Dropped by route check', 'min'],
+  ['matchedBeforeRepair', 'Matched before route repair', null],
+  ['repairIterations', 'Route repair rounds', 'min'],
+  ['edgesRemovedByRepair', 'Pairs removed by route repair', 'min'],
   ['ridersSavingMoney', 'Riders paying less than driving alone', null],
   ['runtimeMs', 'Runtime (ms)', null],
 ]
@@ -39,7 +40,7 @@ export default function CompareView({ comparison }) {
       <h2>Same drivers, same riders, three algorithms</h2>
       <p className="note">
         Compatible pairs: {m.flow.bPairs}. Riders with no compatible driver: {m.flow.degree0Riders}.
-        Blocking pairs are counted on each matcher's output, before the route check.
+        Each matching is repaired until every car's whole trip is feasible; blocking pairs are counted on that final matching.
       </p>
 
       <div className="charts">

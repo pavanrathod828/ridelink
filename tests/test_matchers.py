@@ -118,3 +118,19 @@ def test_flow_serves_at_least_as_many_as_others_before_route_check():
         sc = prep.scenario
         sizes = {alg: sum(len(v) for v in fn(prep.B, sc.drivers, sc.riders).values()) for alg, fn in ALL.items()}
         assert sizes["flow"] >= sizes["greedy"] and sizes["flow"] >= sizes["stable"], (name, sizes)
+
+
+# ------------------------------------------------------------- after iterative route repair
+@pytest.mark.parametrize("name", ["tiny", "normal", "scarce", "clustered", "spread"])
+def test_stable_has_no_blocking_pairs_after_repair(name):
+    """Blocking pairs are counted on the FINAL matching, judged on the reduced B."""
+    res = compare(load_scenario(name))["stable"]
+    assert res.metrics["blockingPairs"] == 0 and res.blockingPairs == []
+
+
+@pytest.mark.parametrize("name", list_scenarios())
+def test_flow_serves_at_least_as_many_riders_after_repair(name):
+    res = compare(load_scenario(name))
+    flow = res["flow"].metrics["ridersMatched"]
+    assert flow >= res["greedy"].metrics["ridersMatched"], name
+    assert flow >= res["stable"].metrics["ridersMatched"], name

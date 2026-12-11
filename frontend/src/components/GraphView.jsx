@@ -20,13 +20,16 @@ export default function GraphView({ graph, result }) {
   const fgRef = useRef(null)
   const { width, height } = useSize(boxRef)
 
+  const sameRun = result && graph && result.scenario === graph.scenario
   const matched = useMemo(() => {
     const s = new Set()
-    if (result && graph && result.scenario === graph.scenario) {
-      Object.entries(result.assignments).forEach(([d, rs]) => rs.forEach((r) => s.add(`${d}|${r}`)))
-    }
+    if (sameRun) Object.entries(result.assignments).forEach(([d, rs]) => rs.forEach((r) => s.add(`${d}|${r}`)))
     return s
-  }, [result, graph])
+  }, [result, sameRun])
+  const removed = useMemo(
+    () => new Set(sameRun ? (result.removedEdges || []).map(([d, r]) => `${d}|${r}`) : []),
+    [result, sameRun],
+  )
 
   const data = useMemo(() => {
     if (!graph) return { nodes: [], links: [] }
@@ -46,9 +49,13 @@ export default function GraphView({ graph, result }) {
       }))
     return {
       nodes: [...column(drivers, -220), ...column(riders, 220)],
-      links: graph.edges.map((e) => ({ ...e, matched: matched.has(`${e.source}|${e.target}`) })),
+      links: graph.edges.map((e) => ({
+        ...e,
+        matched: matched.has(`${e.source}|${e.target}`),
+        removed: removed.has(`${e.source}|${e.target}`),
+      })),
     }
-  }, [graph, matched])
+  }, [graph, matched, removed])
 
   useEffect(() => {
     const t = setTimeout(() => fgRef.current?.zoomToFit(300, 30), 120)
@@ -69,8 +76,9 @@ export default function GraphView({ graph, result }) {
           graphData={data}
           cooldownTicks={0}
           enableNodeDrag={false}
-          linkColor={(l) => (l.matched ? '#18231f' : 'rgba(90,103,98,0.18)')}
-          linkWidth={(l) => (l.matched ? 3 : 0.6)}
+          linkColor={(l) => (l.matched ? '#18231f' : l.removed ? '#c8202f' : 'rgba(90,103,98,0.18)')}
+          linkWidth={(l) => (l.matched ? 3 : l.removed ? 2 : 0.6)}
+          linkLineDash={(l) => (l.removed ? [4, 3] : null)}
           linkLabel={(l) => `${l.source.id ?? l.source} – ${l.target.id ?? l.target}: detour ${l.detourMin} min`}
           nodeLabel={(n) => `${n.id} ${n.name} (${n.kind === 'driver' ? `${n.seats} seats, ` : ''}degree ${n.degree})`}
           nodeCanvasObject={(n, ctx, scale) => {
@@ -132,7 +140,7 @@ export default function GraphView({ graph, result }) {
         )}
 
         <h3>Key</h3>
-        <p className="note">Blue = driver, orange = rider, red = rider with no compatible driver, gold ring = in the constricted set. Thick line = matched by the last run. Hover a line to see its detour.</p>
+        <p className="note">Blue = driver, orange = rider, red = rider with no compatible driver, gold ring = in the constricted set. Thick line = matched by the last run. Dashed red = pair removed by route repair (fine alone, but the whole trip broke a limit). Hover a line to see its detour.</p>
       </div>
     </div>
   )

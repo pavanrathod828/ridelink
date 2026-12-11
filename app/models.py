@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field, field_validator
 CAMPUS_LATLON = [33.7838, -118.1141]  # CSULB
 
 Algorithm = Literal["greedy", "flow", "stable"]
-UnmatchedReason = Literal["no_compatible_driver", "seats_taken", "dropped_by_route_check"]
+UnmatchedReason = Literal["no_compatible_driver", "seats_taken", "no_feasible_route"]
 
 
 def hhmm_to_s(t: str) -> int:
@@ -118,10 +118,11 @@ class CostShareRow(BaseModel):
 class MatchResult(BaseModel):
     scenario: str
     algorithm: Algorithm
-    assignments: dict[str, list[str]]  # driverId -> riderIds (after the route check)
+    assignments: dict[str, list[str]]  # driverId -> riderIds (final, after route repair)
     routes: list[Route]
     unmatched: list[UnmatchedRider]
     metrics: dict
     costSharing: list[CostShareRow]
-    blockingPairs: list[list[str]]  # [[driverId, riderId], ...]
+    blockingPairs: list[list[str]]  # [[driverId, riderId], ...] on the final matching
+    removedEdges: list[list[str]] = Field(default_factory=list)  # B edges deleted by route repair
     closedRoadCoords: list[list[list[float]]] = Field(default_factory=list)  # for drawing closures

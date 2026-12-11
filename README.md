@@ -45,11 +45,20 @@ one driver can take several riders.
    * **Greedy:** fast, not optimal.
    * **Min-cost max-flow:** the most riders, then the least total detour.
    * **Stable:** many-to-one Gale–Shapley.
-4. **Routes + full-route check.** For each driver, try every pickup order (at most 4! = 24) and keep
-   the fastest. If the whole trip breaks the detour or arrival limit, drop the rider whose removal
-   saves the most time, and repeat.
+4. **Routes + iterative repair.** For each driver, try every pickup order (at most 4! = 24) and
+   keep the fastest. B checks pairs one at a time, so a car with several riders can still break
+   the detour or arrival limit on its whole trip. When that happens, the repair works like this
+   ([app/routing.py](app/routing.py)):
+   * For each broken car, delete from B the one (driver, rider) pair whose removal saves that
+     driver the most time.
+   * Rerun the same matcher on the reduced B.
+   * Repeat until every route passes.
 
-Then the app works out cost sharing, blocking pairs and metrics.
+   The final matching is a real output of the matcher on the reduced B, so flow still serves the
+   most riders on that B, and stable still has no blocking pair in it.
+
+Then the app works out cost sharing, blocking pairs (on the final matching, using the reduced B)
+and metrics.
 
 ## CECS 427 concepts used
 
@@ -96,7 +105,7 @@ npm run build        # rebuilds frontend/dist (commit it)
 ## How to test
 
 ```bash
-pytest                                  # 155 tests, about 12 s
+pytest                                  # 177 tests, about 20 s
 pip install -r requirements-dev.txt     # adds matplotlib (and OSMnx for rebuilding the map)
 python scripts/run_scenarios.py         # rewrites results/metrics.csv, summary.md and the charts
 ```
@@ -111,7 +120,9 @@ The tests check, among other things:
 * zero blocking pairs after Gale–Shapley
 * the blocking-pair checker on a hand-made unstable matching
 * seat capacity for every algorithm and scenario
-* route repair
+* iterative route repair: every final route is feasible
+* stable has 0 blocking pairs after repair on every generated scenario
+* flow serves at least as many riders as greedy and stable after repair
 * constricted sets
 * cost sharing
 * every API endpoint
@@ -212,45 +223,48 @@ tables are in [results/summary.md](results/summary.md).
 
 **`normal` (30 drivers, 90 seats, 60 riders, 1,532 compatible pairs):**
 
-| Algorithm | Riders matched | Total detour | Detour per rider | Blocking pairs | Dropped by route check | Miles saved |
+| Algorithm | Riders matched | Total detour | Detour per rider | Blocking pairs | Repair rounds / pairs removed | Miles saved |
 |---|---|---|---|---|---|---|
-| Greedy | 59 / 60 | 71.1 min | 1.20 min | 379 | 1 | 142.7 |
-| Min-cost flow | **60 / 60** | **64.0 min** | **1.07 min** | 396 | 0 | **150.8** |
-| Stable | 58 / 60 | 110.3 min | 1.90 min | **0** | 2 | 115.1 |
+| Greedy | 59 / 60 | 71.1 min | 1.20 min | 379 | 1 / 1 | 142.7 |
+| Min-cost flow | **60 / 60** | **64.0 min** | **1.07 min** | 396 | 0 / 0 | **150.8** |
+| Stable | **60 / 60** | 113.3 min | 1.89 min | **0** | 10 / 25 | 117.4 |
 
 ![Algorithms on normal](results/compare_normal.png)
 
 What the results show:
 
-* **Min-cost flow** serves the most riders with the least detour.
-* **Stable matching** has zero blocking pairs, but serves fewer riders and drives more: riders pick
-  the driver who gets them in earliest, not the one with the smallest detour.
-* **Greedy** sits in between. On `greedy_trap` it serves 1 of 2 riders where flow serves 2 of 2.
+* **Min-cost flow** serves the most riders with the least detour. It needed no repair on `normal`.
+* **Stable matching** has zero blocking pairs and also serves all 60, but drives 77% more
+  (113.3 vs 64.0 min). Riders pick the driver who gets them in earliest, not the one with the
+  smallest detour, so cars fill up with trips that break limits: it needed 10 repair rounds and
+  lost 25 pairs from B.
+* **Greedy** serves 59. On `greedy_trap` it serves 1 of 2 riders where flow serves 2 of 2.
 * **`scarce`** (10 drivers, 28 seats, 60 riders): every algorithm serves 28 riders, filling every
   seat. The constricted-set finder returns all 60 riders, whose compatible drivers have only 28
   seats.
-* **The route check matters.** Flow maximizes riders on B, which checks pairs one at a time. On
-  `clustered`, flow matched 60 but one car's full trip broke a limit, so it ended at 59 (greedy: 60).
+* **Flow is never beaten on riders served.** After repair, flow serves at least as many riders as
+  greedy and stable in every scenario and every run in `results/metrics.csv` (21 runs).
 
-**Detour sweep.** Riders matched rises quickly up to about 8–10 minutes, then levels off. Past
-12 minutes, B stops growing (1,667 pairs from 14 minutes up), because the arrival deadlines, not
-the detour limit, decide who is compatible.
+**Detour sweep.** Riders matched rises quickly, then levels off. Flow serves all 60 from a
+6-minute limit, stable from 10 and greedy from 12. From 14 minutes up, B stops growing (1,667
+pairs), because the arrival deadlines, not the detour limit, decide who is compatible.
 
 ![Detour sweep](results/detour_sweep.png)
 
 **Rush hour and road closures (`normal`, effect versus no closure):**
 
-| Condition | Compatible pairs | Flow riders matched | Riders reassigned (greedy / flow / stable) |
+| Condition | Compatible pairs | Riders matched (greedy / flow / stable) | Riders reassigned (greedy / flow / stable) |
 |---|---|---|---|
-| None | 1,532 | 60 | (baseline) |
-| Rush hour (×1.5) | 989 | 59 | 14 / 12 / 19 |
-| Bellflower Blvd closed, Atherton St to 7th St (18 directed segments) | 1,512 | 60 | 13 / 10 / 13 |
-| 7th St / CA-22 closed east of campus (28 segments) | 1,483 | 60 | 14 / 7 / 27 |
-| I-405 closed near campus, Bellflower to Studebaker (14 segments) | 1,482 | 59 | 4 / 9 / 15 |
+| None | 1,532 | 59 / 60 / 60 | (baseline) |
+| Rush hour (×1.5) | 989 | 56 / 60 / 57 | 14 / 10 / 24 |
+| Bellflower Blvd closed, Atherton St to 7th St (18 directed segments) | 1,512 | 59 / 60 / 59 | 13 / 10 / 24 |
+| 7th St / CA-22 closed east of campus (28 segments) | 1,483 | 59 / 60 / 59 | 14 / 7 / 31 |
+| I-405 closed near campus, Bellflower to Studebaker (14 segments) | 1,482 | 58 / 59 / 59 | 4 / 9 / 24 |
 
-All three closures change the matching. Closing the I-405 costs one rider their ride under greedy
-and flow. The 7th St / CA-22 closure reshuffles 27 riders under stable matching. Rush hour has the
-biggest effect: stable falls from 58 to 49 riders.
+All three closures change the matching. Closing the I-405 costs one rider their ride under every
+algorithm. The 7th St / CA-22 closure reshuffles 31 riders under stable matching. Rush hour removes
+over a third of the compatible pairs: greedy falls to 56 and stable to 57, while flow still serves
+all 60.
 
 ## Limitations
 
@@ -260,9 +274,12 @@ biggest effect: stable falls from 58 to 49 riders.
   Rush hour is a single factor of 1.5 on every road.
 * **People are simulated.** The results show how the methods behave, not real CSULB demand.
 * **The map covers 5 km around campus**, and campus is a single point.
-* **Pairwise rules, then a route check.** B checks pairs one at a time, so a rider can be matched
-  and then dropped by the full-route check. Blocking pairs are counted on each matcher's output,
-  before that check.
+* **Route repair is a heuristic.** It deletes one pair per broken car per round, and a deleted pair
+  is never added back. So flow's "most riders" holds on the reduced B, not over every possible set
+  of feasible car trips (finding that is a much harder problem).
+* **Blocking pairs are judged on the reduced B.** A pair deleted during repair is never
+  reconsidered, even if it would fit in that driver's final car. In a few cases, such a pair would
+  block the final stable matching under the true joint-route rule.
 * **No accounts, safety checks, payments or preferences** (for example, gender or smoking).
 
 ## Citations

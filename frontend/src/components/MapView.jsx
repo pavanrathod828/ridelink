@@ -11,7 +11,7 @@ export const ROUTE_COLORS = [
 const REASON = {
   no_compatible_driver: 'No compatible driver (detour or time limits)',
   seats_taken: 'Compatible drivers, but their seats went to others',
-  dropped_by_route_check: 'Dropped: the full route broke a detour or arrival limit',
+  no_feasible_route: 'No feasible route: every car that could take this rider broke a detour or arrival limit',
 }
 const campusIcon = L.divIcon({ className: 'campus-icon', html: '★', iconSize: [30, 30], iconAnchor: [15, 15] })
 const youIcon = L.divIcon({ className: 'you-icon', html: 'You', iconSize: [36, 24], iconAnchor: [18, 12] })

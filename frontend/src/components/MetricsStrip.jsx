@@ -24,7 +24,7 @@ export default function MetricsStrip({ result, scenario, busy }) {
       <Stat value={`${m.matchedPct}%`} label={`riders matched (${m.ridersMatched} of ${m.ridersTotal})`} />
       <Stat value={`${m.totalDetourMin} min`} label="total detour" />
       <Stat value={m.blockingPairs} label="blocking pairs" />
-      <Stat value={m.droppedByRouteCheck} label="dropped by route check" />
+      <Stat value={m.edgesRemovedByRepair} label={`pairs removed by route repair (${m.repairIterations} rounds)`} />
       <Stat value={`${m.milesSaved} mi`} label="miles saved" />
     </div>
   )
