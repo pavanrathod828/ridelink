@@ -9,6 +9,8 @@
 | [slides_outline.md](slides_outline.md) | Facts and visuals for each slide, in presentation order |
 | [report_outline.md](report_outline.md) | Facts, numbers, owners and word budgets for each report section, plus references |
 | [screenshots/](screenshots/) | App screenshots and the detour-sweep chart for slides and the report |
+| [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) | Every submission requirement, done or pending, with the file that proves it |
+| [../deliverables/](../deliverables/) | Draft slide deck, report draft (.docx + .pdf) and backup demo video, each built by a script in `scripts/` |
 
 Files teammates add (see TEAM_TASKS.md):
 
