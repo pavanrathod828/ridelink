@@ -4,26 +4,16 @@ CECS 427 (Dynamic Networks) group project, California State University, Long Bea
 
 ## Teammates — start here
 
-1. **Clone and run.** You need Python 3.11+ and Git.
+1. **[docs/prompts/START_HERE.md](docs/prompts/START_HERE.md)**: accept the invite, clone, set up,
+   claim a role, then paste your role prompt (`docs/prompts/roleN.md`) into your AI assistant.
+2. **[CLAUDE.md](CLAUDE.md)** (also `AGENTS.md`): the project in 10 lines, a map of every file and
+   its owner, all commands, and the rules your AI assistant follows (you compute and write, it
+   checks and explains).
+3. **[STATUS.md](STATUS.md)**: who owns which role, what's done, what's left, and the deadlines.
 
-   ```bash
-   git clone https://github.com/pavanrathod828/ridelink.git
-   cd ridelink
-   python3 -m venv .venv
-   source .venv/bin/activate            # Windows: .venv\Scripts\activate
-   pip install -r requirements.txt
-   uvicorn app.main:app                 # open http://localhost:8000
-   ```
-
-2. **Run the tests** in a second terminal (activate `.venv` there too): `pytest`. Every test should
-   pass.
-3. **Find your role.** Read [docs/TEAM_TASKS.md](docs/TEAM_TASKS.md) (your files, steps, one real
-   change, slides, report section, Q&A) and the [team plan](docs/team_plan.pdf). Then open
-   [the issues list](https://github.com/pavanrathod828/ridelink/issues), find "Role N — …", and
-   comment "I'll take this".
-4. **Work on a branch**, never on `main`: `git checkout -b roleN-topic` (for example
-   `role3-dijkstra-test`).
-5. **Open a pull request** when `pytest` passes, and fill in the template. Pavan reviews and merges.
+Then: your role's checklist in [docs/TEAM_TASKS.md](docs/TEAM_TASKS.md) and its GitHub issue.
+Work on a branch (`roleN-topic`), never on `main`, and open a pull request; Pavan reviews and
+merges.
 
 ## Overview
 
@@ -133,6 +123,14 @@ pip install -r requirements-dev.txt     # adds matplotlib (and OSMnx for rebuild
 python scripts/run_scenarios.py         # rewrites results/metrics.csv, summary.md and the charts
 ```
 
+To rebuild the slide deck and the report (from `docs/slides/` and `docs/report/`) and check the
+report's 2-page limit:
+
+```bash
+pip install -r requirements-docs.txt    # python-pptx, python-docx, PyYAML, pypdf
+python scripts/build_deliverables.py    # also needs LibreOffice for the PDF and page check
+```
+
 The tests check, among other things:
 
 * Dijkstra on a hand-worked 6-node graph, and against NetworkX on 100 random graphs
@@ -160,7 +158,7 @@ The tests check, among other things:
 | OSMnx | Downloading the map, once, in `scripts/build_map.py` only | `requirements-dev.txt` |
 | matplotlib | Charts in `scripts/run_scenarios.py` | `requirements-dev.txt` |
 | Playwright | `scripts/take_screenshots.py` (images in `docs/screenshots/`) and `scripts/record_demo.py` (backup video) | `requirements-dev.txt` |
-| python-pptx, python-docx | `scripts/build_presentation.py`, `scripts/build_report.py` (files in `deliverables/`) | `requirements-dev.txt` |
+| python-pptx, python-docx, PyYAML, pypdf | `scripts/build_deliverables.py`: slide deck and report in `deliverables/`, page check | `requirements-docs.txt` (included in `requirements-dev.txt`) |
 | imageio-ffmpeg | Converts the demo video to .mp4 when the system `ffmpeg` is missing or broken | `requirements-dev.txt` |
 | React, Vite, React-Leaflet, Leaflet, react-force-graph-2d, Recharts, Axios, Overpass font | Front end | `frontend/package.json` |
 
@@ -237,10 +235,15 @@ app/
 frontend/              React source (src/) and the committed build (dist/)
 data/                  roads.json + scenarios/*.json
 scripts/               build_map.py, generate_scenario.py, make_greedy_trap.py, run_scenarios.py,
-                       dev only: take_screenshots.py, build_presentation.py, build_report.py, record_demo.py
+                       build_deliverables.py (+ build_presentation.py, build_report.py, placeholders.py),
+                       update_status.py, check_doc_paths.py; dev only: take_screenshots.py, record_demo.py
 tests/                 pytest
+.github/               PR template, bug-report template, CI workflow (pytest + doc-path check)
+CLAUDE.md, AGENTS.md   instructions for AI assistants (same file)
+STATUS.md              who owns what, what's done, what's left
+CONTRIBUTIONS.md       each member's own record of what they did
 results/               metrics.csv, summary.md, detour_sweep.png, compare_normal.png
-docs/                  team tasks, plan, outlines, screenshots, submission checklist, notes by each role
+docs/                  assignment, team tasks, role prompts, report and slide source, screenshots, checklist
 deliverables/          slide deck (.pptx), report draft (.docx + .pdf), backup demo video (.mp4)
 ```
 
@@ -338,12 +341,18 @@ tested the module they own.
 
 ## Team contributions
 
+Each member writes their own section of [CONTRIBUTIONS.md](CONTRIBUTIONS.md) (including the AI help
+they used); `python scripts/build_deliverables.py` copies it into this table and the report. Don't
+edit the table here.
+
+<!-- contributions:start -->
 | Role | Member | Owns | What they did |
 |---|---|---|---|
-| 1. Tech lead & integration | TODO | Whole repo, `app/main.py`, README, submission | TODO |
-| 2. Road network & data | TODO | `app/graph_loader.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/` | TODO |
-| 3. Shortest paths & compatibility graph | TODO | `app/shortest_path.py`, `app/compatibility.py` | TODO |
-| 4. Greedy & min-cost flow | TODO | `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py` | TODO |
-| 5. Stability & incentives | TODO | `app/matchers/stable.py`, `app/stability_check.py`, `app/cost_sharing.py` | TODO |
-| 6. Front end & live demo | TODO | `frontend/src/` | TODO |
-| 7. Testing, results & report | TODO | `tests/`, `scripts/run_scenarios.py`, `results/`, final report | TODO |
+| 1. Tech lead and integration | Pavan (@pavanrathod828) | whole repo, `app/main.py`, `app/pipeline.py`, README, submission | Directed the Claude Code build; repo, issues, deliverables |
+| 2. Road network and data | TODO | `app/graph_loader.py`, `app/scenario_gen.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/` | TODO |
+| 3. Shortest paths and the compatibility graph | TODO | `app/shortest_path.py`, `app/compatibility.py` | TODO |
+| 4. Matching algorithms (greedy, min-cost flow, route repair) | TODO | `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py` | TODO |
+| 5. Matching markets, stability and incentives | TODO | `app/matchers/stable.py`, `app/stability_check.py`, `app/constricted.py`, `app/cost_sharing.py` | TODO |
+| 6. Front end and live demo | TODO | `frontend/src/` | TODO |
+| 7. Testing, results and report editor | TODO | `tests/`, `scripts/run_scenarios.py`, `results/`, the final report | TODO |
+<!-- contributions:end -->
