@@ -3,7 +3,7 @@
 What's done, what's left and who's on it. New here? Start with
 [docs/prompts/START_HERE.md](docs/prompts/START_HERE.md).
 
-_Tables last updated: Thu Dec 10, 2026 22:54 by `python scripts/update_status.py`._
+_Tables last updated: Thu Dec 10, 2026 23:00 by `python scripts/update_status.py`._
 
 ## Roles
 
@@ -14,12 +14,12 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 <!-- status:roles:start -->
 | Role | Owner | Issue | Tasks done | PR | Section rewritten | Notes edited | Quiz passed |
 |---|---|---|---|---|---|---|---|
-| 2: Road network & data | TBD | [#1](https://github.com/pavanrathod828/ridelink/issues/1) | 0/10 | none | N | N | N |
-| 3: Shortest paths & the compatibility graph | TBD | [#2](https://github.com/pavanrathod828/ridelink/issues/2) | 0/8 | none | N | N | N |
-| 4: Matching algorithms: greedy & min-cost flow | TBD | [#3](https://github.com/pavanrathod828/ridelink/issues/3) | 0/11 | none | N | N | N |
-| 5: Matching markets, stability & incentives | TBD | [#4](https://github.com/pavanrathod828/ridelink/issues/4) | 0/10 | none | N | N | N |
-| 6: Front end & live demo | TBD | [#5](https://github.com/pavanrathod828/ridelink/issues/5) | 0/7 | none | N | N | N |
-| 7: Testing, results & report editor | TBD | [#6](https://github.com/pavanrathod828/ridelink/issues/6) | 0/9 | none | N | N | N |
+| 2: Road network & data | TBD | [#1](https://github.com/pavanrathod828/ridelink/issues/1) | 0/13 | none | N | N | N |
+| 3: Shortest paths & the compatibility graph | TBD | [#2](https://github.com/pavanrathod828/ridelink/issues/2) | 0/12 | none | N | N | N |
+| 4: Matching algorithms: greedy & min-cost flow | TBD | [#3](https://github.com/pavanrathod828/ridelink/issues/3) | 0/15 | none | N | N | N |
+| 5: Matching markets, stability & incentives | TBD | [#4](https://github.com/pavanrathod828/ridelink/issues/4) | 0/14 | none | N | N | N |
+| 6: Front end & live demo | TBD | [#5](https://github.com/pavanrathod828/ridelink/issues/5) | 0/11 | none | N | N | N |
+| 7: Testing, results & report editor | TBD | [#6](https://github.com/pavanrathod828/ridelink/issues/6) | 0/13 | none | N | N | N |
 <!-- status:roles:end -->
 
 ## Admin items (Pavan) and shared tasks
@@ -27,11 +27,12 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 <!-- status:admin:start -->
 | Issue | Item | State | Assignee |
 |---|---|---|---|
-| [#7](https://github.com/pavanrathod828/ridelink/issues/7) | Record Zoom presentation (15–18 min, all members speak) + upload link | open (0/4 ticked) | @pavanrathod828 |
-| [#8](https://github.com/pavanrathod828/ridelink/issues/8) | Final 2-page report PDF with repo + recording links | open (0/4 ticked) | @pavanrathod828 |
-| [#9](https://github.com/pavanrathod828/ridelink/issues/9) | Fill Team contributions table in README (real contributions only) | open (0/2 ticked) | @pavanrathod828 |
+| [#7](https://github.com/pavanrathod828/ridelink/issues/7) | Record Zoom presentation (15–18 min, all members speak) + upload link | open (0/7 ticked) | @pavanrathod828 |
+| [#8](https://github.com/pavanrathod828/ridelink/issues/8) | Final 2-page report PDF with repo + recording links | open (0/7 ticked) | @pavanrathod828 |
+| [#9](https://github.com/pavanrathod828/ridelink/issues/9) | Fill Team contributions table in README (real contributions only) | open (1/4 ticked) | @pavanrathod828 |
 | [#10](https://github.com/pavanrathod828/ridelink/issues/10) | Give instructor repo access (public or add as collaborator) before submitting | open (0/3 ticked) | @pavanrathod828 |
-| [#11](https://github.com/pavanrathod828/ridelink/issues/11) | Invite remaining members | open (0/3 ticked) | @pavanrathod828 |
+| [#11](https://github.com/pavanrathod828/ridelink/issues/11) | Invite remaining members | open (0/5 ticked) | @pavanrathod828 |
+| [#12](https://github.com/pavanrathod828/ridelink/issues/12) | Verify every reference at its source | open (0/5 ticked) | unassigned |
 <!-- status:admin:end -->
 
 ## Deadlines
