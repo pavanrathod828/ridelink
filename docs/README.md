@@ -1,7 +1,18 @@
 # docs/
 
-Notes each role adds while checking their part (see the team plan):
+| File | What it is |
+|---|---|
+| [TEAM_TASKS.md](TEAM_TASKS.md) | **Start here.** Every role's files, steps, one real change, slides, report section and Q&A |
+| [team_plan.pdf](team_plan.pdf) | The original team plan (deadlines, roles, presentation order, report split) |
+| [design_architecture.pdf](design_architecture.pdf) | The original design document (what was planned; see TEAM_TASKS gotcha 7 for what changed) |
+| [ai_build_prompt.md](ai_build_prompt.md) | The prompt used to build the app with Claude Code (AI-use disclosure) |
+| [slides_outline.md](slides_outline.md) | Facts and visuals for each slide, in presentation order |
+| [report_outline.md](report_outline.md) | Facts, numbers, owners and word budgets for each report section, plus references |
+| [screenshots/](screenshots/) | App screenshots and the detour-sweep chart for slides and the report |
 
-* `network_stats.md`: Role 2 (node/edge counts, one-way edges, average travel time, seed check)
-* `demo_script.md`: Role 6 (exact clicks for the live demo, about 3.5 minutes)
-* anything else you hand-worked (Dijkstra by hand, Gale–Shapley on `tiny`, ...)
+Files teammates add (see TEAM_TASKS.md):
+
+* `network_stats.md` (Role 2)
+* `greedy_trap_walkthrough.md` (Role 4)
+* `constricted_set_scarce.md` (Role 5)
+* `demo_script.md` (Role 6)

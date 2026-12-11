@@ -112,7 +112,7 @@ def test_capacity_holds_under_rush_hour_and_detour_sweep():
             assert all(len(rs) <= seats[d] for d, rs in res.assignments.items())
 
 
-def test_flow_serves_at_least_as_many_as_others_before_route_check():
+def test_flow_serves_at_least_as_many_as_others_before_repair():
     for name in ["tiny", "normal", "scarce", "clustered", "spread", "greedy_trap"]:
         prep = prepare(load_scenario(name))
         sc = prep.scenario
