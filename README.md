@@ -2,6 +2,29 @@
 
 CECS 427 (Dynamic Networks) group project, California State University, Long Beach.
 
+## Teammates — start here
+
+1. **Clone and run.** You need Python 3.11+ and Git.
+
+   ```bash
+   git clone https://github.com/pavanrathod828/ridelink.git
+   cd ridelink
+   python3 -m venv .venv
+   source .venv/bin/activate            # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   uvicorn app.main:app                 # open http://localhost:8000
+   ```
+
+2. **Run the tests** in a second terminal (activate `.venv` there too): `pytest`. Every test should
+   pass.
+3. **Find your role.** Read [docs/TEAM_TASKS.md](docs/TEAM_TASKS.md) (your files, steps, one real
+   change, slides, report section, Q&A) and the [team plan](docs/team_plan.pdf). Then open
+   [the issues list](https://github.com/pavanrathod828/ridelink/issues), find "Role N — …", and
+   comment "I'll take this".
+4. **Work on a branch**, never on `main`: `git checkout -b roleN-topic` (for example
+   `role3-dijkstra-test`).
+5. **Open a pull request** when `pytest` passes, and fill in the template. Pavan reviews and merges.
+
 ## Overview
 
 CSULB is a commuter campus. Most students drive alone, which fills parking, costs money and adds
@@ -105,7 +128,7 @@ npm run build        # rebuilds frontend/dist (commit it)
 ## How to test
 
 ```bash
-pytest                                  # 177 tests, about 20 s
+pytest                                  # 179 tests, about 20 s
 pip install -r requirements-dev.txt     # adds matplotlib (and OSMnx for rebuilding the map)
 python scripts/run_scenarios.py         # rewrites results/metrics.csv, summary.md and the charts
 ```
@@ -213,7 +236,7 @@ data/                  roads.json + scenarios/*.json
 scripts/               build_map.py, generate_scenario.py, make_greedy_trap.py, run_scenarios.py
 tests/                 pytest
 results/               metrics.csv, summary.md, detour_sweep.png, compare_normal.png
-docs/                  notes added by each role
+docs/                  team tasks, plan, outlines, screenshots, notes added by each role
 ```
 
 ## Results summary
