@@ -1,0 +1,248 @@
+# Slide text for deliverables/RideLink_Presentation.pptx.
+# Build: python scripts/build_deliverables.py   (never edit the .pptx by hand)
+#
+# Rules
+# * Edit only your own slides (see `role`). Speaker notes are NOT here: they are in
+#   docs/slides/notes/slideNN_roleN.md, one file per slide.
+# * At most 4 bullets per slide (the build stops if there are more). Keep bullets short:
+#   the slides are read on a shared Zoom screen.
+# * "**Lead:** rest" makes the lead bold.
+# * Never type a result: use placeholders such as {{normal.flow.riders_matched}}. The build fills
+#   them from results/metrics.csv and stops on an unknown one (list: scripts/placeholders.py).
+# * `layout` picks the drawing code in scripts/build_presentation.py. Don't change it unless you
+#   also change that code. Images are in docs/screenshots/.
+# * Put text with a colon in quotes ("like: this").
+
+slides:
+  - id: 1
+    role: 2
+    layout: title
+    title: RideLink
+    subtitle: Matching carpool drivers and riders on the road network around CSULB
+    lines:
+      - CECS 427, Section 03, Fall 2026
+      - "Team: TODO (member names, Roles 1–7)"
+    link: github.com/pavanrathod828/ridelink
+    image: map_tiny_flow.png
+    caption: "The tiny scenario: {{scenario.tiny.drivers}} drivers, {{scenario.tiny.riders}} riders, routes drawn to campus"
+
+  - id: 2
+    role: 2
+    layout: bullets_image
+    title: "The problem: share the ride to CSULB"
+    bullets:
+      - "**Goal:** serve the most riders with the least extra driving"
+      - "**Drivers** have a home, seats, a departure time and a detour limit"
+      - "**Riders** have a pickup point and an arrive-by time"
+      - "**Two networks:** road graph G and compatibility graph B"
+    image: map_tiny_flow.png
+    caption: "tiny: min-cost flow serves {{tiny.flow.riders_matched}} of {{tiny.flow.riders_total}} riders (results/summary.md)"
+
+  - id: 3
+    role: 2
+    layout: stats_image
+    title: "Road graph G: the streets near campus"
+    stats:
+      - {value: "{{graph.nodes}}", label: intersections (nodes)}
+      - {value: "{{graph.edges}}", label: road segments (edges)}
+      - {value: "{{graph.radius_km}} km", label: radius around CSULB}
+      - {value: "× 1.5", label: travel time at rush hour}
+    bullets:
+      - "**Weight:** travel time in seconds"
+      - "**Campus** snaps to a two-way intersection"
+    image: map_scarce_flow.png
+    caption: Routes follow shortest paths in G (scarce scenario shown)
+
+  - id: 4
+    role: 3
+    layout: dijkstra_detour
+    title: Dijkstra and the detour rule
+    bullets:
+      - "**Own Dijkstra:** binary heap with lazy deletion, O(E log V) per run"
+      - "**|D| + |R| + 1 runs:** one per person, one from campus on the reversed graph"
+      - "**Pair (d, r) is in B** only if the detour ≤ the driver's limit (10 min) and both arrive on time"
+    formula: detour(d, r) = t(d, r) + t(r, C) − t(d, C)
+
+  - id: 5
+    role: 3
+    layout: stats_image
+    title: Compatibility graph B
+    stats:
+      - {value: "{{normal.flow.b_pairs}}", label: compatible pairs}
+      - {value: "{{normal.flow.b_density|pct}}%", label: density}
+      - {value: "{{bstats.normal.avgRiderDegree}}", label: average rider degree}
+      - {value: "{{normal_rush_hour.flow.b_pairs}}", label: pairs at rush hour}
+    bullets:
+      - "normal: {{scenario.normal.drivers}} drivers, {{scenario.normal.riders}} riders, {{scenario.normal.seats}} seats"
+      - "Bold lines: pairs matched by min-cost flow"
+    image: graph_view_normal.png
+    caption: Graph B on normal (results/summary.md, /graph/stats)
+
+  - id: 6
+    role: 4
+    layout: bullets_image
+    title: Greedy can strand a rider
+    bullets:
+      - "Sort B's edges by detour; take each pair if seat and rider are free"
+      - "**Fast,** O(E log E), but not optimal"
+      - "**greedy_trap:** Rider B can only ride with D1, but greedy gives D1 to Rider A"
+      - "**Result:** greedy serves {{greedy_trap.greedy.riders_matched}} of {{greedy_trap.greedy.riders_total}} riders, min-cost flow {{greedy_trap.flow.riders_matched}} of {{greedy_trap.flow.riders_total}}"
+    image: greedy_trap_compare.png
+    caption: greedy_trap on the Compare tab (results/summary.md)
+
+  - id: 7
+    role: 4
+    layout: flow_network
+    title: "Min-cost flow: most riders first"
+    bullets:
+      - "**Max flow** = most riders; among those, min cost = least total detour"
+      - "**normal:** flow {{normal.flow.riders_matched}}/{{normal.flow.riders_total}} riders, {{normal.flow.total_detour_min}} min; greedy {{normal.greedy.riders_matched}}/{{normal.greedy.riders_total}}, {{normal.greedy.total_detour_min}} min"
+
+  - id: 8
+    role: 4
+    layout: repair_loop
+    title: Routes and iterative repair
+    stats:
+      - {value: "{{normal.greedy.repair_iterations}} / {{normal.greedy.edges_removed_by_repair}}", label: "greedy: rounds / pairs removed"}
+      - {value: "{{normal.flow.repair_iterations}} / {{normal.flow.edges_removed_by_repair}}", label: "flow: rounds / pairs removed"}
+      - {value: "{{normal.stable.repair_iterations}} / {{normal.stable.edges_removed_by_repair}}", label: "stable: rounds / pairs removed"}
+    caption: Route repair on normal (results/summary.md)
+
+  - id: 9
+    role: 5
+    layout: bullets_rows
+    title: "Gale–Shapley: a stable matching"
+    bullets:
+      - "**Riders propose;** each driver holds the best proposals up to its seats"
+      - "**Preferences:** riders want the earliest arrival, drivers the smallest detour"
+      - "**Cost of stability:** {{normal.stable.total_detour_min}} min of detour vs flow's {{normal.flow.total_detour_min}} on normal"
+      - "**Whole-trip rule:** {{normal.stable.blocking_pairs_whole_trip}} pairs removed by repair would still block stable"
+    rows:
+      - {value: "{{normal.greedy.blocking_pairs}}", label: greedy, sublabel: blocking pairs}
+      - {value: "{{normal.flow.blocking_pairs}}", label: min-cost flow, sublabel: blocking pairs}
+      - {value: "{{normal.stable.blocking_pairs}}", label: stable, sublabel: blocking pairs}
+    caption: Blocking pairs on normal, reduced B (results/summary.md)
+
+  - id: 10
+    role: 5
+    layout: bullets_image
+    title: "Constricted sets: who can't ride"
+    bullets:
+      - "**If seats(N(S)) < |S|,** some rider in S goes unserved, whatever the algorithm"
+      - "**Found with** one max-flow / min-cut computation"
+      - "**scarce:** {{scenario.scarce.drivers}} drivers, {{scenario.scarce.seats}} seats, {{scenario.scarce.riders}} riders"
+      - "**S = all {{constricted.scarce.riders}} riders,** so every algorithm serves {{scarce.flow.riders_matched}}"
+    image: compare_scarce.png
+    caption: "scarce on the Compare tab: {{scarce.flow.riders_matched}} of {{scarce.flow.riders_total}} for all three (results/summary.md)"
+
+  - id: 11
+    role: 5
+    layout: bullets_image
+    title: "Cost sharing: a reason to join"
+    bullets:
+      - "**Trip cost** = route miles × $0.18"
+      - "**Riders pay** in proportion to their solo miles; the driver pays the rest"
+      - "**Pay less than driving alone** (normal): greedy {{normal.greedy.riders_saving_money}} of {{normal.greedy.riders_matched}}, flow {{normal.flow.riders_saving_money}} of {{normal.flow.riders_matched}}, stable {{normal.stable.riders_saving_money}} of {{normal.stable.riders_matched}}"
+      - "**Greedy** is first come, first served; flow is the optimum"
+    image: add_yourself.png
+    caption: "Add yourself: $0.10 share instead of $0.18 alone (docs/screenshots/add_yourself.png)"
+
+  - id: 12
+    role: 6
+    layout: steps
+    title: Live demo
+    steps:
+      - Tiny
+      - "greedy_trap: greedy vs flow"
+      - Scarce on Compare
+      - Close a road
+      - Rush hour on
+      - Detour slider
+      - Add yourself
+    footer: "Backup if the live demo breaks: deliverables/demo_backup.mp4"
+
+  - id: 13
+    role: 7
+    layout: stats_bullets
+    title: "Testing: {{tests.count}} tests, all passing"
+    stats:
+      - {value: "{{tests.count}}", label: "pytest tests, all passing"}
+      - {value: "{{runs.count}}", label: scenario runs in results/metrics.csv}
+    bullets:
+      - "**Dijkstra** matches NetworkX on 100 random graphs"
+      - "**Hand-worked cases:** small graphs, the greedy trap, seat capacity"
+      - "**Stable:** 0 blocking pairs after repair on 5 scenarios"
+      - "**Flow** serves ≥ greedy and stable on every committed scenario"
+
+  - id: 14
+    role: 7
+    layout: table_stats
+    title: Results across scenarios
+    table:
+      - [Scenario, Greedy, Flow, Stable]
+      - [normal, "{{normal.greedy.riders_matched}}", "{{normal.flow.riders_matched}}", "{{normal.stable.riders_matched}}"]
+      - ["scarce ({{scenario.scarce.seats}} seats)", "{{scarce.greedy.riders_matched}}", "{{scarce.flow.riders_matched}}", "{{scarce.stable.riders_matched}}"]
+      - [clustered, "{{clustered.greedy.riders_matched}}", "{{clustered.flow.riders_matched}}", "{{clustered.stable.riders_matched}}"]
+      - [spread, "{{spread.greedy.riders_matched}}", "{{spread.flow.riders_matched}}", "{{spread.stable.riders_matched}}"]
+      - ["greedy_trap ({{scenario.greedy_trap.riders}} riders)", "{{greedy_trap.greedy.riders_matched}}", "{{greedy_trap.flow.riders_matched}}", "{{greedy_trap.stable.riders_matched}}"]
+      - ["normal, rush hour", "{{normal_rush_hour.greedy.riders_matched}}", "{{normal_rush_hour.flow.riders_matched}}", "{{normal_rush_hour.stable.riders_matched}}"]
+      - ["normal, I-405 closed", "{{normal_closure_i405.greedy.riders_matched}}", "{{normal_closure_i405.flow.riders_matched}}", "{{normal_closure_i405.stable.riders_matched}}"]
+    caption: Riders matched (results/summary.md)
+    side_title: Total detour on normal
+    stats:
+      - {value: "{{normal.greedy.total_detour_min}} min", label: greedy}
+      - {value: "{{normal.flow.total_detour_min}} min", label: min-cost flow}
+      - {value: "{{normal.stable.total_detour_min}} min", label: stable}
+
+  - id: 15
+    role: 7
+    layout: image_stats
+    title: Detour sweep on normal
+    image: detour_sweep.png
+    stats:
+      - {value: "{{sweep.plateau_min}} min", label: "B stops growing ({{sweep.plateau_pairs}} pairs)"}
+      - {value: "{{sweep.full.flow}} / {{sweep.full.stable}} / {{sweep.full.greedy}}", label: "min limit to serve all {{normal.flow.riders_total}}: flow / stable / greedy", label_size: 14}
+      - {value: "{{sweep_12.greedy.total_detour_min}} → {{sweep_16.greedy.total_detour_min}}", label: greedy detour at 12 → 16 min}
+
+  - id: 16
+    role: 1
+    layout: architecture
+    title: Architecture
+    front_end: [Front end, React 19 + Vite, "Map, Graph, Compare, Add yourself"]
+    api: [FastAPI, Stateless API, /match  /compare  /graph/stats]
+    pipeline_title: Pipeline (app/pipeline.py)
+    pipeline:
+      - 1  Shortest paths (Dijkstra)
+      - 2  Build graph B
+      - 3  Match (3 algorithms)
+      - 4  Routes + iterative repair
+    data: [Cached data, data/roads.json, data/scenarios/]
+    footer:
+      - "OSMnx built data/roads.json once, offline; the app itself needs only NetworkX."
+      - "One /match on normal takes about {{normal.flow.runtime_ms|s1}} s, including every Dijkstra run (results/metrics.csv)."
+
+  - id: 17
+    role: 1
+    layout: cards
+    title: Limitations and next steps
+    cards:
+      - {title: "One morning batch, speed-limit travel times", next: "Next: live traffic and return trips"}
+      - {title: "Simulated people, 5 km map, one campus point", next: "Next: real (anonymized) demand data"}
+      - {title: "Repair never puts a removed pair back", next: "Next: re-add pairs that fit the final car ({{normal.stable.blocking_pairs_whole_trip}} on normal)"}
+      - {title: "No accounts, safety checks, payments or preferences", next: "Next: sign-in and rider preferences"}
+
+  - id: 18
+    role: 1
+    layout: closing
+    title: Thank you. Questions?
+    title_size: 40
+    bullets:
+      - "**Flow:** most riders, least detour"
+      - "**Stable:** no blocking pairs, more detour"
+      - "**Constricted sets** explain scarcity"
+      - "**Closures and rush hour** shrink B"
+    footer:
+      - github.com/pavanrathod828/ridelink
+      - "Code developed with Claude Code (Anthropic); each member reviewed and tested their module."
+    image: compare_normal.png
+    caption: normal on the Compare tab (results/summary.md)
