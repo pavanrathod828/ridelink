@@ -6,23 +6,30 @@ The app is built, tested and pushed. Your job is to **own** one part:
 * understand it well enough to explain any line;
 * check that it works;
 * make **one real change** of your own and open a pull request (PR);
-* make 2–3 slides;
-* write your report section.
+* rewrite the speaker notes for your slides in your own words;
+* rewrite your report section in your own words.
+
+**Start here:** [docs/prompts/START_HERE.md](prompts/START_HERE.md). It gets you set up and gives
+you a prompt to paste into your own AI assistant, which then walks you through everything below.
+Rules for AI assistants are in [CLAUDE.md](../CLAUDE.md); progress is in [STATUS.md](../STATUS.md).
 
 Each role has a GitHub issue with the same checklist:
 [open issues](https://github.com/pavanrathod828/ridelink/issues). Comment "I'll take this" to claim
 one.
 
+**Definition of done** for a role: the issue checklist is ticked, your PR is merged, your report
+part is rewritten in your own words, your speaker notes are edited, you have passed the quiz, and
+your section of [CONTRIBUTIONS.md](../CONTRIBUTIONS.md) is written.
+
 ## Deadlines
 
 | When | What | Who |
 |---|---|---|
-| Fri Dec 11, 10:00am | App cloned and running on your laptop. Your files read. Your 2–3 slides in the shared deck. | All |
-| Fri Dec 11, 12:00pm | Zoom rehearsal: full timed run-through | All |
-| Fri Dec 11, by 2:30pm | Final Zoom recording | All |
-| Sat Dec 12, 6:00pm | Report section written in the shared Doc. Your PR merged. | All |
-| Sun Dec 13, 6:00pm | Report cut to 2 pages, references checked, repo + recording links added | Role 7 + Pavan |
-| Sun Dec 13, 11:59pm | One PDF uploaded to Canvas | Pavan |
+| Fri Dec 11, morning | App cloned and running on your laptop. Your files read. Your speaker notes ready (`docs/slides/notes/`). | All |
+| Fri Dec 11 (time TBD) | Zoom rehearsal, then the final Zoom recording | All |
+| Sat Dec 12, 6:00pm | Report part rewritten (`docs/report/sections/`) and your PR merged | All |
+| Sun Dec 13, 6:00pm | Final report: cut to 2 pages, references checked, repo + recording links added | Role 7 + Pavan |
+| Sun Dec 13, 11:59pm | One PDF submitted through Turnitin on Canvas | Pavan |
 
 ## How to commit (never push to `main`)
 
@@ -31,18 +38,21 @@ git checkout main && git pull
 git checkout -b role3-dijkstra-test          # roleN-topic
 # ...make your change...
 pytest                                       # must pass
+python scripts/build_deliverables.py         # if you changed report/slide text: must pass
+git restore deliverables/ README.md          # don't commit rebuilt deliverables (Pavan rebuilds after merging)
 git add <your files>
 git commit -m "Role 3: add hand-worked Dijkstra test"
 git push -u origin role3-dijkstra-test
 # open the link GitHub prints, click "Create pull request", fill in the template
 ```
 
-Pavan reviews and merges. The PR template asks what you changed, how you tested it, and whether
-you can explain every line.
+Pavan reviews and merges. The PR template asks what you did yourself, what AI helped with, how you
+tested it, and whether you can explain every line. Pavan rebuilds `deliverables/` on `main` after
+merging, so PRs never fight over the binary .pptx/.docx files.
 
 ## Setup (10 minutes)
 
-See "Teammates — start here" in the [README](../README.md). In short: clone the repo, make a venv,
+See [docs/prompts/START_HERE.md](prompts/START_HERE.md). In short: clone the repo, make a venv,
 run `pip install -r requirements.txt`, then `uvicorn app.main:app`, open http://localhost:8000, and
 run `pytest`.
 
@@ -64,10 +74,13 @@ run `pytest`.
 - Give the instructor access
 - Submit
 
-**Slides:** system architecture (front end → API → pipeline → cached data), then limitations and
-improvements, then wrap-up (about 2 min).
+**Slides 16–18:** system architecture (front end → API → pipeline → cached data), then limitations
+and improvements, then wrap-up (about 2 min). Notes: `docs/slides/notes/slide16_role1.md` to
+`slide18_role1.md`.
 
-**Report:** Implementation (with Role 6), Evaluation (with Role 5).
+**Report:** Implementation Part A (`docs/report/sections/04_implementation.md`, with Role 6),
+Evaluation Part B (`docs/report/sections/06_evaluation.md`, with Role 5), title page
+(`docs/report/title.md`).
 
 ---
 
@@ -95,7 +108,7 @@ within 5 km of CSULB. It kept the largest strongly connected component and wrote
   match the generator
 
 <!-- role2-checklist-start -->
-- [ ] Tonight: create the shared **Google Slides** deck (one section per role, in presentation order) and the shared **Google Doc** for the report (headings from team plan Section 7). Post both links in the chat.
+- [ ] **Start here:** paste [`docs/prompts/role2.md`](prompts/role2.md) into your AI assistant (Claude Code, Cursor, ChatGPT, Copilot)
 - [ ] Clone, run the app, run `pytest`
 - [ ] Read `app/graph_loader.py` and `app/scenario_gen.py` until you can explain every line
 - [ ] Count from `data/roads.json`: nodes, edges, how many edges are one-way (u→v with no v→u), average edge travel time
@@ -103,8 +116,11 @@ within 5 km of CSULB. It kept the largest strongly connected component and wrote
 - [ ] In the app, pick `tiny`, hover one driver and check that the snapped point is near their home
 - [ ] Turn on rush hour on `normal`: note how compatible pairs change (Compatibility graph tab)
 - [ ] **Your one real change:** write `docs/network_stats.md` with your counts, the seed check and the rush-hour numbers, and open a PR
-- [ ] Slides: (1) the problem and why it's a network problem; (2) road graph G: nodes, edges, weights, size, with a map screenshot (`docs/screenshots/map_tiny_flow.png`)
-- [ ] Report: Problem Statement (~120 words) and the road-graph half of Network Perspective
+- [ ] Slides 1–3 (1. RideLink; 2. The problem: share the ride to CSULB; 3. Road graph G: the streets near campus): rewrite your speaker notes in your own words: `docs/slides/notes/slide01_role2.md`, `docs/slides/notes/slide02_role2.md`, `docs/slides/notes/slide03_role2.md`. Set each file's status to `rewritten by <your name>`. Slide text is under your slide ids in `docs/slides/slides.yaml` (slide 1: replace `Team: TODO` with the member names once everyone has claimed a role)
+- [ ] Report: rewrite `docs/report/sections/01_problem.md` (all) and your part of `02_network.md` (road graph G) in your own words, within the word budget in the file's header; numbers stay as `{{placeholders}}`. Set your part's status to `rewritten by <your name>`
+- [ ] `pytest` passes and `python scripts/build_deliverables.py` passes (report body still ≤ 2 pages)
+- [ ] Add your section to `CONTRIBUTIONS.md`: what you did yourself and what AI helped with (Summary ≤ 60 characters)
+- [ ] Pass the 5-question quiz at the end of your role prompt (questions from "Be ready to answer" for your role in `docs/TEAM_TASKS.md`)
 <!-- role2-checklist-end -->
 
 **Be ready to answer:**
@@ -140,14 +156,18 @@ riders and connected components.
   tests
 
 <!-- role3-checklist-start -->
+- [ ] **Start here:** paste [`docs/prompts/role3.md`](prompts/role3.md) into your AI assistant (Claude Code, Cursor, ChatGPT, Copilot)
 - [ ] Clone, run the app, run `pytest`
 - [ ] Read `app/shortest_path.py` line by line until you can explain each line
 - [ ] Work out the existing 6-node test in `tests/test_dijkstra.py` on paper and check it matches
 - [ ] Explain the detour-0 test using the formula (rider on the driver's fastest path)
 - [ ] Run `normal` and record B's stats from the Compatibility graph tab: pairs, density, degree-0 riders, components
 - [ ] **Your one real change:** add your OWN hand-worked test: a new 5–6 node graph with at least one one-way edge, distances computed by hand (show the work in a comment), checking `dijkstra` distances and one path. Open a PR.
-- [ ] Slides: (1) Dijkstra + the reversed-graph trick; (2) the detour formula with a simple drawing; (3) graph B and its stats (`docs/screenshots/graph_view_normal.png`)
-- [ ] Report: Application and Algorithm, stages 1–2 (part of ~250 words shared with Role 4)
+- [ ] Slides 4–5 (4. Dijkstra and the detour rule; 5. Compatibility graph B): rewrite your speaker notes in your own words: `docs/slides/notes/slide04_role3.md`, `docs/slides/notes/slide05_role3.md`. Set each file's status to `rewritten by <your name>`. Slide text is under your slide ids in `docs/slides/slides.yaml`
+- [ ] Report: rewrite your part of `docs/report/sections/03_algorithm.md` (stages 1–2) in your own words, within the word budget in the file's header; numbers stay as `{{placeholders}}`. Set your part's status to `rewritten by <your name>`
+- [ ] `pytest` passes and `python scripts/build_deliverables.py` passes (report body still ≤ 2 pages)
+- [ ] Add your section to `CONTRIBUTIONS.md`: what you did yourself and what AI helped with (Summary ≤ 60 characters)
+- [ ] Pass the 5-question quiz at the end of your role prompt (questions from "Be ready to answer" for your role in `docs/TEAM_TASKS.md`)
 <!-- role3-checklist-end -->
 
 **Be ready to answer:**
@@ -190,6 +210,7 @@ riders and connected components.
 - [x] Capacity tests and repair tests
 
 <!-- role4-checklist-start -->
+- [ ] **Start here:** paste [`docs/prompts/role4.md`](prompts/role4.md) into your AI assistant (Claude Code, Cursor, ChatGPT, Copilot)
 - [ ] Clone, run the app, run `pytest`
 - [ ] Read `greedy.py`, `min_cost_flow.py` and `routing.py` until you can explain every line
 - [ ] Work the existing 2-driver / 3-rider test (`tests/test_matchers.py::two_by_three`) by hand and check the expected answer
@@ -199,8 +220,11 @@ riders and connected components.
 - [ ] Run `normal` and note "repair rounds / pairs removed" for each algorithm (Compare tab)
 - [ ] **Your one real change (a):** add a SECOND hand-worked min-cost flow test with a different small B (e.g. 2–3 drivers, 3–4 riders), answer worked out by hand in a comment
 - [ ] **Your one real change (b):** write `docs/greedy_trap_walkthrough.md`: the four detours, what greedy picks and why, what flow picks and why. Open one PR with both.
-- [ ] Slides: (1) greedy and the example where it fails; (2) the flow network drawing; (3) route building + iterative repair
-- [ ] Report: Application and Algorithm, stages 3–4 (part of ~250 words shared with Role 3)
+- [ ] Slides 6–8 (6. Greedy can strand a rider; 7. Min-cost flow: most riders first; 8. Routes and iterative repair): rewrite your speaker notes in your own words: `docs/slides/notes/slide06_role4.md`, `docs/slides/notes/slide07_role4.md`, `docs/slides/notes/slide08_role4.md`. Set each file's status to `rewritten by <your name>`. Slide text is under your slide ids in `docs/slides/slides.yaml`
+- [ ] Report: rewrite your part of `docs/report/sections/03_algorithm.md` (stages 3–4) in your own words, within the word budget in the file's header; numbers stay as `{{placeholders}}`. Set your part's status to `rewritten by <your name>`
+- [ ] `pytest` passes and `python scripts/build_deliverables.py` passes (report body still ≤ 2 pages)
+- [ ] Add your section to `CONTRIBUTIONS.md`: what you did yourself and what AI helped with (Summary ≤ 60 characters)
+- [ ] Pass the 5-question quiz at the end of your role prompt (questions from "Be ready to answer" for your role in `docs/TEAM_TASKS.md`)
 <!-- role4-checklist-end -->
 
 **Be ready to answer:**
@@ -244,6 +268,7 @@ riders and connected components.
 - [x] Whole-trip checker with a small hand-made case
 
 <!-- role5-checklist-start -->
+- [ ] **Start here:** paste [`docs/prompts/role5.md`](prompts/role5.md) into your AI assistant (Claude Code, Cursor, ChatGPT, Copilot)
 - [ ] Clone, run the app, run `pytest`
 - [ ] Read `stable.py`, `stability_check.py`, `constricted.py` and `cost_sharing.py` until you can explain every line
 - [ ] Run Gale–Shapley by hand on `tiny` (3 drivers, 5 riders) and check it matches the app (Stable)
@@ -252,8 +277,11 @@ riders and connected components.
 - [ ] **Your one real change (b):** write `docs/constricted_set_scarce.md`: run `scarce`, open the Compatibility graph tab, record S, N(S), |S| and seats(N(S)), and explain why some riders can't be served whatever algorithm we use (screenshot welcome)
 - [ ] *Optional extra (not in the team plan):* add a hand-worked test for `whole_trip_blocking_pairs` on a case different from the existing one (e.g. a full driver who would swap a less-preferred rider), with the reasoning in a comment
 - [ ] Check cost sharing on `normal`: every matched rider pays less than driving alone? (Compare tab, "Riders paying less than driving alone")
-- [ ] Slides: (1) Gale–Shapley and blocking pairs; (2) constricted sets (why some riders can't be served); (3) incentives: cost sharing, and greedy vs optimal
-- [ ] Report: the CECS 427 part of Network Perspective, and Evaluation (with Pavan)
+- [ ] Slides 9–11 (9. Gale–Shapley: a stable matching; 10. Constricted sets: who can't ride; 11. Cost sharing: a reason to join): rewrite your speaker notes in your own words: `docs/slides/notes/slide09_role5.md`, `docs/slides/notes/slide10_role5.md`, `docs/slides/notes/slide11_role5.md`. Set each file's status to `rewritten by <your name>`. Slide text is under your slide ids in `docs/slides/slides.yaml`
+- [ ] Report: rewrite your parts of `docs/report/sections/02_network.md` (graph B and the CECS 427 link) and `06_evaluation.md` (strengths, stable vs optimal) in your own words, within the word budget in the file's header; numbers stay as `{{placeholders}}`. Set your part's status to `rewritten by <your name>`
+- [ ] `pytest` passes and `python scripts/build_deliverables.py` passes (report body still ≤ 2 pages)
+- [ ] Add your section to `CONTRIBUTIONS.md`: what you did yourself and what AI helped with (Summary ≤ 60 characters)
+- [ ] Pass the 5-question quiz at the end of your role prompt (questions from "Be ready to answer" for your role in `docs/TEAM_TASKS.md`)
 <!-- role5-checklist-end -->
 
 **Be ready to answer:**
@@ -291,13 +319,17 @@ The built app in `frontend/dist` is committed and served by FastAPI at `/`.
 - [x] Screenshots in `docs/screenshots/`
 
 <!-- role6-checklist-start -->
+- [ ] **Start here:** paste [`docs/prompts/role6.md`](prompts/role6.md) into your AI assistant (Claude Code, Cursor, ChatGPT, Copilot)
 - [ ] Clone, run the app (`uvicorn app.main:app`), click every control in every tab
 - [ ] Install Node 20+ (nodejs.org), then `cd frontend && npm install && npm run dev` (keep uvicorn running; dev server on http://localhost:5173)
 - [ ] Post any bug as a GitHub issue with a screenshot (or fix it: see below)
 - [ ] **Your one real change:** write `docs/demo_script.md`: exact clicks in order for ~3.5 min (suggested: `tiny` → `greedy_trap` (greedy vs. flow) → `scarce` on the Compare tab → close a road → rush hour on → detour slider → Add yourself; use `scarce` and `greedy_trap` to show differences, because `normal` has plenty of seats and the algorithms look alike there), what to say at each click, and a fallback if something breaks. Include any front-end fixes you make (run `npm run build` and commit `frontend/dist` with them). Open a PR.
 - [ ] Rehearse the demo twice with a timer; screen-record one clean run as a backup
-- [ ] Slides: one title slide; your slot is the live demo (~3.5 min)
-- [ ] Report: front-end half of Implementation, and the screenshots for Testing and Results
+- [ ] Slide 12 (Live demo): rewrite your speaker notes in your own words: `docs/slides/notes/slide12_role6.md`. Set each file's status to `rewritten by <your name>`. Slide text is under your slide ids in `docs/slides/slides.yaml`
+- [ ] Report: rewrite your part of `docs/report/sections/04_implementation.md` (front end) in your own words, within the word budget in the file's header; numbers stay as `{{placeholders}}`. Set your part's status to `rewritten by <your name>`
+- [ ] `pytest` passes and `python scripts/build_deliverables.py` passes (report body still ≤ 2 pages)
+- [ ] Add your section to `CONTRIBUTIONS.md`: what you did yourself and what AI helped with (Summary ≤ 60 characters)
+- [ ] Pass the 5-question quiz at the end of your role prompt (questions from "Be ready to answer" for your role in `docs/TEAM_TASKS.md`)
 <!-- role6-checklist-end -->
 
 **Be ready to answer:**
@@ -328,15 +360,19 @@ The built app in `frontend/dist` is committed and served by FastAPI at `/`.
 - [x] Results and charts committed (every number comes from the script)
 
 <!-- role7-checklist-start -->
+- [ ] **Start here:** paste [`docs/prompts/role7.md`](prompts/role7.md) into your AI assistant (Claude Code, Cursor, ChatGPT, Copilot)
 - [ ] **Act as the instructor:** clone the repo fresh and follow ONLY the README. Anything unclear or broken: fix the README.
 - [ ] Run `pytest`; all tests must pass. Post failures in the chat.
 - [ ] `pip install -r requirements-dev.txt`, run `python scripts/run_scenarios.py`, and check `results/summary.md` matches what's committed (runtime may differ)
-- [ ] Turn `results/metrics.csv` into the report's results table (scenario × algorithm) and pick the one chart (`results/detour_sweep.png` or `compare_normal.png`)
+- [ ] Check Table 1 in `docs/report/sections/05_results.md` (a draft built from placeholders) against `results/metrics.csv`; decide which rows to keep and pick the one chart (`results/detour_sweep.png` or `compare_normal.png`)
 - [ ] **Your one real change:** a PR with your README fixes from the fresh-clone test, plus the results table and chart you'll use in the report (e.g. `results/report_table.md`)
-- [ ] Sat 6pm–Sun 6pm: merge everyone's sections into 2 pages (12 pt, single-spaced, 1-inch margins; title page and references don't count). Cut words, don't shrink the font.
-- [ ] Check every reference is real and correctly cited (`docs/report_outline.md` lists them). Add the repo link and the recording link.
-- [ ] Slides: (1) how we tested; (2) the results table; (3) the detour-sweep chart and what it shows
-- [ ] Report: Testing and Results, Team Contributions, and the final edit
+- [ ] Sat 6pm–Sun 6pm: after everyone's parts are merged, run `python scripts/build_deliverables.py` and cut words in `docs/report/sections/` until the body fits in 2 pages (12 pt, single-spaced, 1-inch margins; title page and references don't count). Never shrink the font, margins or spacing.
+- [ ] Check every reference in `docs/report/references.md` at its source and mark it `[verified by <name>]` (issue #12). Pavan adds the recording link to `docs/report/title.md`.
+- [ ] Slides 13–15 (13. Testing: N tests, all passing; 14. Results across scenarios; 15. Detour sweep on normal): rewrite your speaker notes in your own words: `docs/slides/notes/slide13_role7.md`, `docs/slides/notes/slide14_role7.md`, `docs/slides/notes/slide15_role7.md`. Set each file's status to `rewritten by <your name>`. Slide text is under your slide ids in `docs/slides/slides.yaml`
+- [ ] Report: rewrite `docs/report/sections/05_results.md` and your sentence in `07_contributions.md` in your own words, within the word budget in the file's header; numbers stay as `{{placeholders}}`. Set your part's status to `rewritten by <your name>`
+- [ ] `pytest` passes and `python scripts/build_deliverables.py` passes (report body still ≤ 2 pages)
+- [ ] Add your section to `CONTRIBUTIONS.md`: what you did yourself and what AI helped with (Summary ≤ 60 characters)
+- [ ] Pass the 5-question quiz at the end of your role prompt (questions from "Be ready to answer" for your role in `docs/TEAM_TASKS.md`)
 <!-- role7-checklist-end -->
 
 **Be ready to answer:**
