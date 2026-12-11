@@ -33,7 +33,7 @@ def compute_metrics(*, n_riders: int, seats_total: int, final: dict, route_rows:
         "totalDetourMin": round(total_detour_min, 1),
         "avgDetourMin": round(total_detour_min / matched, 2) if matched else 0.0,
         "carTripsRemoved": matched,
-        "milesSaved": round(miles_saved, 1),
+        "milesSaved": round(miles_saved, 1) + 0.0,  # + 0.0 turns -0.0 into 0.0
         "blockingPairs": blocking_count,
         "matchedBeforeRouteCheck": matched_before,
         "droppedByRouteCheck": len(dropped),

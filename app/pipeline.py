@@ -131,6 +131,7 @@ def run_algorithm(prep: Prepared, algorithm: str) -> MatchResult:
         if time_s == INF or solo_s == INF:
             continue  # this driver cannot reach campus (closed roads)
         line, nodes = _polyline(prep, prep.node_of[d.id], [prep.node_of[r] for r in order])
+        detour_s = max(0.0, time_s - solo_s)  # never below 0 (float rounding on a 0-detour route)
         miles = tt.path_length_m(nodes) / cost_sharing.METERS_PER_MILE
         depart = hhmm_to_s(d.departAfter)
         routes.append({
@@ -139,14 +140,14 @@ def run_algorithm(prep: Prepared, algorithm: str) -> MatchResult:
             "polyline": line,
             "travelTimeMin": round(time_s / 60, 2),
             "soloTimeMin": round(solo_s / 60, 2),
-            "detourMin": round((time_s - solo_s) / 60, 2),
+            "detourMin": round(detour_s / 60, 2),
             "miles": round(miles, 2),
             "departAt": s_to_hhmm(depart),
             "arriveAt": s_to_hhmm(depart + time_s),
         })
         route_rows.append({
             "riders": order,
-            "detourMin": (time_s - solo_s) / 60,
+            "detourMin": detour_s / 60,
             "miles": miles,
             "soloMilesAll": solo_miles[d.id] + sum(solo_miles[r] for r in order),
         })

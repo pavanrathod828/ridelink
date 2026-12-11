@@ -1,0 +1,64 @@
+run,scenario,condition,algorithm,max_detour_min,riders_total,riders_matched,matched_pct,seats_total,seats_filled_pct,total_detour_min,avg_detour_min,car_trips_removed,miles_saved,blocking_pairs,matched_before_route_check,dropped_by_route_check,b_pairs,b_density,degree0_riders,b_components,riders_saving_money,riders_reassigned_vs_baseline,runtime_ms
+tiny,tiny,default,greedy,10,5,4,80.0,5,80.0,13.4,3.34,4,4.1,1,4,0,12,0.8,1,1,4,,56.9
+tiny,tiny,default,flow,10,5,4,80.0,5,80.0,13.4,3.34,4,4.1,1,4,0,12,0.8,1,1,4,,57.6
+tiny,tiny,default,stable,10,5,3,60.0,5,60.0,13.3,4.43,3,0.0,0,4,1,12,0.8,1,1,1,,56.8
+normal,normal,default,greedy,10,60,59,98.3,90,65.6,71.1,1.2,59,142.7,379,60,1,1532,0.8511,0,1,58,,400.9
+normal,normal,default,flow,10,60,60,100.0,90,66.7,64.0,1.07,60,150.8,396,60,0,1532,0.8511,0,1,60,,416.2
+normal,normal,default,stable,10,60,58,96.7,90,64.4,110.3,1.9,58,115.1,0,60,2,1532,0.8511,0,1,55,,401.2
+scarce,scarce,default,greedy,10,60,28,46.7,28,100.0,27.9,1.0,28,73.8,14,28,0,533,0.8883,0,1,28,,328.3
+scarce,scarce,default,flow,10,60,28,46.7,28,100.0,22.0,0.79,28,77.9,19,28,0,533,0.8883,0,1,28,,331.9
+scarce,scarce,default,stable,10,60,28,46.7,28,100.0,35.3,1.26,28,65.3,0,28,0,533,0.8883,0,1,28,,328.3
+clustered,clustered,default,greedy,10,60,60,100.0,90,66.7,44.2,0.74,60,158.7,383,60,0,1580,0.8778,0,1,58,,409.5
+clustered,clustered,default,flow,10,60,59,98.3,90,65.6,30.5,0.52,59,163.3,467,60,1,1580,0.8778,0,1,59,,425.1
+clustered,clustered,default,stable,10,60,60,100.0,90,66.7,44.2,0.74,60,158.6,0,60,0,1580,0.8778,0,1,59,,409.7
+spread,spread,default,greedy,10,60,58,96.7,70,82.9,66.8,1.15,58,154.0,206,60,2,1466,0.8144,0,1,58,,404.0
+spread,spread,default,flow,10,60,59,98.3,70,84.3,72.2,1.22,59,151.5,223,60,1,1466,0.8144,0,1,59,,423.4
+spread,spread,default,stable,10,60,58,96.7,70,82.9,99.9,1.72,58,134.4,0,59,1,1466,0.8144,0,1,58,,403.6
+greedy_trap,greedy_trap,default,greedy,10,2,1,50.0,2,50.0,0.0,0.0,1,1.1,0,1,0,3,0.75,0,1,1,,23.8
+greedy_trap,greedy_trap,default,flow,10,2,2,100.0,2,100.0,5.2,2.58,2,0.4,1,2,0,3,0.75,0,1,1,,23.9
+greedy_trap,greedy_trap,default,stable,10,2,1,50.0,2,50.0,0.0,0.0,1,1.1,0,1,0,3,0.75,0,1,1,,23.7
+normal_rush_hour,normal,rush hour x1.5,greedy,10,60,55,91.7,90,61.1,88.8,1.61,55,135.4,245,56,1,989,0.5494,0,1,55,14,419.4
+normal_rush_hour,normal,rush hour x1.5,flow,10,60,59,98.3,90,65.6,92.4,1.57,59,148.3,279,60,1,989,0.5494,0,1,59,12,430.2
+normal_rush_hour,normal,rush hour x1.5,stable,10,60,49,81.7,90,54.4,122.8,2.51,49,98.7,0,59,10,989,0.5494,0,1,47,19,419.4
+normal_closure_bellflower,normal,Bellflower Blvd closed (Atherton St to 7th St),greedy,10,60,59,98.3,90,65.6,69.6,1.18,59,144.8,353,60,1,1512,0.84,0,1,59,13,406.6
+normal_closure_bellflower,normal,Bellflower Blvd closed (Atherton St to 7th St),flow,10,60,60,100.0,90,66.7,66.0,1.1,60,150.6,349,60,0,1512,0.84,0,1,60,10,422.3
+normal_closure_bellflower,normal,Bellflower Blvd closed (Atherton St to 7th St),stable,10,60,57,95.0,90,63.3,110.5,1.94,57,115.6,0,60,3,1512,0.84,0,1,55,13,406.8
+normal_closure_7th_ca22,normal,7th St / CA-22 closed east of campus,greedy,10,60,59,98.3,90,65.6,75.8,1.28,59,148.0,375,60,1,1483,0.8239,0,1,58,14,411.0
+normal_closure_7th_ca22,normal,7th St / CA-22 closed east of campus,flow,10,60,60,100.0,90,66.7,63.8,1.06,60,156.6,392,60,0,1483,0.8239,0,1,60,7,426.9
+normal_closure_7th_ca22,normal,7th St / CA-22 closed east of campus,stable,10,60,58,96.7,90,64.4,86.7,1.49,58,136.0,0,59,1,1483,0.8239,0,1,57,27,411.0
+normal_closure_i405,normal,"I-405 closed near campus (Bellflower Blvd to Studebaker Rd, both directions)",greedy,10,60,58,96.7,90,64.4,66.0,1.14,58,144.4,371,59,1,1482,0.8233,1,1,58,4,415.2
+normal_closure_i405,normal,"I-405 closed near campus (Bellflower Blvd to Studebaker Rd, both directions)",flow,10,60,59,98.3,90,65.6,61.5,1.04,59,151.2,430,59,0,1482,0.8233,1,1,59,9,431.0
+normal_closure_i405,normal,"I-405 closed near campus (Bellflower Blvd to Studebaker Rd, both directions)",stable,10,60,58,96.7,90,64.4,102.8,1.77,58,126.6,0,59,1,1482,0.8233,1,1,56,15,415.4
+sweep_00,normal,max detour 0 min,greedy,0,60,5,8.3,90,5.6,0.0,0.0,5,13.2,0,5,0,8,0.0044,55,5,5,,395.8
+sweep_00,normal,max detour 0 min,flow,0,60,5,8.3,90,5.6,0.0,0.0,5,13.2,0,5,0,8,0.0044,55,5,5,,396.4
+sweep_00,normal,max detour 0 min,stable,0,60,5,8.3,90,5.6,0.0,0.0,5,13.2,0,5,0,8,0.0044,55,5,5,,395.4
+sweep_02,normal,max detour 2 min,greedy,2,60,39,65.0,90,43.3,18.7,0.48,39,104.3,53,42,3,216,0.12,5,2,39,,398.0
+sweep_02,normal,max detour 2 min,flow,2,60,41,68.3,90,45.6,27.5,0.67,41,109.8,76,52,11,216,0.12,5,2,41,,401.2
+sweep_02,normal,max detour 2 min,stable,2,60,37,61.7,90,41.1,22.6,0.61,37,95.6,0,43,6,216,0.12,5,2,37,,397.7
+sweep_04,normal,max detour 4 min,greedy,4,60,47,78.3,90,52.2,34.0,0.72,47,123.5,152,54,7,504,0.28,0,1,47,,395.6
+sweep_04,normal,max detour 4 min,flow,4,60,55,91.7,90,61.1,50.9,0.93,55,145.2,138,60,5,504,0.28,0,1,55,,402.6
+sweep_04,normal,max detour 4 min,stable,4,60,47,78.3,90,52.2,56.2,1.2,47,109.7,0,56,9,504,0.28,0,1,46,,395.5
+sweep_06,normal,max detour 6 min,greedy,6,60,54,90.0,90,60.0,51.3,0.95,54,137.1,244,56,2,859,0.4772,0,1,54,,396.3
+sweep_06,normal,max detour 6 min,flow,6,60,59,98.3,90,65.6,59.9,1.02,59,148.9,251,60,1,859,0.4772,0,1,59,,406.8
+sweep_06,normal,max detour 6 min,stable,6,60,51,85.0,90,56.7,76.6,1.5,51,111.6,0,58,7,859,0.4772,0,1,50,,396.1
+sweep_08,normal,max detour 8 min,greedy,8,60,58,96.7,90,64.4,63.1,1.09,58,143.0,332,59,1,1269,0.705,0,1,57,,399.3
+sweep_08,normal,max detour 8 min,flow,8,60,60,100.0,90,66.7,64.9,1.08,60,150.4,339,60,0,1269,0.705,0,1,60,,412.2
+sweep_08,normal,max detour 8 min,stable,8,60,52,86.7,90,57.8,90.4,1.74,52,109.0,0,60,8,1269,0.705,0,1,51,,399.5
+sweep_10,normal,max detour 10 min,greedy,10,60,59,98.3,90,65.6,71.1,1.2,59,142.7,379,60,1,1532,0.8511,0,1,58,,407.1
+sweep_10,normal,max detour 10 min,flow,10,60,60,100.0,90,66.7,64.0,1.07,60,150.8,396,60,0,1532,0.8511,0,1,60,,415.4
+sweep_10,normal,max detour 10 min,stable,10,60,58,96.7,90,64.4,110.3,1.9,58,115.1,0,60,2,1532,0.8511,0,1,55,,400.4
+sweep_12,normal,max detour 12 min,greedy,12,60,59,98.3,90,65.6,71.1,1.2,59,142.7,400,60,1,1658,0.9211,0,1,58,,405.3
+sweep_12,normal,max detour 12 min,flow,12,60,60,100.0,90,66.7,64.2,1.07,60,150.7,431,60,0,1658,0.9211,0,1,60,,422.4
+sweep_12,normal,max detour 12 min,stable,12,60,59,98.3,90,65.6,113.2,1.92,59,115.3,0,60,1,1658,0.9211,0,1,56,,405.3
+sweep_14,normal,max detour 14 min,greedy,14,60,59,98.3,90,65.6,71.1,1.2,59,142.7,401,60,1,1667,0.9261,0,1,58,,416.0
+sweep_14,normal,max detour 14 min,flow,14,60,60,100.0,90,66.7,64.1,1.07,60,150.7,432,60,0,1667,0.9261,0,1,60,,432.9
+sweep_14,normal,max detour 14 min,stable,14,60,59,98.3,90,65.6,113.2,1.92,59,115.3,0,60,1,1667,0.9261,0,1,56,,416.0
+sweep_16,normal,max detour 16 min,greedy,16,60,60,100.0,90,66.7,76.6,1.28,60,143.3,401,60,0,1667,0.9261,0,1,59,,400.6
+sweep_16,normal,max detour 16 min,flow,16,60,60,100.0,90,66.7,64.1,1.07,60,150.7,432,60,0,1667,0.9261,0,1,60,,417.8
+sweep_16,normal,max detour 16 min,stable,16,60,59,98.3,90,65.6,113.2,1.92,59,115.3,0,60,1,1667,0.9261,0,1,56,,401.2
+sweep_18,normal,max detour 18 min,greedy,18,60,60,100.0,90,66.7,76.6,1.28,60,143.3,401,60,0,1667,0.9261,0,1,59,,402.9
+sweep_18,normal,max detour 18 min,flow,18,60,60,100.0,90,66.7,64.1,1.07,60,150.7,432,60,0,1667,0.9261,0,1,60,,426.9
+sweep_18,normal,max detour 18 min,stable,18,60,59,98.3,90,65.6,113.2,1.92,59,115.3,0,60,1,1667,0.9261,0,1,56,,403.3
+sweep_20,normal,max detour 20 min,greedy,20,60,60,100.0,90,66.7,76.6,1.28,60,143.3,401,60,0,1667,0.9261,0,1,59,,402.3
+sweep_20,normal,max detour 20 min,flow,20,60,60,100.0,90,66.7,64.1,1.07,60,150.7,432,60,0,1667,0.9261,0,1,60,,421.4
+sweep_20,normal,max detour 20 min,stable,20,60,60,100.0,90,66.7,123.0,2.05,60,111.4,0,60,0,1667,0.9261,0,1,57,,403.2
