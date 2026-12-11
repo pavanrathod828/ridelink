@@ -60,15 +60,18 @@ def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return 2 * r * math.asin(math.sqrt(a))
 
 
-def snap(G: nx.DiGraph, lat: float, lon: float) -> int:
+def snap(G: nx.DiGraph, lat: float, lon: float, min_degree: int = 0) -> int:
     """Return the node of G nearest to (lat, lon).
 
     Homes and pickups are not intersections, so each one is attached ("snapped")
     to its nearest intersection. A linear scan over ~4,300 nodes is fast enough
-    and easy to read.
+    and easy to read. With min_degree=2, only nodes with at least 2 roads in and
+    2 roads out are allowed (a real two-way intersection, not a dead end).
     """
     best, best_d = None, float("inf")
     for n, d in G.nodes(data=True):
+        if min_degree and (G.in_degree(n) < min_degree or G.out_degree(n) < min_degree):
+            continue
         dist = haversine_m(lat, lon, d["lat"], d["lon"])
         if dist < best_d:
             best, best_d = n, dist
@@ -137,4 +140,9 @@ def apply_conditions(
 
 
 def campus_node(G: nx.DiGraph, destination: list[float]) -> int:
-    return snap(G, destination[0], destination[1])
+    """Campus = the nearest two-way intersection to the destination point.
+
+    The exact CSULB point is on an internal driveway with a single way in, so
+    closing that one segment would cut campus off from everyone. Requiring
+    2 roads in and 2 out picks a node on the campus loop road (Beach Drive)."""
+    return snap(G, destination[0], destination[1], min_degree=2)

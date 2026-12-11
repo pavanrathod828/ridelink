@@ -164,3 +164,18 @@ def test_committed_scenarios_match_the_generator():
     assert generate(G, 30, 60, 427, "spread", "normal") == json.loads(
         (load_scenario.__globals__["SCENARIO_DIR"] / "normal.json").read_text()
     )
+
+
+def test_closing_one_road_at_campus_never_cuts_campus_off():
+    """Campus snaps to a two-way intersection, so no single closed segment isolates it."""
+    import networkx as nx
+
+    from app.graph_loader import campus_node
+    from app.models import CAMPUS_LATLON
+
+    G = get_road_graph()
+    campus = campus_node(G, CAMPUS_LATLON)
+    assert G.in_degree(campus) >= 2 and G.out_degree(campus) >= 2
+    for u, v in list(G.in_edges(campus)) + list(G.out_edges(campus)):
+        H = apply_conditions(G, closed_roads=[[u, v]])
+        assert len(nx.ancestors(H, campus)) > 0.9 * G.number_of_nodes()
