@@ -1,0 +1,120 @@
+"""Stage 3: greedy, min-cost flow, Gale-Shapley, blocking pairs, capacity."""
+
+import pytest
+
+from app.matchers import greedy, min_cost_flow, stable
+from app.pipeline import compare, list_scenarios, load_scenario, prepare
+from app.stability_check import blocking_pairs
+from tests.helpers import bipartite, driver, rider
+
+ALL = {"greedy": greedy.match, "flow": min_cost_flow.match, "stable": stable.match}
+
+
+# ------------------------------------------------------------- hand-worked 2 drivers / 3 riders
+#   D1 (1 seat):  R1 detour 5 min,  R2 detour 2 min
+#   D2 (2 seats): R2 detour 3 min,  R3 detour 4 min
+# Seats = 3 = riders, so serving everyone is possible only as
+#   D1 <- R1, D2 <- R2, R3      total detour 5 + 3 + 4 = 12 min.
+# (D1 <- R2 would leave R1 with nobody: R1 is only compatible with D1.)
+def two_by_three():
+    ds = [driver("D1", seats=1), driver("D2", seats=2)]
+    rs = [rider("R1"), rider("R2"), rider("R3")]
+    B = bipartite(ds, rs, {
+        ("D1", "R1"): (5, "08:10"), ("D1", "R2"): (2, "08:05"),
+        ("D2", "R2"): (3, "08:20"), ("D2", "R3"): (4, "08:25"),
+    })
+    return B, ds, rs
+
+
+def test_flow_hand_worked_optimum():
+    B, ds, rs = two_by_three()
+    m = min_cost_flow.match(B, ds, rs)
+    assert m == {"D1": ["R1"], "D2": ["R2", "R3"]}
+    total = sum(B[d][r]["detour_s"] for d, rs_ in m.items() for r in rs_)
+    assert total == 12 * 60
+
+
+def test_greedy_falls_into_the_hand_worked_trap():
+    B, ds, rs = two_by_three()
+    m = greedy.match(B, ds, rs)
+    # Cheapest edge D1-R2 (2 min) is taken first, so D1 is full when R1 comes up.
+    assert m == {"D1": ["R2"], "D2": ["R3"]}
+
+
+def test_greedy_trap_scenario_on_real_roads():
+    """data/scenarios/greedy_trap.json: greedy serves fewer riders than flow."""
+    res = compare(load_scenario("greedy_trap"))
+    assert res["greedy"].metrics["ridersMatched"] == 1
+    assert res["flow"].metrics["ridersMatched"] == 2
+    assert res["greedy"].metrics["ridersMatched"] < res["flow"].metrics["ridersMatched"]
+
+
+# ------------------------------------------------------------- stability
+@pytest.mark.parametrize("name", ["tiny", "normal"])
+def test_gale_shapley_has_no_blocking_pairs(name):
+    prep = prepare(load_scenario(name))
+    sc = prep.scenario
+    m = stable.match(prep.B, sc.drivers, sc.riders)
+    count, pairs = blocking_pairs(prep.B, m, {d.id: d.seats for d in sc.drivers})
+    assert count == 0 and pairs == []
+
+
+def test_checker_finds_blocking_pair_in_hand_made_unstable_matching():
+    # D1 (1 seat) and D2 (1 seat); R1 and R2 are both compatible with both.
+    #   R1 arrives earlier with D1 (08:00) than with D2 (08:30)  -> R1 prefers D1
+    #   D1's detour for R1 (1 min) is smaller than for R2 (6 min) -> D1 prefers R1
+    # Matching D1-R2, D2-R1 is unstable: (D1, R1) both prefer each other.
+    ds = [driver("D1"), driver("D2")]
+    rs = [rider("R1"), rider("R2")]
+    B = bipartite(ds, rs, {
+        ("D1", "R1"): (1, "08:00"), ("D1", "R2"): (6, "08:10"),
+        ("D2", "R1"): (2, "08:30"), ("D2", "R2"): (3, "08:40"),
+    })
+    count, pairs = blocking_pairs(B, {"D1": ["R2"], "D2": ["R1"]}, {"D1": 1, "D2": 1})
+    assert count == 1 and pairs == [["D1", "R1"]]
+    # ...and Gale-Shapley fixes it.
+    m = stable.match(B, ds, rs)
+    assert m == {"D1": ["R1"], "D2": ["R2"]}
+    assert blocking_pairs(B, m, {"D1": 1, "D2": 1})[0] == 0
+
+
+def test_unmatched_rider_and_free_seat_is_blocking():
+    ds = [driver("D1", seats=2)]
+    rs = [rider("R1"), rider("R2")]
+    B = bipartite(ds, rs, {("D1", "R1"): (1, "08:00"), ("D1", "R2"): (2, "08:00")})
+    assert blocking_pairs(B, {"D1": ["R1"]}, {"D1": 2}) == (1, [["D1", "R2"]])
+
+
+# ------------------------------------------------------------- capacity
+@pytest.mark.parametrize("name", list_scenarios())
+def test_no_driver_exceeds_seats_and_riders_ride_once(name):
+    sc = load_scenario(name)
+    seats = {d.id: d.seats for d in sc.drivers}
+    prep = prepare(sc)
+    for alg, fn in ALL.items():
+        raw = fn(prep.B, sc.drivers, sc.riders)
+        riders_seen = [r for rs in raw.values() for r in rs]
+        assert len(riders_seen) == len(set(riders_seen)), alg
+        for d, rs in raw.items():
+            assert len(rs) <= seats[d], (alg, d)
+            for r in rs:
+                assert prep.B.has_edge(d, r), (alg, d, r)  # only compatible pairs
+    for alg, res in compare(sc).items():
+        for d, rs in res.assignments.items():
+            assert len(rs) <= seats[d], (alg, d)
+
+
+def test_capacity_holds_under_rush_hour_and_detour_sweep():
+    sc = load_scenario("normal")
+    seats = {d.id: d.seats for d in sc.drivers}
+    for overrides in ({"rushHour": True}, {"maxDetourOverride": 0}, {"maxDetourOverride": 20}):
+        for res in compare(sc, overrides).values():
+            assert all(len(rs) <= seats[d] for d, rs in res.assignments.items())
+
+
+def test_flow_serves_at_least_as_many_as_others_before_route_check():
+    for name in ["tiny", "normal", "scarce", "clustered", "spread", "greedy_trap"]:
+        prep = prepare(load_scenario(name))
+        sc = prep.scenario
+        sizes = {alg: sum(len(v) for v in fn(prep.B, sc.drivers, sc.riders).values()) for alg, fn in ALL.items()}
+        assert sizes["flow"] >= sizes["greedy"] and sizes["flow"] >= sizes["stable"], (name, sizes)

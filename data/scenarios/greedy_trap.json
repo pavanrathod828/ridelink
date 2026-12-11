@@ -1,0 +1,54 @@
+{
+  "name": "greedy_trap",
+  "destination": [
+    33.7838,
+    -118.1141
+  ],
+  "drivers": [
+    {
+      "id": "D1",
+      "name": "Dana (Los Altos)",
+      "home": [
+        33.802729,
+        -118.13198
+      ],
+      "seats": 1,
+      "departAfter": "07:30",
+      "arriveBy": "09:00",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D2",
+      "name": "Marco (Belmont Heights)",
+      "home": [
+        33.769911,
+        -118.146262
+      ],
+      "seats": 1,
+      "departAfter": "08:40",
+      "arriveBy": "09:30",
+      "maxDetourMin": 10
+    }
+  ],
+  "riders": [
+    {
+      "id": "RA",
+      "name": "Rider A (on D1's way)",
+      "pickup": [
+        33.788524,
+        -118.124416
+      ],
+      "arriveBy": "09:30"
+    },
+    {
+      "id": "RB",
+      "name": "Rider B (needs to be early)",
+      "pickup": [
+        33.789902,
+        -118.143886
+      ],
+      "arriveBy": "08:15"
+    }
+  ],
+  "closedRoads": []
+}
