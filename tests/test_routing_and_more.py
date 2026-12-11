@@ -235,3 +235,33 @@ def test_closing_one_road_at_campus_never_cuts_campus_off():
     for u, v in list(G.in_edges(campus)) + list(G.out_edges(campus)):
         H = apply_conditions(G, closed_roads=[[u, v]])
         assert len(nx.ancestors(H, campus)) > 0.9 * G.number_of_nodes()
+
+
+# ------------------------------------------------------------- whole-trip blocking pairs
+def test_whole_trip_blocking_pair_counts_a_removed_pair_that_now_fits():
+    from app.stability_check import whole_trip_blocking_pairs
+
+    B, drivers, riders, node_of, tt = repair_setup(with_d2=False)
+    # Suppose repair removed (D1, RA) and D1 ended up EMPTY: RA alone fits (5 min detour),
+    # RA is unmatched and D1 has a free seat, so the removed pair is a real blocking pair.
+    assert whole_trip_blocking_pairs(B, [["D1", "RA"]], {"D1": []}, drivers, riders, node_of, tt, "C") == (
+        1, [["D1", "RA"]])
+    # D1 kept RA and repair removed (D1, RB): adding RB makes the car too long (11.7 min detour),
+    # and D1 would not swap RA for RB (equal detours, the id tie-break prefers RA). Not blocking.
+    assert whole_trip_blocking_pairs(B, [["D1", "RB"]], {"D1": ["RA"]}, drivers, riders, node_of, tt, "C") == (0, [])
+    # D1 kept RB and repair removed (D1, RA): RA + RB is too long, but D1 prefers RA to RB
+    # (id tie-break) and RA alone fits, so D1 would swap RB for RA. Blocking.
+    assert whole_trip_blocking_pairs(B, [["D1", "RA"]], {"D1": ["RB"]}, drivers, riders, node_of, tt, "C") == (
+        1, [["D1", "RA"]])
+
+
+def test_whole_trip_check_on_real_repairs_returns_only_removed_pairs():
+    from app.stability_check import whole_trip_blocking_pairs
+
+    prep = prepare(load_scenario("normal"))
+    sc = prep.scenario
+    res = compare(sc)["stable"]
+    n, pairs = whole_trip_blocking_pairs(prep.B, res.removedEdges, res.assignments, sc.drivers, sc.riders,
+                                         prep.node_of, prep.tt, prep.campus)
+    assert n == len(pairs)
+    assert all(p in res.removedEdges for p in pairs)

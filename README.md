@@ -223,18 +223,28 @@ tables are in [results/summary.md](results/summary.md).
 
 **`normal` (30 drivers, 90 seats, 60 riders, 1,532 compatible pairs):**
 
-| Algorithm | Riders matched | Total detour | Detour per rider | Blocking pairs | Repair rounds / pairs removed | Miles saved |
-|---|---|---|---|---|---|---|
-| Greedy | 59 / 60 | 71.1 min | 1.20 min | 379 | 1 / 1 | 142.7 |
-| Min-cost flow | **60 / 60** | **64.0 min** | **1.07 min** | 396 | 0 / 0 | **150.8** |
-| Stable | **60 / 60** | 113.3 min | 1.89 min | **0** | 10 / 25 | 117.4 |
+| Algorithm | Riders matched | Total detour | Detour per rider | Blocking pairs (reduced B) | Blocking pairs (whole-trip rule) | Repair rounds / pairs removed | Miles saved |
+|---|---|---|---|---|---|---|---|
+| Greedy | 59 / 60 | 71.1 min | 1.20 min | 379 | 0 | 1 / 1 | 142.7 |
+| Min-cost flow | **60 / 60** | **64.0 min** | **1.07 min** | 396 | 0 | 0 / 0 | **150.8** |
+| Stable | **60 / 60** | 113.3 min | 1.89 min | **0** | 2 | 10 / 25 | 117.4 |
+
+The two blocking-pair columns count different pairs:
+
+* **Reduced B:** blocking pairs of the final matching, judged on B after route repair.
+* **Whole-trip rule:** pairs that repair removed from B but that would block anyway. The rider
+  prefers that driver (or has no ride), and the driver can add the rider to a free seat or swap
+  out a rider it likes less, with the new car passing both full-route checks.
+
+The columns do not overlap. Add them for the total.
 
 ![Algorithms on normal](results/compare_normal.png)
 
 What the results show:
 
 * **Min-cost flow** serves the most riders with the least detour. It needed no repair on `normal`.
-* **Stable matching** has zero blocking pairs and also serves all 60, but drives 77% more
+* **Stable matching** has zero blocking pairs in the reduced B (2 under the whole-trip rule; see
+  Limitations) and also serves all 60, but drives 77% more
   (113.3 vs 64.0 min). Riders pick the driver who gets them in earliest, not the one with the
   smallest detour, so cars fill up with trips that break limits: it needed 10 repair rounds and
   lost 25 pairs from B.
@@ -277,9 +287,11 @@ all 60.
 * **Route repair is a heuristic.** It deletes one pair per broken car per round, and a deleted pair
   is never added back. So flow's "most riders" holds on the reduced B, not over every possible set
   of feasible car trips (finding that is a much harder problem).
-* **Blocking pairs are judged on the reduced B.** A pair deleted during repair is never
-  reconsidered, even if it would fit in that driver's final car. In a few cases, such a pair would
-  block the final stable matching under the true joint-route rule.
+* **Repair can hide blocking pairs.** A pair deleted during repair is never added back, even when
+  it would fit in that driver's final car. The "whole-trip rule" column in `results/metrics.csv`
+  counts these pairs. On the default scenarios, only stable on `normal` has any (2), so under the
+  whole-trip rule that matching is not perfectly stable. They also appear at rush hour (stable 2,
+  greedy 1) and at tight detour limits in the sweep (for example, 6 for flow at a 2-minute limit).
 * **No accounts, safety checks, payments or preferences** (for example, gender or smoking).
 
 ## Citations
