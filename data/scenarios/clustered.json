@@ -1,0 +1,912 @@
+{
+  "name": "clustered",
+  "destination": [
+    33.7838,
+    -118.1141
+  ],
+  "drivers": [
+    {
+      "id": "D01",
+      "name": "Ava (College Park East)",
+      "home": [
+        33.777116,
+        -118.077465
+      ],
+      "seats": 4,
+      "departAfter": "07:45",
+      "arriveBy": "08:40",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D02",
+      "name": "Gabe (Park Estates)",
+      "home": [
+        33.789386,
+        -118.142246
+      ],
+      "seats": 3,
+      "departAfter": "07:50",
+      "arriveBy": "09:40",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D03",
+      "name": "Zoe (Seal Beach)",
+      "home": [
+        33.745016,
+        -118.102163
+      ],
+      "seats": 2,
+      "departAfter": "07:50",
+      "arriveBy": "09:00",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D04",
+      "name": "Uma (Park Estates)",
+      "home": [
+        33.787854,
+        -118.139466
+      ],
+      "seats": 4,
+      "departAfter": "07:25",
+      "arriveBy": "08:55",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D05",
+      "name": "Luis (College Park East)",
+      "home": [
+        33.781234,
+        -118.080005
+      ],
+      "seats": 3,
+      "departAfter": "07:15",
+      "arriveBy": "09:40",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D06",
+      "name": "Dana (Seal Beach)",
+      "home": [
+        33.746884,
+        -118.093538
+      ],
+      "seats": 2,
+      "departAfter": "08:30",
+      "arriveBy": "09:30",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D07",
+      "name": "Elena (Seal Beach)",
+      "home": [
+        33.744595,
+        -118.099411
+      ],
+      "seats": 3,
+      "departAfter": "07:30",
+      "arriveBy": "09:00",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D08",
+      "name": "Hiro (Park Estates)",
+      "home": [
+        33.785825,
+        -118.145904
+      ],
+      "seats": 2,
+      "departAfter": "07:50",
+      "arriveBy": "09:30",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D09",
+      "name": "Ava (Seal Beach)",
+      "home": [
+        33.749436,
+        -118.100277
+      ],
+      "seats": 1,
+      "departAfter": "08:10",
+      "arriveBy": "10:00",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D10",
+      "name": "Isabel (College Park East)",
+      "home": [
+        33.78306,
+        -118.07917
+      ],
+      "seats": 2,
+      "departAfter": "07:20",
+      "arriveBy": "09:10",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D11",
+      "name": "Andre (College Park East)",
+      "home": [
+        33.780533,
+        -118.07956
+      ],
+      "seats": 3,
+      "departAfter": "08:20",
+      "arriveBy": "10:00",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D12",
+      "name": "Grace (Park Estates)",
+      "home": [
+        33.784386,
+        -118.14263
+      ],
+      "seats": 2,
+      "departAfter": "08:30",
+      "arriveBy": "09:45",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D13",
+      "name": "Emil (Seal Beach)",
+      "home": [
+        33.743724,
+        -118.097077
+      ],
+      "seats": 2,
+      "departAfter": "07:10",
+      "arriveBy": "09:20",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D14",
+      "name": "Marco (Park Estates)",
+      "home": [
+        33.789903,
+        -118.144316
+      ],
+      "seats": 4,
+      "departAfter": "07:10",
+      "arriveBy": "09:20",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D15",
+      "name": "Fatima (Seal Beach)",
+      "home": [
+        33.746785,
+        -118.1048
+      ],
+      "seats": 4,
+      "departAfter": "07:20",
+      "arriveBy": "09:00",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D16",
+      "name": "Sam (Seal Beach)",
+      "home": [
+        33.745998,
+        -118.104177
+      ],
+      "seats": 3,
+      "departAfter": "07:30",
+      "arriveBy": "08:15",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D17",
+      "name": "Kim (College Park East)",
+      "home": [
+        33.774201,
+        -118.077223
+      ],
+      "seats": 3,
+      "departAfter": "07:15",
+      "arriveBy": "08:30",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D18",
+      "name": "Chen (Park Estates)",
+      "home": [
+        33.789846,
+        -118.145196
+      ],
+      "seats": 2,
+      "departAfter": "07:25",
+      "arriveBy": "08:50",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D19",
+      "name": "Uma (Park Estates)",
+      "home": [
+        33.787588,
+        -118.145898
+      ],
+      "seats": 3,
+      "departAfter": "07:50",
+      "arriveBy": "10:00",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D20",
+      "name": "Maya (College Park East)",
+      "home": [
+        33.777822,
+        -118.077901
+      ],
+      "seats": 4,
+      "departAfter": "07:00",
+      "arriveBy": "08:45",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D21",
+      "name": "Uma (College Park East)",
+      "home": [
+        33.77987,
+        -118.079148
+      ],
+      "seats": 3,
+      "departAfter": "07:40",
+      "arriveBy": "09:30",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D22",
+      "name": "Gabe (Seal Beach)",
+      "home": [
+        33.746537,
+        -118.105425
+      ],
+      "seats": 4,
+      "departAfter": "08:20",
+      "arriveBy": "09:05",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D23",
+      "name": "Grace (College Park East)",
+      "home": [
+        33.780336,
+        -118.072669
+      ],
+      "seats": 3,
+      "departAfter": "08:10",
+      "arriveBy": "09:50",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D24",
+      "name": "Olivia (Seal Beach)",
+      "home": [
+        33.744819,
+        -118.096761
+      ],
+      "seats": 1,
+      "departAfter": "07:40",
+      "arriveBy": "09:10",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D25",
+      "name": "Luis (College Park East)",
+      "home": [
+        33.782306,
+        -118.082747
+      ],
+      "seats": 3,
+      "departAfter": "07:35",
+      "arriveBy": "09:45",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D26",
+      "name": "Hana (Seal Beach)",
+      "home": [
+        33.745019,
+        -118.095677
+      ],
+      "seats": 4,
+      "departAfter": "08:25",
+      "arriveBy": "09:15",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D27",
+      "name": "Kim (Park Estates)",
+      "home": [
+        33.789689,
+        -118.143129
+      ],
+      "seats": 4,
+      "departAfter": "07:15",
+      "arriveBy": "09:15",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D28",
+      "name": "Carla (Seal Beach)",
+      "home": [
+        33.742384,
+        -118.098393
+      ],
+      "seats": 4,
+      "departAfter": "07:15",
+      "arriveBy": "08:35",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D29",
+      "name": "Gabe (College Park East)",
+      "home": [
+        33.783839,
+        -118.080051
+      ],
+      "seats": 4,
+      "departAfter": "07:25",
+      "arriveBy": "09:05",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D30",
+      "name": "Olivia (Seal Beach)",
+      "home": [
+        33.746739,
+        -118.106352
+      ],
+      "seats": 4,
+      "departAfter": "08:05",
+      "arriveBy": "09:15",
+      "maxDetourMin": 10
+    }
+  ],
+  "riders": [
+    {
+      "id": "R01",
+      "name": "Gabe (College Park East)",
+      "pickup": [
+        33.780198,
+        -118.080376
+      ],
+      "arriveBy": "10:00"
+    },
+    {
+      "id": "R02",
+      "name": "Gabe (Seal Beach)",
+      "pickup": [
+        33.744844,
+        -118.10353
+      ],
+      "arriveBy": "09:45"
+    },
+    {
+      "id": "R03",
+      "name": "Faisal (Park Estates)",
+      "pickup": [
+        33.782586,
+        -118.141538
+      ],
+      "arriveBy": "09:15"
+    },
+    {
+      "id": "R04",
+      "name": "Fatima (Seal Beach)",
+      "pickup": [
+        33.742745,
+        -118.099109
+      ],
+      "arriveBy": "08:55"
+    },
+    {
+      "id": "R05",
+      "name": "Carla (Park Estates)",
+      "pickup": [
+        33.780791,
+        -118.142642
+      ],
+      "arriveBy": "08:35"
+    },
+    {
+      "id": "R06",
+      "name": "Nina (Park Estates)",
+      "pickup": [
+        33.784869,
+        -118.145905
+      ],
+      "arriveBy": "08:35"
+    },
+    {
+      "id": "R07",
+      "name": "Bianca (Park Estates)",
+      "pickup": [
+        33.785779,
+        -118.141504
+      ],
+      "arriveBy": "09:25"
+    },
+    {
+      "id": "R08",
+      "name": "Bianca (Park Estates)",
+      "pickup": [
+        33.789902,
+        -118.143886
+      ],
+      "arriveBy": "09:40"
+    },
+    {
+      "id": "R09",
+      "name": "Uma (Seal Beach)",
+      "pickup": [
+        33.743352,
+        -118.096372
+      ],
+      "arriveBy": "08:05"
+    },
+    {
+      "id": "R10",
+      "name": "Olivia (Seal Beach)",
+      "pickup": [
+        33.745501,
+        -118.102156
+      ],
+      "arriveBy": "10:00"
+    },
+    {
+      "id": "R11",
+      "name": "Andre (Park Estates)",
+      "pickup": [
+        33.785781,
+        -118.145846
+      ],
+      "arriveBy": "09:35"
+    },
+    {
+      "id": "R12",
+      "name": "Marco (College Park East)",
+      "pickup": [
+        33.779242,
+        -118.080606
+      ],
+      "arriveBy": "09:10"
+    },
+    {
+      "id": "R13",
+      "name": "Elena (Park Estates)",
+      "pickup": [
+        33.78352,
+        -118.146982
+      ],
+      "arriveBy": "08:25"
+    },
+    {
+      "id": "R14",
+      "name": "Ivan (College Park East)",
+      "pickup": [
+        33.775643,
+        -118.07333
+      ],
+      "arriveBy": "10:00"
+    },
+    {
+      "id": "R15",
+      "name": "Hana (Park Estates)",
+      "pickup": [
+        33.789858,
+        -118.140537
+      ],
+      "arriveBy": "09:50"
+    },
+    {
+      "id": "R16",
+      "name": "Sam (Park Estates)",
+      "pickup": [
+        33.786685,
+        -118.148084
+      ],
+      "arriveBy": "08:25"
+    },
+    {
+      "id": "R17",
+      "name": "Olivia (College Park East)",
+      "pickup": [
+        33.778486,
+        -118.078291
+      ],
+      "arriveBy": "09:25"
+    },
+    {
+      "id": "R18",
+      "name": "Priya (Park Estates)",
+      "pickup": [
+        33.785778,
+        -118.1481
+      ],
+      "arriveBy": "09:45"
+    },
+    {
+      "id": "R19",
+      "name": "Gabe (Park Estates)",
+      "pickup": [
+        33.789811,
+        -118.14429
+      ],
+      "arriveBy": "08:30"
+    },
+    {
+      "id": "R20",
+      "name": "Sam (Park Estates)",
+      "pickup": [
+        33.784415,
+        -118.145906
+      ],
+      "arriveBy": "09:35"
+    },
+    {
+      "id": "R21",
+      "name": "Ivan (Park Estates)",
+      "pickup": [
+        33.78981,
+        -118.143993
+      ],
+      "arriveBy": "10:00"
+    },
+    {
+      "id": "R22",
+      "name": "Kai (College Park East)",
+      "pickup": [
+        33.780341,
+        -118.074496
+      ],
+      "arriveBy": "08:40"
+    },
+    {
+      "id": "R23",
+      "name": "Carla (Park Estates)",
+      "pickup": [
+        33.780784,
+        -118.140864
+      ],
+      "arriveBy": "08:15"
+    },
+    {
+      "id": "R24",
+      "name": "Yusuf (Park Estates)",
+      "pickup": [
+        33.786274,
+        -118.141295
+      ],
+      "arriveBy": "09:40"
+    },
+    {
+      "id": "R25",
+      "name": "Bianca (College Park East)",
+      "pickup": [
+        33.781033,
+        -118.076281
+      ],
+      "arriveBy": "08:40"
+    },
+    {
+      "id": "R26",
+      "name": "Ximena (Park Estates)",
+      "pickup": [
+        33.790608,
+        -118.144183
+      ],
+      "arriveBy": "08:55"
+    },
+    {
+      "id": "R27",
+      "name": "Jamal (College Park East)",
+      "pickup": [
+        33.778539,
+        -118.08426
+      ],
+      "arriveBy": "08:05"
+    },
+    {
+      "id": "R28",
+      "name": "Quinn (College Park East)",
+      "pickup": [
+        33.780341,
+        -118.073595
+      ],
+      "arriveBy": "09:50"
+    },
+    {
+      "id": "R29",
+      "name": "Chen (Seal Beach)",
+      "pickup": [
+        33.743929,
+        -118.101724
+      ],
+      "arriveBy": "08:10"
+    },
+    {
+      "id": "R30",
+      "name": "Ivan (College Park East)",
+      "pickup": [
+        33.779632,
+        -118.083718
+      ],
+      "arriveBy": "08:40"
+    },
+    {
+      "id": "R31",
+      "name": "Kai (College Park East)",
+      "pickup": [
+        33.783076,
+        -118.080051
+      ],
+      "arriveBy": "09:25"
+    },
+    {
+      "id": "R32",
+      "name": "Jade (Park Estates)",
+      "pickup": [
+        33.78258,
+        -118.138294
+      ],
+      "arriveBy": "08:55"
+    },
+    {
+      "id": "R33",
+      "name": "Ximena (College Park East)",
+      "pickup": [
+        33.783821,
+        -118.076277
+      ],
+      "arriveBy": "09:20"
+    },
+    {
+      "id": "R34",
+      "name": "Kai (Seal Beach)",
+      "pickup": [
+        33.745073,
+        -118.106038
+      ],
+      "arriveBy": "09:10"
+    },
+    {
+      "id": "R35",
+      "name": "Uma (Park Estates)",
+      "pickup": [
+        33.788845,
+        -118.141559
+      ],
+      "arriveBy": "08:05"
+    },
+    {
+      "id": "R36",
+      "name": "Ximena (College Park East)",
+      "pickup": [
+        33.775162,
+        -118.078525
+      ],
+      "arriveBy": "08:05"
+    },
+    {
+      "id": "R37",
+      "name": "Kai (Park Estates)",
+      "pickup": [
+        33.782588,
+        -118.142645
+      ],
+      "arriveBy": "08:15"
+    },
+    {
+      "id": "R38",
+      "name": "Kim (Seal Beach)",
+      "pickup": [
+        33.745041,
+        -118.097712
+      ],
+      "arriveBy": "08:40"
+    },
+    {
+      "id": "R39",
+      "name": "Faisal (College Park East)",
+      "pickup": [
+        33.77883,
+        -118.079546
+      ],
+      "arriveBy": "08:45"
+    },
+    {
+      "id": "R40",
+      "name": "Kai (Park Estates)",
+      "pickup": [
+        33.783509,
+        -118.144276
+      ],
+      "arriveBy": "08:00"
+    },
+    {
+      "id": "R41",
+      "name": "Victor (College Park East)",
+      "pickup": [
+        33.77785,
+        -118.083824
+      ],
+      "arriveBy": "09:10"
+    },
+    {
+      "id": "R42",
+      "name": "Bianca (College Park East)",
+      "pickup": [
+        33.776531,
+        -118.080936
+      ],
+      "arriveBy": "08:30"
+    },
+    {
+      "id": "R43",
+      "name": "Elena (Seal Beach)",
+      "pickup": [
+        33.747588,
+        -118.097714
+      ],
+      "arriveBy": "08:25"
+    },
+    {
+      "id": "R44",
+      "name": "Jamal (College Park East)",
+      "pickup": [
+        33.777534,
+        -118.082558
+      ],
+      "arriveBy": "08:45"
+    },
+    {
+      "id": "R45",
+      "name": "Carla (Park Estates)",
+      "pickup": [
+        33.78833,
+        -118.141602
+      ],
+      "arriveBy": "09:00"
+    },
+    {
+      "id": "R46",
+      "name": "Gabe (Park Estates)",
+      "pickup": [
+        33.78259,
+        -118.14373
+      ],
+      "arriveBy": "09:40"
+    },
+    {
+      "id": "R47",
+      "name": "Ximena (Park Estates)",
+      "pickup": [
+        33.785766,
+        -118.137204
+      ],
+      "arriveBy": "10:00"
+    },
+    {
+      "id": "R48",
+      "name": "Nina (Park Estates)",
+      "pickup": [
+        33.784408,
+        -118.141507
+      ],
+      "arriveBy": "09:05"
+    },
+    {
+      "id": "R49",
+      "name": "Zoe (College Park East)",
+      "pickup": [
+        33.776454,
+        -118.077033
+      ],
+      "arriveBy": "08:25"
+    },
+    {
+      "id": "R50",
+      "name": "Zoe (Park Estates)",
+      "pickup": [
+        33.784409,
+        -118.136646
+      ],
+      "arriveBy": "09:25"
+    },
+    {
+      "id": "R51",
+      "name": "Dev (College Park East)",
+      "pickup": [
+        33.78054,
+        -118.075973
+      ],
+      "arriveBy": "08:55"
+    },
+    {
+      "id": "R52",
+      "name": "Quinn (College Park East)",
+      "pickup": [
+        33.778888,
+        -118.083424
+      ],
+      "arriveBy": "08:05"
+    },
+    {
+      "id": "R53",
+      "name": "Ava (College Park East)",
+      "pickup": [
+        33.780615,
+        -118.081442
+      ],
+      "arriveBy": "08:05"
+    },
+    {
+      "id": "R54",
+      "name": "Faisal (College Park East)",
+      "pickup": [
+        33.774647,
+        -118.078896
+      ],
+      "arriveBy": "08:50"
+    },
+    {
+      "id": "R55",
+      "name": "Elena (College Park East)",
+      "pickup": [
+        33.777862,
+        -118.072263
+      ],
+      "arriveBy": "08:30"
+    },
+    {
+      "id": "R56",
+      "name": "Carla (Park Estates)",
+      "pickup": [
+        33.780787,
+        -118.14049
+      ],
+      "arriveBy": "08:20"
+    },
+    {
+      "id": "R57",
+      "name": "Ivan (College Park East)",
+      "pickup": [
+        33.777916,
+        -118.072062
+      ],
+      "arriveBy": "08:00"
+    },
+    {
+      "id": "R58",
+      "name": "Dev (Park Estates)",
+      "pickup": [
+        33.78351,
+        -118.14367
+      ],
+      "arriveBy": "08:55"
+    },
+    {
+      "id": "R59",
+      "name": "Victor (Park Estates)",
+      "pickup": [
+        33.789935,
+        -118.141834
+      ],
+      "arriveBy": "08:20"
+    },
+    {
+      "id": "R60",
+      "name": "Nate (Seal Beach)",
+      "pickup": [
+        33.746588,
+        -118.105298
+      ],
+      "arriveBy": "09:50"
+    }
+  ],
+  "closedRoads": []
+}

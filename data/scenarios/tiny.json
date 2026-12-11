@@ -1,0 +1,93 @@
+{
+  "name": "tiny",
+  "destination": [
+    33.7838,
+    -118.1141
+  ],
+  "drivers": [
+    {
+      "id": "D01",
+      "name": "Gabe (Seal Beach)",
+      "home": [
+        33.739962,
+        -118.096224
+      ],
+      "seats": 2,
+      "departAfter": "08:10",
+      "arriveBy": "09:30",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D02",
+      "name": "Nina (College Park East)",
+      "home": [
+        33.783821,
+        -118.076277
+      ],
+      "seats": 2,
+      "departAfter": "08:15",
+      "arriveBy": "09:50",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D03",
+      "name": "Faisal (Belmont Shore)",
+      "home": [
+        33.768081,
+        -118.143744
+      ],
+      "seats": 1,
+      "departAfter": "07:45",
+      "arriveBy": "08:50",
+      "maxDetourMin": 10
+    }
+  ],
+  "riders": [
+    {
+      "id": "R01",
+      "name": "Nina (Park Estates)",
+      "pickup": [
+        33.786274,
+        -118.141295
+      ],
+      "arriveBy": "09:40"
+    },
+    {
+      "id": "R02",
+      "name": "Hana (College Park East)",
+      "pickup": [
+        33.787811,
+        -118.084645
+      ],
+      "arriveBy": "08:10"
+    },
+    {
+      "id": "R03",
+      "name": "Maya (Belmont Heights)",
+      "pickup": [
+        33.771708,
+        -118.154598
+      ],
+      "arriveBy": "08:35"
+    },
+    {
+      "id": "R04",
+      "name": "Uma (Belmont Heights)",
+      "pickup": [
+        33.768087,
+        -118.144824
+      ],
+      "arriveBy": "09:10"
+    },
+    {
+      "id": "R05",
+      "name": "Olivia (El Dorado Park Estates)",
+      "pickup": [
+        33.803441,
+        -118.081993
+      ],
+      "arriveBy": "09:40"
+    }
+  ],
+  "closedRoads": []
+}

@@ -1,0 +1,672 @@
+{
+  "name": "scarce",
+  "destination": [
+    33.7838,
+    -118.1141
+  ],
+  "drivers": [
+    {
+      "id": "D01",
+      "name": "Kim (College Park East)",
+      "home": [
+        33.780336,
+        -118.072669
+      ],
+      "seats": 3,
+      "departAfter": "07:55",
+      "arriveBy": "08:45",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D02",
+      "name": "Emil (Belmont Shore)",
+      "home": [
+        33.760448,
+        -118.147732
+      ],
+      "seats": 3,
+      "departAfter": "08:20",
+      "arriveBy": "10:00",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D03",
+      "name": "Gabe (Seal Beach)",
+      "home": [
+        33.749545,
+        -118.105851
+      ],
+      "seats": 3,
+      "departAfter": "07:50",
+      "arriveBy": "09:40",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D04",
+      "name": "Ivan (Belmont Heights)",
+      "home": [
+        33.760075,
+        -118.143295
+      ],
+      "seats": 2,
+      "departAfter": "07:25",
+      "arriveBy": "09:10",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D05",
+      "name": "Uma (Seal Beach)",
+      "home": [
+        33.75144,
+        -118.106047
+      ],
+      "seats": 4,
+      "departAfter": "07:25",
+      "arriveBy": "08:55",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D06",
+      "name": "Luis (El Dorado Park Estates)",
+      "home": [
+        33.793961,
+        -118.086556
+      ],
+      "seats": 3,
+      "departAfter": "07:15",
+      "arriveBy": "09:40",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D07",
+      "name": "Maya (Belmont Shore)",
+      "home": [
+        33.766322,
+        -118.141632
+      ],
+      "seats": 2,
+      "departAfter": "07:30",
+      "arriveBy": "09:25",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D08",
+      "name": "Tara (El Dorado Park Estates)",
+      "home": [
+        33.796416,
+        -118.079155
+      ],
+      "seats": 3,
+      "departAfter": "07:10",
+      "arriveBy": "09:20",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D09",
+      "name": "Marco (Los Altos)",
+      "home": [
+        33.797554,
+        -118.126406
+      ],
+      "seats": 3,
+      "departAfter": "07:15",
+      "arriveBy": "08:20",
+      "maxDetourMin": 10
+    },
+    {
+      "id": "D10",
+      "name": "Quinn (Seal Beach)",
+      "home": [
+        33.746277,
+        -118.112166
+      ],
+      "seats": 2,
+      "departAfter": "07:05",
+      "arriveBy": "08:20",
+      "maxDetourMin": 10
+    }
+  ],
+  "riders": [
+    {
+      "id": "R01",
+      "name": "Maya (Park Estates)",
+      "pickup": [
+        33.7826,
+        -118.147539
+      ],
+      "arriveBy": "08:25"
+    },
+    {
+      "id": "R02",
+      "name": "Andre (Belmont Shore)",
+      "pickup": [
+        33.757145,
+        -118.136437
+      ],
+      "arriveBy": "08:55"
+    },
+    {
+      "id": "R03",
+      "name": "Leah (Los Altos)",
+      "pickup": [
+        33.802729,
+        -118.13198
+      ],
+      "arriveBy": "09:05"
+    },
+    {
+      "id": "R04",
+      "name": "Hiro (Belmont Shore)",
+      "pickup": [
+        33.760055,
+        -118.128639
+      ],
+      "arriveBy": "08:10"
+    },
+    {
+      "id": "R05",
+      "name": "Andre (Seal Beach)",
+      "pickup": [
+        33.744032,
+        -118.101649
+      ],
+      "arriveBy": "09:40"
+    },
+    {
+      "id": "R06",
+      "name": "Marco (Belmont Shore)",
+      "pickup": [
+        33.758004,
+        -118.128408
+      ],
+      "arriveBy": "09:00"
+    },
+    {
+      "id": "R07",
+      "name": "Ximena (El Dorado Park Estates)",
+      "pickup": [
+        33.798038,
+        -118.076983
+      ],
+      "arriveBy": "09:15"
+    },
+    {
+      "id": "R08",
+      "name": "Nate (Park Estates)",
+      "pickup": [
+        33.792325,
+        -118.145928
+      ],
+      "arriveBy": "08:00"
+    },
+    {
+      "id": "R09",
+      "name": "Elena (Lakewood Village)",
+      "pickup": [
+        33.815988,
+        -118.129258
+      ],
+      "arriveBy": "09:15"
+    },
+    {
+      "id": "R10",
+      "name": "Kim (Belmont Shore)",
+      "pickup": [
+        33.761264,
+        -118.124405
+      ],
+      "arriveBy": "08:55"
+    },
+    {
+      "id": "R11",
+      "name": "Quinn (Los Altos)",
+      "pickup": [
+        33.806742,
+        -118.131113
+      ],
+      "arriveBy": "09:10"
+    },
+    {
+      "id": "R12",
+      "name": "Olivia (College Park East)",
+      "pickup": [
+        33.780198,
+        -118.080376
+      ],
+      "arriveBy": "08:50"
+    },
+    {
+      "id": "R13",
+      "name": "Nina (Los Altos)",
+      "pickup": [
+        33.805531,
+        -118.120772
+      ],
+      "arriveBy": "09:50"
+    },
+    {
+      "id": "R14",
+      "name": "Elena (Lakewood Village)",
+      "pickup": [
+        33.82736,
+        -118.12744
+      ],
+      "arriveBy": "08:00"
+    },
+    {
+      "id": "R15",
+      "name": "Zoe (Lakewood Village)",
+      "pickup": [
+        33.806739,
+        -118.13289
+      ],
+      "arriveBy": "08:35"
+    },
+    {
+      "id": "R16",
+      "name": "Andre (Belmont Shore)",
+      "pickup": [
+        33.759029,
+        -118.132085
+      ],
+      "arriveBy": "08:50"
+    },
+    {
+      "id": "R17",
+      "name": "Hana (Los Altos)",
+      "pickup": [
+        33.801416,
+        -118.126499
+      ],
+      "arriveBy": "08:00"
+    },
+    {
+      "id": "R18",
+      "name": "Marco (Park Estates)",
+      "pickup": [
+        33.782688,
+        -118.132667
+      ],
+      "arriveBy": "09:10"
+    },
+    {
+      "id": "R19",
+      "name": "Carla (Belmont Shore)",
+      "pickup": [
+        33.761415,
+        -118.142388
+      ],
+      "arriveBy": "08:40"
+    },
+    {
+      "id": "R20",
+      "name": "Dev (Lakewood Village)",
+      "pickup": [
+        33.822283,
+        -118.132917
+      ],
+      "arriveBy": "08:10"
+    },
+    {
+      "id": "R21",
+      "name": "Ivan (Park Estates)",
+      "pickup": [
+        33.789586,
+        -118.132227
+      ],
+      "arriveBy": "10:00"
+    },
+    {
+      "id": "R22",
+      "name": "Gabe (College Park East)",
+      "pickup": [
+        33.777965,
+        -118.07223
+      ],
+      "arriveBy": "08:45"
+    },
+    {
+      "id": "R23",
+      "name": "Kai (Belmont Shore)",
+      "pickup": [
+        33.758585,
+        -118.130782
+      ],
+      "arriveBy": "09:15"
+    },
+    {
+      "id": "R24",
+      "name": "Grace (Seal Beach)",
+      "pickup": [
+        33.745011,
+        -118.093548
+      ],
+      "arriveBy": "09:15"
+    },
+    {
+      "id": "R25",
+      "name": "Jade (College Park East)",
+      "pickup": [
+        33.775162,
+        -118.078525
+      ],
+      "arriveBy": "09:05"
+    },
+    {
+      "id": "R26",
+      "name": "Carla (Belmont Shore)",
+      "pickup": [
+        33.760613,
+        -118.12697
+      ],
+      "arriveBy": "09:20"
+    },
+    {
+      "id": "R27",
+      "name": "Hiro (Seal Beach)",
+      "pickup": [
+        33.745085,
+        -118.091427
+      ],
+      "arriveBy": "09:40"
+    },
+    {
+      "id": "R28",
+      "name": "Gabe (College Park East)",
+      "pickup": [
+        33.786076,
+        -118.076247
+      ],
+      "arriveBy": "09:35"
+    },
+    {
+      "id": "R29",
+      "name": "Ben (Park Estates)",
+      "pickup": [
+        33.777155,
+        -118.144789
+      ],
+      "arriveBy": "09:05"
+    },
+    {
+      "id": "R30",
+      "name": "Bianca (Los Altos)",
+      "pickup": [
+        33.802286,
+        -118.14107
+      ],
+      "arriveBy": "08:20"
+    },
+    {
+      "id": "R31",
+      "name": "Hana (Los Altos)",
+      "pickup": [
+        33.80242,
+        -118.133995
+      ],
+      "arriveBy": "09:15"
+    },
+    {
+      "id": "R32",
+      "name": "Faisal (Seal Beach)",
+      "pickup": [
+        33.746885,
+        -118.099394
+      ],
+      "arriveBy": "09:15"
+    },
+    {
+      "id": "R33",
+      "name": "Dana (Seal Beach)",
+      "pickup": [
+        33.746537,
+        -118.105425
+      ],
+      "arriveBy": "08:45"
+    },
+    {
+      "id": "R34",
+      "name": "Emil (Belmont Heights)",
+      "pickup": [
+        33.761641,
+        -118.148769
+      ],
+      "arriveBy": "08:00"
+    },
+    {
+      "id": "R35",
+      "name": "Sam (El Dorado Park Estates)",
+      "pickup": [
+        33.803441,
+        -118.081993
+      ],
+      "arriveBy": "09:05"
+    },
+    {
+      "id": "R36",
+      "name": "Bianca (Lakewood Village)",
+      "pickup": [
+        33.810496,
+        -118.130449
+      ],
+      "arriveBy": "09:40"
+    },
+    {
+      "id": "R37",
+      "name": "Dev (Lakewood Village)",
+      "pickup": [
+        33.817352,
+        -118.129246
+      ],
+      "arriveBy": "09:45"
+    },
+    {
+      "id": "R38",
+      "name": "Andre (Belmont Heights)",
+      "pickup": [
+        33.772623,
+        -118.148089
+      ],
+      "arriveBy": "08:30"
+    },
+    {
+      "id": "R39",
+      "name": "Ximena (Park Estates)",
+      "pickup": [
+        33.784414,
+        -118.138325
+      ],
+      "arriveBy": "09:35"
+    },
+    {
+      "id": "R40",
+      "name": "Jamal (Seal Beach)",
+      "pickup": [
+        33.743892,
+        -118.111368
+      ],
+      "arriveBy": "08:10"
+    },
+    {
+      "id": "R41",
+      "name": "Zoe (College Park East)",
+      "pickup": [
+        33.789353,
+        -118.075389
+      ],
+      "arriveBy": "09:25"
+    },
+    {
+      "id": "R42",
+      "name": "Hana (Los Altos)",
+      "pickup": [
+        33.802599,
+        -118.11842
+      ],
+      "arriveBy": "09:50"
+    },
+    {
+      "id": "R43",
+      "name": "Sam (Seal Beach)",
+      "pickup": [
+        33.741468,
+        -118.100038
+      ],
+      "arriveBy": "08:25"
+    },
+    {
+      "id": "R44",
+      "name": "Olivia (College Park East)",
+      "pickup": [
+        33.787555,
+        -118.07905
+      ],
+      "arriveBy": "09:25"
+    },
+    {
+      "id": "R45",
+      "name": "Priya (Los Altos)",
+      "pickup": [
+        33.802783,
+        -118.120861
+      ],
+      "arriveBy": "09:45"
+    },
+    {
+      "id": "R46",
+      "name": "Gabe (Seal Beach)",
+      "pickup": [
+        33.746068,
+        -118.105084
+      ],
+      "arriveBy": "08:30"
+    },
+    {
+      "id": "R47",
+      "name": "Nina (Seal Beach)",
+      "pickup": [
+        33.74518,
+        -118.110452
+      ],
+      "arriveBy": "09:35"
+    },
+    {
+      "id": "R48",
+      "name": "Nina (Park Estates)",
+      "pickup": [
+        33.789856,
+        -118.15349
+      ],
+      "arriveBy": "09:15"
+    },
+    {
+      "id": "R49",
+      "name": "Ivan (Seal Beach)",
+      "pickup": [
+        33.742026,
+        -118.097701
+      ],
+      "arriveBy": "10:00"
+    },
+    {
+      "id": "R50",
+      "name": "Kai (El Dorado Park Estates)",
+      "pickup": [
+        33.803386,
+        -118.100272
+      ],
+      "arriveBy": "08:40"
+    },
+    {
+      "id": "R51",
+      "name": "Carla (Seal Beach)",
+      "pickup": [
+        33.74121,
+        -118.108566
+      ],
+      "arriveBy": "08:15"
+    },
+    {
+      "id": "R52",
+      "name": "Yusuf (Lakewood Village)",
+      "pickup": [
+        33.810607,
+        -118.125175
+      ],
+      "arriveBy": "09:40"
+    },
+    {
+      "id": "R53",
+      "name": "Bianca (Belmont Heights)",
+      "pickup": [
+        33.761216,
+        -118.143705
+      ],
+      "arriveBy": "08:40"
+    },
+    {
+      "id": "R54",
+      "name": "Ximena (Park Estates)",
+      "pickup": [
+        33.785362,
+        -118.133472
+      ],
+      "arriveBy": "08:55"
+    },
+    {
+      "id": "R55",
+      "name": "Jamal (Belmont Heights)",
+      "pickup": [
+        33.777145,
+        -118.153505
+      ],
+      "arriveBy": "08:05"
+    },
+    {
+      "id": "R56",
+      "name": "Quinn (Belmont Shore)",
+      "pickup": [
+        33.75833,
+        -118.13922
+      ],
+      "arriveBy": "09:50"
+    },
+    {
+      "id": "R57",
+      "name": "Grace (Seal Beach)",
+      "pickup": [
+        33.741763,
+        -118.100904
+      ],
+      "arriveBy": "08:15"
+    },
+    {
+      "id": "R58",
+      "name": "Grace (Lakewood Village)",
+      "pickup": [
+        33.810745,
+        -118.132132
+      ],
+      "arriveBy": "09:30"
+    },
+    {
+      "id": "R59",
+      "name": "Jamal (Seal Beach)",
+      "pickup": [
+        33.743162,
+        -118.099936
+      ],
+      "arriveBy": "09:25"
+    },
+    {
+      "id": "R60",
+      "name": "Gabe (Los Altos)",
+      "pickup": [
+        33.791679,
+        -118.127459
+      ],
+      "arriveBy": "08:55"
+    }
+  ],
+  "closedRoads": []
+}

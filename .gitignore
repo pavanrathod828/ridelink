@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+frontend/.vite/
+npm-debug.log*
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# OSMnx cache (raw downloads; the compact data/roads.json IS committed)
+cache/
