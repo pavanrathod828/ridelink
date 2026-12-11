@@ -2,3 +2,6 @@
 osmnx>=1.9
 matplotlib>=3.8
 playwright>=1.45   # scripts/take_screenshots.py only
+imageio-ffmpeg     # scripts/record_demo.py: .webm -> .mp4 when system ffmpeg is missing or broken
+python-pptx        # scripts/build_presentation.py
+python-docx        # scripts/build_report.py
