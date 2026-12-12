@@ -29,7 +29,8 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_COLOR_INDEX
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
@@ -165,7 +166,34 @@ def add_inline(p, text: str, bold=False, italic=False):
             b, t = True, part[2:-2]
         elif part.startswith("*") and part.endswith("*") and len(part) > 2:
             i, t = True, part[1:-1]
-        set_font(p.add_run(t).font, bold=b, italic=i)
+        for piece in re.split(r"(https?://[^\s)\]]+|\[RECORDING LINK\])", t):
+            if not piece:
+                continue
+            if piece == "[RECORDING LINK]":    # unfilled placeholder: make it impossible to miss
+                run = p.add_run(piece)
+                set_font(run.font, bold=True, italic=i)
+                run.font.highlight_color = WD_COLOR_INDEX.YELLOW
+            elif re.match(r"https?://", piece):
+                url = piece.rstrip(".,;:")
+                add_link(p, url, b, i)
+                if len(url) < len(piece):
+                    set_font(p.add_run(piece[len(url):]).font, bold=b, italic=i)
+            else:
+                set_font(p.add_run(piece).font, bold=b, italic=i)
+
+
+def add_link(p, url: str, bold=False, italic=False):
+    """A clickable external hyperlink (blue, underlined); LibreOffice keeps it as a PDF link."""
+    rid = p.part.relate_to(url, RT.HYPERLINK, is_external=True)
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), rid)
+    run = p.add_run(url)
+    set_font(run.font, bold=bold, italic=italic)
+    run.font.color.rgb = RGBColor(0x05, 0x63, 0xC1)
+    run.font.underline = True
+    p._p.remove(run._r)
+    link.append(run._r)
+    p._p.append(link)
 
 
 def para(doc, text="", bold=False, italic=False, align=None, after=6, before=0, keep_next=False):
