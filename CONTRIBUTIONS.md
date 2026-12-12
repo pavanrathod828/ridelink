@@ -35,13 +35,19 @@ looks for them. `TODO` means nobody has filled the field in yet.
 
 ## Role 2: Road network and data
 
-- **Member:** TODO
-- **GitHub:** TODO
+- **Member:** Aryan Lakhani
+- **GitHub:** @Aryan4443
 - **Owns:** `app/graph_loader.py`, `app/scenario_gen.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/`
-- **Summary:** TODO
-- **What I did myself:** TODO
-- **AI assistance I used:** TODO
-- **Pull requests:** TODO
+- **Summary:** Road network stats and tests, with AI help
+- **What I did myself:** Claimed Role 2 and brainstormed with an AI assistant what to check and
+  add for the road network: which statistics to measure, which behaviors needed tests (snapping,
+  rush hour, scenario placement, closures). Ran the app, checked the results and reviewed the
+  changes before committing.
+- **AI assistance I used:** Claude Code (Anthropic) ran the measurements (graph counts from
+  `data/roads.json`, the snapping check on `tiny`, the seed check, rush-hour compatible pairs on
+  `normal`), drafted `docs/network_stats.md`, and wrote the 9 tests in
+  `tests/test_road_network.py`.
+- **Pull requests:** branch `role2-network-stats` (PR to be opened)
 
 ## Role 3: Shortest paths and the compatibility graph
 
