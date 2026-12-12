@@ -45,12 +45,15 @@ looks for them. `TODO` means nobody has filled the field in yet.
 
 ## Role 3: Shortest paths and the compatibility graph
 
-- **Member:** TODO
-- **GitHub:** TODO
+- **Member:** Aryan Lakhani
+- **GitHub:** @Aryan4443
 - **Owns:** `app/shortest_path.py`, `app/compatibility.py`
-- **Summary:** TODO
-- **What I did myself:** TODO
-- **AI assistance I used:** TODO
+- **Summary:** Second hand-worked Dijkstra test, with AI help
+- **What I did myself:** Claimed Role 3 and brainstormed with an AI assistant what the new test
+  should cover (lazy deletion, fewest edges vs fastest route, one-way asymmetry). Ran the tests.
+- **AI assistance I used:** Claude Code (Anthropic) designed the 6-node graph, worked out the
+  Dijkstra steps by hand in the test comment, wrote the two tests in `tests/test_dijkstra.py`, and
+  read the compatibility graph stats for `normal` from the app's API.
 - **Pull requests:** TODO
 
 ## Role 4: Matching algorithms (greedy, min-cost flow, route repair)
