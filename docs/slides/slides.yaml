@@ -1,4 +1,6 @@
 # Slide text for deliverables/RideLink_Presentation.pptx.
+# Presenting order (the slide order below): Aryan (Roles 2 + 3), James / An (4), Varshal (5), Fensi (6, live demo),
+# Tejas (7), Pavan (1). Each slide's tag shows the presenter's first name (from CONTRIBUTIONS.md).
 # Build: python scripts/build_deliverables.py   (never edit the .pptx by hand)
 #
 # Rules
@@ -21,7 +23,7 @@ slides:
     subtitle: Matching carpool drivers and riders on the road network around CSULB
     lines:
       - CECS 427, Section 03, Fall 2026
-      - "Team: TODO (member names, Roles 1–7)"
+      - "Team: Aryan Lakhani, James / An Nguyen, Varshal Shingala, Fensi Aghera, Tejas Diyora, Pavan Rathod"
     link: github.com/pavanrathod828/ridelink
     image: map_tiny_flow.png
     caption: "The tiny scenario: {{scenario.tiny.drivers}} drivers, {{scenario.tiny.riders}} riders, routes drawn to campus"

@@ -9,13 +9,31 @@ The app is built, tested and pushed. Your job is to **own** one part:
 * rewrite the speaker notes for your slides in your own words;
 * rewrite your report section in your own words.
 
+## Team, roles and presentation order
+
+Roles are **assigned by the lead developer**; nobody needs to claim one. Aryan is also the team
+lead: he schedules and hosts the Zoom recording ([#7](https://github.com/pavanrathod828/ridelink/issues/7))
+and collects everyone's report sections by 6pm.
+
+| Presents | Person | GitHub | Role | Issue | Slides |
+|---|---|---|---|---|---|
+| 1st | Aryan Lakhani, team lead | @Aryan4443 | 2: Road network and data | [#1](https://github.com/pavanrathod828/ridelink/issues/1) | 1–3 |
+| 2nd | Aryan Lakhani, team lead | @Aryan4443 | 3: Shortest paths and the compatibility graph | [#2](https://github.com/pavanrathod828/ridelink/issues/2) | 4–5 |
+| 3rd | James / An Nguyen | @Pleikuuu | 4: Greedy, min-cost flow, route repair | [#3](https://github.com/pavanrathod828/ridelink/issues/3) | 6–8 |
+| 4th | Varshal Shingala | @varshalshingala227 | 5: Stability and incentives | [#4](https://github.com/pavanrathod828/ridelink/issues/4) | 9–11 |
+| 5th | Fensi Aghera | (no username yet) | 6: Front end and live demo | [#5](https://github.com/pavanrathod828/ridelink/issues/5) | 12 (live demo) |
+| 6th | Tejas Diyora | (no username yet) | 7: Testing, results and report editor; also reference verification ([#12](https://github.com/pavanrathod828/ridelink/issues/12)) | [#6](https://github.com/pavanrathod828/ridelink/issues/6) | 13–15 |
+| 7th | Pavan Rathod, lead developer | @pavanrathod828 | 1: Lead developer and integration | admin #7–#11 | 16–18 |
+
+Each slide's tag shows the presenter's first name, read from [CONTRIBUTIONS.md](../CONTRIBUTIONS.md).
+
 **Start here:** [docs/prompts/START_HERE.md](prompts/START_HERE.md). It gets you set up and gives
 you a prompt to paste into your own AI assistant, which then walks you through everything below.
 Rules for AI assistants are in [CLAUDE.md](../CLAUDE.md); progress is in [STATUS.md](../STATUS.md).
 
 Each role has a GitHub issue with the same checklist:
-[open issues](https://github.com/pavanrathod828/ridelink/issues). Comment "I'll take this" to claim
-one.
+[open issues](https://github.com/pavanrathod828/ridelink/issues). Yours is assigned in the table
+above.
 
 **Definition of done** for a role: the issue checklist is ticked, your PR is merged, your report
 part is rewritten in your own words, your speaker notes are edited, you have passed the quiz, and
@@ -58,7 +76,7 @@ run `pytest`.
 
 ---
 
-## Role 1: Tech lead and integration (Pavan)
+## Role 1: Lead developer and integration (Pavan)
 
 **Owns:** whole repo, `app/main.py`, `app/pipeline.py`, `README.md`, submission
 
@@ -116,7 +134,7 @@ within 5 km of CSULB. It kept the largest strongly connected component and wrote
 - [ ] In the app, pick `tiny`, hover one driver and check that the snapped point is near their home
 - [ ] Turn on rush hour on `normal`: note how compatible pairs change (Compatibility graph tab)
 - [ ] **Your one real change:** write `docs/network_stats.md` with your counts, the seed check and the rush-hour numbers, and open a PR
-- [ ] Slides 1–3 (1. RideLink; 2. The problem: share the ride to CSULB; 3. Road graph G: the streets near campus): rewrite your speaker notes in your own words: `docs/slides/notes/slide01_role2.md`, `docs/slides/notes/slide02_role2.md`, `docs/slides/notes/slide03_role2.md`. Set each file's status to `rewritten by <your name>`. Slide text is under your slide ids in `docs/slides/slides.yaml` (slide 1: replace `Team: TODO` with the member names once everyone has claimed a role)
+- [ ] Slides 1–3 (1. RideLink; 2. The problem: share the ride to CSULB; 3. Road graph G: the streets near campus): rewrite your speaker notes in your own words: `docs/slides/notes/slide01_role2.md`, `docs/slides/notes/slide02_role2.md`, `docs/slides/notes/slide03_role2.md`. Set each file's status to `rewritten by <your name>`. Slide text is under your slide ids in `docs/slides/slides.yaml` (slide 1's team line already lists everyone; fix it if a name is wrong)
 - [ ] Report: rewrite `docs/report/sections/01_problem.md` (all) and your part of `02_network.md` (road graph G) in your own words, within the word budget in the file's header; numbers stay as `{{placeholders}}`. Set your part's status to `rewritten by <your name>`
 - [ ] `pytest` passes and `python scripts/build_deliverables.py` passes (report body still ≤ 2 pages)
 - [ ] Add your section to `CONTRIBUTIONS.md`: what you did yourself and what AI helped with (Summary ≤ 60 characters)

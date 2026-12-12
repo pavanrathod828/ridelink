@@ -48,7 +48,7 @@ SUMMARY_MAX_CHARS = 60  # one line in the report's contributions table
 
 # Short role names for the title page and the contributions table.
 ROLE_SHORT = {
-    1: "Tech lead and integration", 2: "Road network and data", 3: "Shortest paths and graph B",
+    1: "Lead developer and integration", 2: "Road network and data", 3: "Shortest paths and graph B",
     4: "Greedy, min-cost flow, routing", 5: "Stability and incentives", 6: "Front end and live demo",
     7: "Testing, results, report editor",
 }
@@ -280,6 +280,8 @@ def build(include_optional: bool = True) -> int:
         elif kind == "special" and data == "members":
             for mem in members:
                 who = mem.get("Member") or "TODO: member name"
+                if mem.get("Title"):
+                    who += f", {mem.get('Title')}"
                 para(doc, f"{who} (Role {mem.role}: {ROLE_SHORT[mem.role]})", align=center, after=0)
         elif kind == "para":
             for i, line in enumerate(data):

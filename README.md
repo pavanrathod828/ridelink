@@ -426,16 +426,18 @@ Each member writes their own section of [CONTRIBUTIONS.md](CONTRIBUTIONS.md) (in
 they used); `python scripts/build_deliverables.py` copies it into this table and the report. Don't
 edit the table here.
 
+**Presentation order** (slide order): Aryan Lakhani, team lead (Roles 2 and 3, back to back), then James / An Nguyen (Role 4), Varshal Shingala (Role 5), Fensi Aghera (Role 6, live demo), Tejas Diyora (Role 7) and Pavan Rathod, lead developer (Role 1). Roles are assigned in [docs/TEAM_TASKS.md](docs/TEAM_TASKS.md#team-roles-and-presentation-order).
+
 <!-- contributions:start -->
 | Role | Member | Owns | What they did |
 |---|---|---|---|
-| 1. Tech lead and integration | Pavan (@pavanrathod828) | whole repo, `app/main.py`, `app/pipeline.py`, README, submission | Directed the Claude Code build; repo, issues, deliverables |
-| 2. Road network and data | TODO | `app/graph_loader.py`, `app/scenario_gen.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/` | TODO |
-| 3. Shortest paths and the compatibility graph | TODO | `app/shortest_path.py`, `app/compatibility.py` | TODO |
-| 4. Matching algorithms (greedy, min-cost flow, route repair) | TODO | `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py` | TODO |
-| 5. Matching markets, stability and incentives | TODO | `app/matchers/stable.py`, `app/stability_check.py`, `app/constricted.py`, `app/cost_sharing.py` | TODO |
-| 6. Front end and live demo | TODO | `frontend/src/` | TODO |
-| 7. Testing, results and report editor | TODO | `tests/`, `scripts/run_scenarios.py`, `results/`, the final report | TODO |
+| 1. Lead developer and integration | Pavan Rathod, Lead developer (@pavanrathod828) | whole repo, `app/main.py`, `app/pipeline.py`, README, submission | Directed the Claude Code build; repo, issues, deliverables |
+| 2. Road network and data | Aryan Lakhani, Team lead (@Aryan4443) | `app/graph_loader.py`, `app/scenario_gen.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/` | TODO |
+| 3. Shortest paths and the compatibility graph | Aryan Lakhani, Team lead (@Aryan4443) | `app/shortest_path.py`, `app/compatibility.py` | TODO |
+| 4. Matching algorithms (greedy, min-cost flow, route repair) | James / An Nguyen (@Pleikuuu) | `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py` | TODO |
+| 5. Matching markets, stability and incentives | Varshal Shingala (@varshalshingala227) | `app/matchers/stable.py`, `app/stability_check.py`, `app/constricted.py`, `app/cost_sharing.py` | TODO |
+| 6. Front end and live demo | Fensi Aghera | `frontend/src/` | TODO |
+| 7. Testing, results and report editor | Tejas Diyora | `tests/`, `scripts/run_scenarios.py`, `results/`, the final report | TODO |
 <!-- contributions:end -->
 
 &nbsp;

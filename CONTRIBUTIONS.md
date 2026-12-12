@@ -12,12 +12,14 @@ requires honest contribution records (see [docs/assignment.md](docs/assignment.m
 * the Team contributions table in [README.md](README.md).
 
 Keep the field names (`- **Member:**` and the others) exactly as they are, because the builder
-looks for them. `TODO` means nobody has filled the field in yet.
+looks for them. `TODO` means nobody has filled the field in yet. `Title` is optional (team lead,
+lead developer); it is shown next to the member's name.
 
-## Role 1: Tech lead and integration
+## Role 1: Lead developer and integration
 
-- **Member:** Pavan
+- **Member:** Pavan Rathod
 - **GitHub:** @pavanrathod828
+- **Title:** Lead developer
 - **Owns:** whole repo, `app/main.py`, `app/pipeline.py`, README, submission
 - **Summary:** Directed the Claude Code build; repo, issues, deliverables
 - **What I did myself:** I directed the build with Claude Code, reviewed it, and set up the repo,
@@ -35,60 +37,64 @@ looks for them. `TODO` means nobody has filled the field in yet.
 
 ## Role 2: Road network and data
 
-- **Member:** TODO
-- **GitHub:** TODO
+- **Member:** Aryan Lakhani
+- **GitHub:** @Aryan4443
 - **Owns:** `app/graph_loader.py`, `app/scenario_gen.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/`
 - **Summary:** TODO
 - **What I did myself:** TODO
 - **AI assistance I used:** TODO
 - **Pull requests:** TODO
 
+- **Title:** Team lead
+
 ## Role 3: Shortest paths and the compatibility graph
 
-- **Member:** TODO
-- **GitHub:** TODO
+- **Member:** Aryan Lakhani
+- **GitHub:** @Aryan4443
 - **Owns:** `app/shortest_path.py`, `app/compatibility.py`
 - **Summary:** TODO
 - **What I did myself:** TODO
 - **AI assistance I used:** TODO
 - **Pull requests:** TODO
 
+- **Title:** Team lead
+
 ## Role 4: Matching algorithms (greedy, min-cost flow, route repair)
 
-- **Member:** TODO
-- **GitHub:** TODO
+- **Member:** James / An Nguyen
+- **GitHub:** @Pleikuuu
 - **Owns:** `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py`
-- **Summary:** TODO
-- **What I did myself:** TODO
+- **Summary:** TODO: add what you did in your PR
+- **What I did myself:** TODO: add what you did in your PR
 - **AI assistance I used:** TODO
 - **Pull requests:** TODO
 
 ## Role 5: Matching markets, stability and incentives
 
-- **Member:** TODO
-- **GitHub:** TODO
+- **Member:** Varshal Shingala
+- **GitHub:** @varshalshingala227
 - **Owns:** `app/matchers/stable.py`, `app/stability_check.py`, `app/constricted.py`, `app/cost_sharing.py`
-- **Summary:** TODO
-- **What I did myself:** TODO
+- **Summary:** TODO: add what you did in your PR
+- **What I did myself:** TODO: add what you did in your PR
 - **AI assistance I used:** TODO
 - **Pull requests:** TODO
 
 ## Role 6: Front end and live demo
 
-- **Member:** TODO
+- **Member:** Fensi Aghera
 - **GitHub:** TODO
 - **Owns:** `frontend/src/`
-- **Summary:** TODO
-- **What I did myself:** TODO
+- **Summary:** TODO: add what you did in your PR
+- **What I did myself:** TODO: add what you did in your PR
 - **AI assistance I used:** TODO
 - **Pull requests:** TODO
 
 ## Role 7: Testing, results and report editor
 
-- **Member:** TODO
+- **Member:** Tejas Diyora
 - **GitHub:** TODO
 - **Owns:** `tests/`, `scripts/run_scenarios.py`, `results/`, the final report
-- **Summary:** TODO
-- **What I did myself:** TODO
+- **Summary:** TODO: add what you did in your PR
+- **What I did myself:** TODO: add what you did in your PR
 - **AI assistance I used:** TODO
 - **Pull requests:** TODO

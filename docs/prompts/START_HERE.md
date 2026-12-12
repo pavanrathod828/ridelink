@@ -50,11 +50,12 @@ uvicorn app.main:app
 
 Stuck? Paste the exact error into your AI assistant together with this page.
 
-## 4. Pick a role and claim it
+## 4. Find your role
 
-Open the [issues list](https://github.com/pavanrathod828/ridelink/issues) and look at the
-**Role N** issues. [STATUS.md](../../STATUS.md) shows which ones already have an owner. Pick one
-nobody has claimed and comment **"I'll take this"** on it. Pavan assigns it to you.
+Roles are assigned by the lead developer; you don't need to claim one. The table in
+[TEAM_TASKS.md](../TEAM_TASKS.md#team-roles-and-presentation-order) and [STATUS.md](../../STATUS.md)
+show who has which role, and your name is in the title of your role's issue. Aryan Lakhani is the
+team lead: he hosts the Zoom recording and collects the report sections.
 
 | Role | Issue | Prompt to paste |
 |---|---|---|

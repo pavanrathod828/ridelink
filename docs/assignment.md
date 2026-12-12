@@ -12,7 +12,7 @@
   group.
 * The report PDF must contain **links to the GitHub repository and to the Zoom recording** of the
   presentation.
-* The handout says groups have **six members**. Our group may have seven: confirm the group size
+* The handout says groups have **six members**. Our group has six people (seven roles; Aryan holds Roles 2 and 3), so it should match; confirm the group size
   with the instructor (tracked in [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md)).
 
 ## Confirmed from the team plan (not the handout)

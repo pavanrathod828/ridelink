@@ -66,7 +66,7 @@ and check the "Likely questions". You give feedback only. Numbers stay as placeh
 python scripts/placeholders.py "{{normal.flow.b_pairs}}"). When I'm done, I change each file's
 status line to "status: rewritten by <my name>". Slide text is under my slide ids in
 docs/slides/slides.yaml.
-Slide 1 in `docs/slides/slides.yaml` says `Team: TODO`: once everyone has claimed a role, I replace it with the member names.
+Slide 1 in `docs/slides/slides.yaml` already lists the team; I fix it if a name is wrong.
 
 STEP 8. REPORT PART: `docs/report/sections/01_problem.md` (all of it, ~120 words) and my part of `docs/report/sections/02_network.md` (Part A, the road graph G, ~90 words).
 I rewrite my part in my own words, within the word budget in the file's header comment. You give

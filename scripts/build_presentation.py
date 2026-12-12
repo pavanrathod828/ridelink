@@ -207,12 +207,14 @@ class Deck:
         self.prs.slide_height = Inches(H)
         self.n = 0
 
-    def slide(self, title, role, notes, title_size=36):
+    def slide(self, title, role, notes, title_size=36, presenter=""):
         self.n += 1
         s = self.prs.slides.add_slide(self.prs.slide_layouts[6])  # blank
         if title:
-            text(s, 0.6, 0.45, 10.7, 0.9, title, size=title_size, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-        tag = box(s, 11.55, 0.6, 1.18, 0.45, [f"Role {role}"], size=14, fill=None, color=ACCENT, outline=ACCENT)
+            text(s, 0.6, 0.45, 10.3 if presenter else 10.7, 0.9, title, size=title_size, bold=True, anchor=MSO_ANCHOR.MIDDLE)
+        label = f"{presenter} · Role {role}" if presenter else f"Role {role}"
+        w = 1.75 if presenter else 1.18
+        tag = box(s, 12.73 - w, 0.6, w, 0.45, [label], size=14, fill=None, color=ACCENT, outline=ACCENT)
         tag.name = "Role tag"
         text(s, 12.2, 6.95, 0.6, 0.35, str(self.n), size=12, color=MUTED, align=PP_ALIGN.RIGHT)
         s.notes_slide.notes_text_frame.text = notes.strip()
@@ -439,10 +441,17 @@ def L_closing(s, sp):
 LAYOUTS = {name[2:]: fn for name, fn in globals().items() if name.startswith("L_")}
 
 
+def presenter_names() -> dict[int, str]:
+    """Role -> presenter's first name, from the Member field in CONTRIBUTIONS.md (shown on each slide's tag)."""
+    import build_report
+    return {m.role: (m.get("Member").split() or [""])[0] for m in build_report.read_contributions()}
+
+
 def build() -> tuple[Deck, list[str]]:
     """Build the deck; returns it plus warnings (e.g. notes outside 60-120 words)."""
     spec = yaml.safe_load(SPEC.read_text())
     deck, warnings = Deck(), []
+    presenters = presenter_names()
     for i, raw in enumerate(spec["slides"], 1):
         if raw.get("id") != i:
             raise ContentError(f"slides.yaml: slide {i} has id {raw.get('id')}; ids must run 1, 2, 3, ...")
@@ -453,7 +462,8 @@ def build() -> tuple[Deck, list[str]]:
         if not 60 <= words <= 120:
             warnings.append(f"slide {i} notes: talking points are {words} words (aim for 60-120)")
         title = None if sp["layout"] == "title" else sp["title"]
-        s = deck.slide(title, sp["role"], notes, title_size=sp.get("title_size", 36))
+        s = deck.slide(title, sp["role"], notes, title_size=sp.get("title_size", 36),
+                       presenter=presenters.get(sp["role"], ""))
         LAYOUTS[sp["layout"]](s, sp)
     deck.prs.core_properties.title = "RideLink"
     return deck, warnings

@@ -1,4 +1,4 @@
-"""Rewrite the tables in STATUS.md from GitHub and the repo (tech lead; run on an up-to-date main).
+"""Rewrite the tables in STATUS.md from GitHub and the repo (lead developer; run on an up-to-date main).
 
     python scripts/update_status.py           (needs the GitHub CLI `gh`, logged in)
 
@@ -58,8 +58,14 @@ def checkboxes(body: str) -> tuple[int, int, bool]:
 
 
 def owner(issue: dict) -> str:
+    """Assignee(s) plus the name in the issue title "... (Full Name)"; else a claim comment; else TBD."""
+    named = re.search(r"\(([^()]+)\)\s*$", issue.get("title", ""))
+    name = named.group(1) if named else ""
     if issue["assignees"]:
-        return ", ".join("@" + a["login"] for a in issue["assignees"])
+        who = ", ".join("@" + a["login"] for a in issue["assignees"])
+        return f"{name} ({who})" if name else who
+    if name:
+        return name
     for c in issue.get("comments", []):
         if re.search(r"i'?ll take (this|it)", c.get("body", ""), re.I):
             return f"@{c['author']['login']} (claimed)"

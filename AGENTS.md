@@ -1,6 +1,6 @@
 # CLAUDE.md: instructions for AI assistants working in this repo
 
-You are helping **one student** on a 7-person CECS 427 (Dynamic Networks) group project at CSULB.
+You are helping **one student** on a 6-person (7-role) CECS 427 (Dynamic Networks) group project at CSULB.
 The app is finished and tested. The student's job is to **understand and own one part** of it, make
 one real change, and rewrite their speaker notes and report part **in their own words**. Your job is
 to get them there quickly, without doing their thinking for them. (`AGENTS.md` is a copy of this
@@ -25,7 +25,7 @@ First, find out which role the student has (2–7). Their prompt is in `docs/pro
 
 ## Code map (file: what it is, owner)
 
-Roles: 1 tech lead (Pavan), 2 road network and data, 3 shortest paths and B, 4 greedy, flow and
+Roles are assigned by the lead developer: 1 lead developer (Pavan), 2 road network and data, 3 shortest paths and B, 4 greedy, flow and
 routing, 5 stability and incentives, 6 front end and demo, 7 testing, results and report.
 
 **app/** (back end, Python 3.11, FastAPI)
@@ -165,7 +165,7 @@ cd frontend && npm run build                # rebuild frontend/dist (commit it w
 
 `build_deliverables.py` exit codes: 0 = OK; 1 = report body over 2 pages (cut words); 2 = content
 error (it names the file, e.g. an unknown placeholder); 3 = LibreOffice missing, so the page check
-was skipped. Say so in the PR; the tech lead runs it before merging.
+was skipped. Say so in the PR; the lead developer runs it before merging.
 
 ## Sources of truth
 
@@ -192,11 +192,11 @@ Admin issues #7–#11 and #12 (references) are tracked in `STATUS.md`.
   `python scripts/build_deliverables.py`.
 * **Don't commit regenerated files unless the PR changes their inputs** (`results/`,
   `deliverables/`). In a role PR, run `git restore deliverables/ README.md` before committing:
-  the tech lead rebuilds `deliverables/` on `main` after merging, so seven PRs don't conflict on
+  the lead developer rebuilds `deliverables/` on `main` after merging, so seven PRs don't conflict on
   binary files. If `pytest` rewrote nothing, `results/` should show no changes; if
   `run_scenarios.py` was run only to check, `git restore results/` (runtime_ms always changes).
 * **Never change algorithm behavior** (`app/matchers/`, `app/routing.py`, `app/compatibility.py`,
-  `app/shortest_path.py`, `app/stability_check.py`) without the tech lead's approval: every number
+  `app/shortest_path.py`, `app/stability_check.py`) without the lead developer's approval: every number
   in the slides and report depends on it. If behavior does change, rerun
   `python scripts/run_scenarios.py` and `python scripts/build_deliverables.py` in the same PR.
   Adding tests is always fine.

@@ -43,6 +43,8 @@ def update_readme(members) -> bool:
     rows = ["| Role | Member | Owns | What they did |", "|---|---|---|---|"]
     for m in members:
         who = m.get("Member") or "TODO"
+        if m.get("Title"):
+            who += f", {m.get('Title')}"
         if m.get("GitHub"):
             who += f" ({m.get('GitHub')})"
         rows.append(f"| {m.role}. {m.role_name} | {who} | {m.get('Owns') or 'TODO'} | {m.get('Summary') or 'TODO'} |")
@@ -83,7 +85,7 @@ def main() -> int:
     if not r.checked:
         print(f"Report: .docx built ({r.words} words of prose in the body), but the PDF was not made and the "
               f"PAGE LIMIT WAS NOT CHECKED.\n{build_report.INSTALL_HINT}\n"
-              "If you can't install it, say so in your PR; the tech lead runs the check before merging.",
+              "If you can't install it, say so in your PR; the lead developer runs the check before merging.",
               file=sys.stderr)
         return 3
     print(f"Report body: {r.body_pages} of {build_report.MAX_BODY_PAGES} pages allowed "

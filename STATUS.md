@@ -3,7 +3,7 @@
 What's done, what's left and who's on it. New here? Start with
 [docs/prompts/START_HERE.md](docs/prompts/START_HERE.md).
 
-_Tables last updated: Sat Dec 12, 2026 08:24 by `python scripts/update_status.py`._
+_Tables last updated: Sat Dec 12, 2026 08:35 by `python scripts/update_status.py`._
 
 ## Roles
 
@@ -14,12 +14,12 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 <!-- status:roles:start -->
 | Role | Owner | Issue | Tasks done | PR | Section rewritten | Notes edited | Quiz passed |
 |---|---|---|---|---|---|---|---|
-| 2: Road network & data | @Aryan4443 (claimed) | [#1](https://github.com/pavanrathod828/ridelink/issues/1) | 0/13 | [#13](https://github.com/pavanrathod828/ridelink/pull/13) open | N | N | N |
-| 3: Shortest paths & the compatibility graph | @Aryan4443 (claimed) | [#2](https://github.com/pavanrathod828/ridelink/issues/2) | 0/12 | [#14](https://github.com/pavanrathod828/ridelink/pull/14) open | N | N | N |
-| 4: Matching algorithms: greedy & min-cost flow | TBD | [#3](https://github.com/pavanrathod828/ridelink/issues/3) | 0/15 | none | N | N | N |
-| 5: Matching markets, stability & incentives | TBD | [#4](https://github.com/pavanrathod828/ridelink/issues/4) | 0/14 | none | N | N | N |
-| 6: Front end & live demo | TBD | [#5](https://github.com/pavanrathod828/ridelink/issues/5) | 0/11 | none | N | N | N |
-| 7: Testing, results & report editor | TBD | [#6](https://github.com/pavanrathod828/ridelink/issues/6) | 0/13 | none | N | N | N |
+| 2: Road network & data (Aryan Lakhani) | Aryan Lakhani (@Aryan4443) | [#1](https://github.com/pavanrathod828/ridelink/issues/1) | 0/13 | [#13](https://github.com/pavanrathod828/ridelink/pull/13) open | N | N | N |
+| 3: Shortest paths & the compatibility graph (Aryan Lakhani) | Aryan Lakhani (@Aryan4443) | [#2](https://github.com/pavanrathod828/ridelink/issues/2) | 0/12 | [#14](https://github.com/pavanrathod828/ridelink/pull/14) open | N | N | N |
+| 4: Matching algorithms: greedy & min-cost flow (James / An Nguyen) | James / An Nguyen (@Pleikuuu) | [#3](https://github.com/pavanrathod828/ridelink/issues/3) | 0/15 | none | N | N | N |
+| 5: Matching markets, stability & incentives (Varshal Shingala) | Varshal Shingala | [#4](https://github.com/pavanrathod828/ridelink/issues/4) | 0/14 | none | N | N | N |
+| 6: Front end & live demo (Fensi Aghera) | Fensi Aghera | [#5](https://github.com/pavanrathod828/ridelink/issues/5) | 0/11 | none | N | N | N |
+| 7: Testing, results & report editor (Tejas Diyora) | Tejas Diyora | [#6](https://github.com/pavanrathod828/ridelink/issues/6) | 0/13 | none | N | N | N |
 <!-- status:roles:end -->
 
 ## Admin items (Pavan) and shared tasks
@@ -27,12 +27,12 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 <!-- status:admin:start -->
 | Issue | Item | State | Assignee |
 |---|---|---|---|
-| [#7](https://github.com/pavanrathod828/ridelink/issues/7) | Record Zoom presentation (15–18 min, all members speak) + upload link | open (0/7 ticked) | @pavanrathod828 |
+| [#7](https://github.com/pavanrathod828/ridelink/issues/7) | Record Zoom presentation (15–18 min, all members speak) + upload link | open (0/7 ticked) | @Aryan4443 |
 | [#8](https://github.com/pavanrathod828/ridelink/issues/8) | Final 2-page report PDF with repo + recording links | open (0/7 ticked) | @pavanrathod828 |
 | [#9](https://github.com/pavanrathod828/ridelink/issues/9) | Fill Team contributions table in README (real contributions only) | open (1/4 ticked) | @pavanrathod828 |
 | [#10](https://github.com/pavanrathod828/ridelink/issues/10) | Give instructor repo access (public or add as collaborator) before submitting | open (0/3 ticked) | @pavanrathod828 |
 | [#11](https://github.com/pavanrathod828/ridelink/issues/11) | Invite remaining members | open (0/5 ticked) | @pavanrathod828 |
-| [#12](https://github.com/pavanrathod828/ridelink/issues/12) | Verify every reference at its source | open (0/5 ticked) | unassigned |
+| [#12](https://github.com/pavanrathod828/ridelink/issues/12) | Verify every reference at its source (Tejas Diyora) | open (0/5 ticked) | unassigned |
 <!-- status:admin:end -->
 
 ## Deadlines
@@ -46,17 +46,19 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 
 ## What's left, in priority order
 
-1. **Claim every role.** Each teammate comments "I'll take this" on a role issue (#1–#6); Pavan
-   assigns it and invites anyone still missing (#11). Confirm the group size with the instructor
-   (the handout says six; we may be seven).
+1. **Roles are assigned** (no claiming): Aryan Lakhani (team lead) Roles 2 and 3, James / An Nguyen
+   Role 4, Varshal Shingala Role 5, Fensi Aghera Role 6, Tejas Diyora Role 7 + references (#12),
+   Pavan Rathod lead developer (Role 1). Still to do: Varshal accepts the repo invite; Fensi and
+   Tejas send their GitHub usernames so Pavan can invite them (#11). Group size: the handout says six
+   members; we are six people (Aryan holds Roles 2 and 3), so that matches.
 2. **Replace the placeholder `docs/assignment.md`** with the real Canvas handout (Pavan), then
    re-check `docs/SUBMISSION_CHECKLIST.md` against it line by line.
    *Dec 12: still blocked. `../assignment.md` isn't on disk (searched `~/Documents`, `~/Downloads`),
    so the placeholder and the checklist are unchanged. Save the handout as `docs/assignment.md`
    and the checklist re-check can run.*
-3. **Speaker notes rewritten** by each presenter before the recording (`docs/slides/notes/`), and
-   slide 1's `Team: TODO` replaced with names (Role 2, `docs/slides/slides.yaml`).
-4. **Fri Dec 11: rehearsal and Zoom recording** (#7). Upload it and put the link in
+3. **Speaker notes rewritten** by each presenter before the recording (`docs/slides/notes/`).
+   Presenting order: Aryan (Roles 2 and 3), James / An, Varshal, Fensi (live demo), Tejas, Pavan.
+4. **Rehearsal and Zoom recording** (#7, hosted by Aryan; it was planned for Fri Dec 11 and hasn't happened yet). Upload it and put the link in
    `docs/report/title.md` and the README.
 5. **Role PRs merged by Sat 6pm**: one real change, report part, notes, quiz and CONTRIBUTIONS.md
    line per role (#1–#6).
