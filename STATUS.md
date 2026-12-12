@@ -51,6 +51,9 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
    (the handout says six; we may be seven).
 2. **Replace the placeholder `docs/assignment.md`** with the real Canvas handout (Pavan), then
    re-check `docs/SUBMISSION_CHECKLIST.md` against it line by line.
+   *Dec 12: still blocked. `../assignment.md` isn't on disk (searched `~/Documents`, `~/Downloads`),
+   so the placeholder and the checklist are unchanged. Save the handout as `docs/assignment.md`
+   and the checklist re-check can run.*
 3. **Speaker notes rewritten** by each presenter before the recording (`docs/slides/notes/`), and
    slide 1's `Team: TODO` replaced with names (Role 2, `docs/slides/slides.yaml`).
 4. **Fri Dec 11: rehearsal and Zoom recording** (#7). Upload it and put the link in
