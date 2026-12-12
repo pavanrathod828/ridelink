@@ -54,7 +54,7 @@ looks for them. `TODO` means nobody has filled the field in yet.
 - **AI assistance I used:** Claude Code (Anthropic) designed the 6-node graph, worked out the
   Dijkstra steps by hand in the test comment, wrote the two tests in `tests/test_dijkstra.py`, and
   read the compatibility graph stats for `normal` from the app's API.
-- **Pull requests:** TODO
+- **Pull requests:** #14 (`role3-dijkstra-test`)
 
 ## Role 4: Matching algorithms (greedy, min-cost flow, route repair)
 
