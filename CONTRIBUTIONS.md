@@ -47,7 +47,7 @@ looks for them. `TODO` means nobody has filled the field in yet.
   `data/roads.json`, the snapping check on `tiny`, the seed check, rush-hour compatible pairs on
   `normal`), drafted `docs/network_stats.md`, and wrote the 9 tests in
   `tests/test_road_network.py`.
-- **Pull requests:** branch `role2-network-stats` (PR to be opened)
+- **Pull requests:** #13 (`role2-network-stats`)
 
 ## Role 3: Shortest paths and the compatibility graph
 
