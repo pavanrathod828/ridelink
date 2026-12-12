@@ -3,7 +3,7 @@
 What's done, what's left and who's on it. New here? Start with
 [docs/prompts/START_HERE.md](docs/prompts/START_HERE.md).
 
-_Tables last updated: Thu Dec 10, 2026 23:00 by `python scripts/update_status.py`._
+_Tables last updated: Sat Dec 12, 2026 08:24 by `python scripts/update_status.py`._
 
 ## Roles
 
@@ -14,8 +14,8 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 <!-- status:roles:start -->
 | Role | Owner | Issue | Tasks done | PR | Section rewritten | Notes edited | Quiz passed |
 |---|---|---|---|---|---|---|---|
-| 2: Road network & data | TBD | [#1](https://github.com/pavanrathod828/ridelink/issues/1) | 0/13 | none | N | N | N |
-| 3: Shortest paths & the compatibility graph | TBD | [#2](https://github.com/pavanrathod828/ridelink/issues/2) | 0/12 | none | N | N | N |
+| 2: Road network & data | @Aryan4443 (claimed) | [#1](https://github.com/pavanrathod828/ridelink/issues/1) | 0/13 | [#13](https://github.com/pavanrathod828/ridelink/pull/13) open | N | N | N |
+| 3: Shortest paths & the compatibility graph | @Aryan4443 (claimed) | [#2](https://github.com/pavanrathod828/ridelink/issues/2) | 0/12 | [#14](https://github.com/pavanrathod828/ridelink/pull/14) open | N | N | N |
 | 4: Matching algorithms: greedy & min-cost flow | TBD | [#3](https://github.com/pavanrathod828/ridelink/issues/3) | 0/15 | none | N | N | N |
 | 5: Matching markets, stability & incentives | TBD | [#4](https://github.com/pavanrathod828/ridelink/issues/4) | 0/14 | none | N | N | N |
 | 6: Front end & live demo | TBD | [#5](https://github.com/pavanrathod828/ridelink/issues/5) | 0/11 | none | N | N | N |
