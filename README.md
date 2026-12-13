@@ -436,8 +436,8 @@ edit the table here.
 | 3. Shortest paths and the compatibility graph | Aryan Lakhani, Team lead (@Aryan4443) | `app/shortest_path.py`, `app/compatibility.py` |
 | 4. Matching algorithms (greedy, min-cost flow, route repair) | An (James) Nguyen (@Pleikuuu) | `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py` |
 | 5. Matching markets, stability and incentives | Varshal Shingala (@varshalshingala227) | `app/matchers/stable.py`, `app/stability_check.py`, `app/constricted.py`, `app/cost_sharing.py` |
-| 6. Front end and live demo | Fensi Aghera | `frontend/src/` |
-| 7. Testing, results and report editor | Tejas Diyora | `tests/`, `scripts/run_scenarios.py`, `results/`, the final report |
+| 6. Front end and live demo | Fensi Aghera (@FensiAghera) | `frontend/src/` |
+| 7. Testing, results and report editor | Tejas Diyora (@TejasDiyora) | `tests/`, `scripts/run_scenarios.py`, `results/`, the final report |
 
 Each member's contributions: see [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 <!-- contributions:end -->

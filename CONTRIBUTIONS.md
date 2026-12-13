@@ -13,7 +13,7 @@ requires honest contribution records (see [docs/assignment.md](docs/assignment.m
 
 Keep the field names (`- **Member:**` and the others) exactly as they are, because the builder
 looks for them. `Title` is optional (team lead, lead developer); it is shown next to the member's
-name. `—` under GitHub means the member has no GitHub account.
+name.
 
 ## Role 1: Lead developer and integration
 
@@ -104,7 +104,7 @@ name. `—` under GitHub means the member has no GitHub account.
 ## Role 6: Front end and live demo
 
 - **Member:** Fensi Aghera
-- **GitHub:** —
+- **GitHub:** @FensiAghera
 - **Owns:** `frontend/src/`
 - **Summary:** Narrated the slide 12 demo video in the recording
 - **What I did myself:** Narrated the slide 12 demo video (the app running seven steps) during
@@ -115,7 +115,7 @@ name. `—` under GitHub means the member has no GitHub account.
 ## Role 7: Testing, results and report editor
 
 - **Member:** Tejas Diyora
-- **GitHub:** —
+- **GitHub:** @TejasDiyora
 - **Owns:** `tests/`, `scripts/run_scenarios.py`, `results/`, the final report
 - **Summary:** Presented testing and results (slides 13–15)
 - **What I did myself:** Presented slides 13–15 in the recorded presentation. Agreed that Aryan

@@ -49,7 +49,7 @@ Last updated: Dec 10, 2026.
 | Each section rewritten by its owner in their own words (the report goes through Turnitin) | **pending** | `docs/report/sections/`: every part still says `status: AI draft`. Owners in [report/README.md](report/README.md); progress in [STATUS.md](../STATUS.md) |
 | Team contributions table | done | Role, member and a one-line contribution for every role, built from [CONTRIBUTIONS.md](../CONTRIBUTIONS.md). Issue #9 |
 | Group member names on the title page | **pending** | From the **Member** lines in [CONTRIBUTIONS.md](../CONTRIBUTIONS.md) |
-| Group size matches the handout | **pending** | The handout says six members. We are six people holding seven roles (Aryan Lakhani has Roles 2 and 3). Confirm with the instructor. Issue #11 |
+| Group size matches the handout | **pending** | The handout says six members. We are six people holding seven roles (Aryan Lakhani has Roles 2 and 3). Confirm with the instructor. (Was tracked in #11, closed Dec 13 once all six were invited.) |
 | Repo link in the report PDF | done | Title page (`docs/report/title.md`) |
 | Recording link in the report PDF | **pending** | "[RECORDING LINK]" in `docs/report/title.md`. Issues #7, #8 |
 | References checked against the real sources | done | All 12 entries in `docs/report/references.md` checked on Dec 13 (DOI records and URLs). Issue #12 |

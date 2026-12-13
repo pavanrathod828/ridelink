@@ -3,7 +3,7 @@
 What's done, what's left and who's on it. New here? Start with
 [docs/prompts/START_HERE.md](docs/prompts/START_HERE.md).
 
-_Tables last updated: Sun Dec 13, 2026 11:12 by `python scripts/update_status.py`._
+_Tables last updated: Sun Dec 13, 2026 11:31 by `python scripts/update_status.py`._
 
 ## Roles
 
@@ -31,7 +31,7 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 | [#8](https://github.com/pavanrathod828/ridelink/issues/8) | Final 2-page report PDF with repo + recording links | open (0/7 ticked) | @pavanrathod828 |
 | [#9](https://github.com/pavanrathod828/ridelink/issues/9) | Fill Team contributions table in README (real contributions only) | open (1/4 ticked) | @pavanrathod828 |
 | [#10](https://github.com/pavanrathod828/ridelink/issues/10) | Give instructor repo access (public or add as collaborator) before submitting | open (0/3 ticked) | @pavanrathod828 |
-| [#11](https://github.com/pavanrathod828/ridelink/issues/11) | Invite remaining members | open (0/5 ticked) | @pavanrathod828 |
+| [#11](https://github.com/pavanrathod828/ridelink/issues/11) | Invite remaining members | closed (0/5 ticked) | @pavanrathod828 |
 | [#12](https://github.com/pavanrathod828/ridelink/issues/12) | Verify every reference at its source (Tejas Diyora) | open (0/5 ticked) | unassigned |
 <!-- status:admin:end -->
 
@@ -48,8 +48,8 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 
 1. **Roles are assigned** (no claiming): Aryan Lakhani (team lead) Roles 2 and 3, An (James) Nguyen
    Role 4, Varshal Shingala Role 5, Fensi Aghera Role 6, Tejas Diyora Role 7 + references (#12),
-   Pavan Rathod lead developer (Role 1). Still to do: Varshal accepts the repo invite; Fensi and
-   Tejas send their GitHub usernames so Pavan can invite them (#11). Group size: the handout says six
+   Pavan Rathod lead developer (Role 1). All six are invited (#11 closed Dec 13); still to do:
+   Varshal (@varshalshingala227), Fensi (@FensiAghera) and Tejas (@TejasDiyora) accept the repo invite. Group size: the handout says six
    members; we are six people (Aryan holds Roles 2 and 3), so that matches.
 2. **Replace the placeholder `docs/assignment.md`** with the real Canvas handout (Pavan), then
    re-check `docs/SUBMISSION_CHECKLIST.md` against it line by line.
