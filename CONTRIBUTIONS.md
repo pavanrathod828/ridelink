@@ -73,10 +73,14 @@ lead developer); it is shown next to the member's name.
 - **Member:** An (James) Nguyen
 - **GitHub:** @Pleikuuu
 - **Owns:** `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py`
-- **Summary:** TODO: add what you did in your PR
-- **What I did myself:** TODO: add what you did in your PR
-- **AI assistance I used:** TODO
-- **Pull requests:** TODO
+- **Summary:** Flow test, greedy-trap walkthrough, and slides 6-8
+- **What I did myself:** I ran RideLink on my computer and compared the results for
+  `greedy_trap` and `normal` in the app. I ran the original test suite and then ran
+  the new flow test after it was added. I also reviewed slides 6-8 and practiced
+  explaining the matching results and route repair.
+- **AI assistance I used:** Codex drafted the flow test, walkthrough, report section,
+  and speaker notes, for me and helped me revise slides 6-8.
+- **Pull requests:** #17 (`role4-flow-test`), closes issue #3
 
 ## Role 5: Matching markets, stability and incentives
 
