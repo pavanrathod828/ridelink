@@ -160,7 +160,8 @@ def gather_todo(has_placeholder: bool, has_link: bool) -> list[str]:
     behind = run(["git", "rev-list", "--count", "HEAD..origin/main"]).stdout.strip()
     if behind not in ("", "0"):
         todo.append(f"**This checkout is {behind} commit(s) behind origin/main.** Run `git pull` and re-run this script.")
-    dirty = run(["git", "status", "--porcelain"]).stdout.strip()
+    # deliverables/ is rebuilt by step 1 (new timestamps inside), so it doesn't count as a local change
+    dirty = run(["git", "status", "--porcelain", "--", ".", ":(exclude)deliverables"]).stdout.strip()
     if dirty:
         todo.append("**Uncommitted changes in the repo** are included in this package but not on GitHub.")
     return todo
