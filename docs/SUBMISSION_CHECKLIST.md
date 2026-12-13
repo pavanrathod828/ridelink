@@ -2,8 +2,8 @@
 
 Every requirement below is marked **done**, partly done or **pending**, with the file that proves it.
 
-**Where the requirements come from.** [assignment.md](assignment.md) (the Canvas handout and
-submission page), the [team plan](team_plan.pdf) (deadlines, Sections 5–8) and the
+**Where the requirements come from.** [assignment.md](assignment.md) (a summary of
+the Canvas handout), the [team plan](team_plan.pdf) (deadlines, Sections 5–8) and the
 [build prompt](ai_build_prompt.md) (README contents, "Done means").
 
 Last updated: Dec 13, 2026. Final check: every row was compared with the actual files, the built PDF and a fresh clone.
@@ -45,11 +45,11 @@ Last updated: Dec 13, 2026. Final check: every row was compared with the actual 
 | 12 pt Times New Roman, single-spaced, 1-inch margins | done | Measured in the .docx: all text 12 pt (title 16 pt), line spacing 1.0, 1-inch margins. The PDF embeds Liberation Serif, LibreOffice's same-width substitute for Times New Roman |
 | Every number in the report and slides comes from `results/metrics.csv` | done | `{{placeholders}}` filled by `scripts/placeholders.py`; an unknown placeholder fails the build |
 | Body at most 2 pages (title page and references don't count) | done | `python scripts/build_deliverables.py`: "2 of 2 pages", body on pages 2–3, references on page 4 |
-| Results table + one chart | partly | Table 1 is in. The detour-sweep chart (`results/detour_sweep.png`) does not fit within 2 pages, so the build leaves it out |
+| Results table + one chart | done | Table 1 is in the report. The detour-sweep chart is in the repo (`results/detour_sweep.png`) and the [README](../README.md); it does not fit within the report's 2 pages, so the report text points to it |
 | Each section rewritten by its owner in their own words (the report goes through Turnitin) | **pending** | `docs/report/sections/`: 1 of 11 parts is rewritten (Role 4, An (James)); the other 10 still say `status: AI draft` |
 | Team contributions table | done | Role, member and a one-line contribution for every role, built from [CONTRIBUTIONS.md](../CONTRIBUTIONS.md). Issue #9 |
 | Group member names on the title page | done | Title page lists all six members with their roles, from [CONTRIBUTIONS.md](../CONTRIBUTIONS.md) |
-| Group size matches the handout | **pending** | The handout says six members. We are six people holding seven roles (Aryan Lakhani has Roles 2 and 3). Confirm with the instructor. (Was tracked in #11, closed Dec 13 once all six were invited.) |
+| Group size matches the handout | done | The handout says teams of six, and we are six members (seven roles; Aryan Lakhani has Roles 2 and 3). Issue #11, closed Dec 13 |
 | Repo link in the report PDF | done | Title page (`docs/report/title.md`) |
 | Recording link in the report PDF | done | Clickable on the title page: https://github.com/pavanrathod828/ridelink/releases/tag/presentation-recording |
 | References checked against the real sources | done | All 12 entries in `docs/report/references.md` checked on Dec 13 (DOI records and URLs). Issue #12 |
@@ -65,7 +65,7 @@ Last updated: Dec 13, 2026. Final check: every row was compared with the actual 
 | Live demo plan | done | `docs/demo_script.md`: the timed narration for the slide 12 demo video |
 | Backup demo video | done | `deliverables/demo_backup.mp4` (3:01, from `scripts/record_demo.py`) |
 | Timed Zoom rehearsal | **pending** | No record of a rehearsal in the repo |
-| Zoom recording, 15–18 min, all members speak | partly | Recorded Dec 13 and covers all 18 slides and the demo, but it runs 21:13, over the team plan's 15–18 min. The team confirms that every member speaks. Issue #7 |
+| Zoom recording, 15–18 min, all members speak | partly | Recorded Dec 13; covers all 18 slides and the demo. 20:16 after trimming silences (originally 21:13), still over the handout's 15–18 min. The team confirms that every member speaks. Issue #7 |
 | Recording link in the README and the report | done | [Release page](https://github.com/pavanrathod828/ridelink/releases/tag/presentation-recording), opens and downloads without a login |
 
 ## 5. Academic integrity

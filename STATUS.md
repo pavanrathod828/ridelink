@@ -3,7 +3,7 @@
 What's done, what's left and who's on it. New here? Start with
 [docs/prompts/START_HERE.md](docs/prompts/START_HERE.md).
 
-_Tables last updated: Sun Dec 13, 2026 12:27 by `python scripts/update_status.py`._
+_Tables last updated: Sun Dec 13, 2026 14:57 by `python scripts/update_status.py`._
 
 ## Roles
 
@@ -51,14 +51,11 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
    Pavan Rathod lead developer (Role 1). All six are invited (#11 closed Dec 13); still to do:
    Varshal (@varshalshingala227) and Fensi (@FensiAghera) accept the repo invite. Group size: the handout says six
    members; we are six people (Aryan holds Roles 2 and 3), so that matches.
-2. **Replace the placeholder `docs/assignment.md`** with the real Canvas handout (Pavan), then
-   re-check `docs/SUBMISSION_CHECKLIST.md` against it line by line.
-   *Dec 12: still blocked. `../assignment.md` isn't on disk (searched `~/Documents`, `~/Downloads`),
-   so the placeholder and the checklist are unchanged. Save the handout as `docs/assignment.md`
-   and the checklist re-check can run.*
+2. **Canvas handout: done Dec 13.** `docs/assignment.md` now holds a summary of the handout, and
+   `docs/SUBMISSION_CHECKLIST.md` was checked against it.
 3. **Speaker notes rewritten** by each presenter before the recording (`docs/slides/notes/`).
    Presenting order: Aryan (Roles 2 and 3), An (James), Varshal, Fensi (live demo), Tejas, Pavan.
-4. **Zoom recording: done Dec 13** (21:13, [release page](https://github.com/pavanrathod828/ridelink/releases/tag/presentation-recording)). The link is in
+4. **Zoom recording: done Dec 13** (20:16 with silences trimmed, over the 15–18 min target; [release page](https://github.com/pavanrathod828/ridelink/releases/tag/presentation-recording)). The link is in
    `docs/report/title.md` and the README.
 5. **Role PRs merged by Sat 6pm**: one real change, report part, notes, quiz and CONTRIBUTIONS.md
    line per role (#1–#6).

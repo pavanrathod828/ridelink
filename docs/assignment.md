@@ -1,31 +1,33 @@
 # CECS 427 group project: assignment and submission requirements
 
-> **PLACEHOLDER: Pavan, replace this page with the real Canvas handout.**
-> The handout (`../assignment.md`) was not on disk when this repo was organized (Dec 10, 2026), so
-> this page holds **only** the facts Pavan confirmed from it. Nothing below was invented. Paste the
-> full handout text here, then re-check [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) against
-> it line by line.
+## Summary of the Canvas handout
 
-## Confirmed from the handout
+This is a summary, not the full text. Pavan supplied it from the Canvas page on Dec 13, 2026. If it
+and Canvas ever differ, Canvas is right. [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) tracks
+each requirement.
 
-* **One PDF report per group**, submitted through **Turnitin** on Canvas. It counts for the whole
-  group.
-* The report PDF must contain **links to the GitHub repository and to the Zoom recording** of the
-  presentation.
-* The handout says groups have **six members**. Our group has six people (seven roles; Aryan holds Roles 2 and 3), so it should match; confirm the group size
-  with the instructor (tracked in [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md)).
+* **Teams** of six.
+* **Application:** represents a network with nodes and edges, implements a CECS 427 algorithm,
+  accepts input, produces a meaningful result, and is tested on several scenarios.
+* **Repository:** includes the source code, a README, install and run instructions, dependencies and
+  sample data, testing instructions, citations, and each member's contributions.
+* **Report:** 2 pages, 12 pt, single-spaced, 1-inch margins (excluding the title page and
+  references), with these sections: Problem Statement, Network Perspective, Application and
+  Algorithm, Implementation, Testing and Results, Evaluation, Team Contributions, References.
+* **Presentation:** 15–18 minutes; all six members contribute.
+* **Integrity:** credit all external material, including AI. Students must be able to explain all
+  the code.
+* **Submission:** one PDF report with links to the repository and the Zoom recording, submitted
+  through Turnitin. It counts for the whole group. Due Dec 13, 11:59pm.
 
-## Confirmed from the team plan (not the handout)
+## Extra rules from the team plan (not the handout)
 
-These come from [team_plan.pdf](team_plan.pdf), which the team wrote from the handout:
+These come from [team_plan.pdf](team_plan.pdf):
 
-* Report: body at most **2 pages**, 12 pt Times New Roman, single-spaced, 1-inch margins; the
-  title page and references don't count.
-* Presentation: a recorded Zoom presentation of **15–18 minutes** in which **every member speaks**,
-  with a live demo.
-* Source code in a GitHub repository with a README.
-* Deadlines: Zoom recording Fri Dec 11 (time TBD); sections and PRs Sat Dec 12, 6:00pm; final
-  report Sun Dec 13, 6:00pm; submission Sun Dec 13, 11:59pm.
+* Report font: Times New Roman.
+* The presentation includes a demo of the app.
+* Team deadlines: Zoom recording Fri Dec 11; sections and PRs Sat Dec 12, 6:00pm; final report Sun
+  Dec 13, 6:00pm.
 
 ## Academic integrity (as the team applies it)
 
