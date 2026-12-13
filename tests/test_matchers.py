@@ -34,6 +34,31 @@ def test_flow_hand_worked_optimum():
     assert total == 12 * 60
 
 
+def test_flow_prefers_lower_detour_when_both_assignments_serve_everyone():
+    drivers = [driver("D1", seats=2), driver("D2", seats=1)]
+    riders = [rider("R1"), rider("R2"), rider("R3")]
+    graph = bipartite(drivers, riders, {
+        ("D1", "R1"): (1, "08:10"),
+        ("D1", "R2"): (4, "08:10"),
+        ("D1", "R3"): (2, "08:10"),
+        ("D2", "R1"): (2, "08:10"),
+        ("D2", "R2"): (8, "08:10"),
+    })
+
+    # D1 must take R3. If D2 takes R1, the total is 4 + 2 + 2 = 8 minutes.
+    # If D2 takes R2, the total is 1 + 2 + 8 = 11 minutes.
+    matches = min_cost_flow.match(graph, drivers, riders)
+
+    assert set(matches["D1"]) == {"R2", "R3"}
+    assert matches["D2"] == ["R1"]
+    total_detour = sum(
+        graph[driver_id][rider_id]["detour_s"]
+        for driver_id, rider_ids in matches.items()
+        for rider_id in rider_ids
+    )
+    assert total_detour == 8 * 60
+
+
 def test_greedy_falls_into_the_hand_worked_trap():
     B, ds, rs = two_by_three()
     m = greedy.match(B, ds, rs)
