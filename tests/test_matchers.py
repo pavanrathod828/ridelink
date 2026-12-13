@@ -159,3 +159,45 @@ def test_flow_serves_at_least_as_many_riders_after_repair(name):
     flow = res["flow"].metrics["ridersMatched"]
     assert flow >= res["greedy"].metrics["ridersMatched"], name
     assert flow >= res["stable"].metrics["ridersMatched"], name
+
+
+# ------------------------------------------------------------- second hand-solved Gale-Shapley (Role 5)
+# 3 drivers, 4 riders. D1 has 1 seat, D2 has 2 seats, D3 has 1 seat.
+# Edges of B as (detour in min, arrival at campus):
+#   D1-R1 (6, 08:00)  D1-R2 (3, 08:05)  D1-R3 (5, 08:02)
+#   D2-R1 (4, 08:10)  D2-R3 (2, 08:15)  D2-R4 (7, 08:05)
+#   D3-R2 (5, 08:20)  D3-R4 (1, 08:10)
+#
+# Preferences (riders: earliest arrival first; drivers: smallest detour first):
+#   R1: D1 (08:00), D2 (08:10)          D1: R2 (3), R3 (5), R1 (6)
+#   R2: D1 (08:05), D3 (08:20)          D2: R3 (2), R1 (4), R4 (7)
+#   R3: D1 (08:02), D2 (08:15)          D3: R4 (1), R2 (5)
+#   R4: D2 (08:05), D3 (08:10)
+#
+# Rounds (free riders wait in a queue, R1 R2 R3 R4 to start):
+#   R1 -> D1: D1 holds [R1]
+#   R2 -> D1: D1 has 1 seat, prefers R2 (3) to R1 (6): holds [R2], rejects R1
+#   R3 -> D1: D1 prefers R2 (3) to R3 (5): keeps [R2], rejects R3
+#   R4 -> D2: D2 holds [R4]
+#   R1 -> D2 (R1's 2nd choice): D2 has 2 seats: holds [R1, R4]
+#   R3 -> D2 (R3's 2nd choice): D2 prefers R3 (2), R1 (4) to R4 (7): holds [R1, R3], rejects R4
+#   R4 -> D3 (R4's 2nd choice): D3 holds [R4]
+# Nobody is free: D1 [R2], D2 [R1, R3], D3 [R4]. Every rider is served.
+#
+# Stable: R2 got their 1st choice. R1 and R3 prefer D1, but D1 prefers its R2 to both.
+# R4 prefers D2, but D2 prefers both of its riders (2, 4) to R4 (7). No blocking pair.
+def test_second_hand_solved_gale_shapley():
+    ds = [driver("D1", seats=1), driver("D2", seats=2), driver("D3", seats=1)]
+    rs = [rider("R1"), rider("R2"), rider("R3"), rider("R4")]
+    B = bipartite(ds, rs, {
+        ("D1", "R1"): (6, "08:00"), ("D1", "R2"): (3, "08:05"), ("D1", "R3"): (5, "08:02"),
+        ("D2", "R1"): (4, "08:10"), ("D2", "R3"): (2, "08:15"), ("D2", "R4"): (7, "08:05"),
+        ("D3", "R2"): (5, "08:20"), ("D3", "R4"): (1, "08:10"),
+    })
+    m = stable.match(B, ds, rs)
+    assert m == {"D1": ["R2"], "D2": ["R1", "R3"], "D3": ["R4"]}
+    assert blocking_pairs(B, m, {"D1": 1, "D2": 2, "D3": 1}) == (0, [])
+    # Giving D2 R1 and R4 instead (R3 left out) is NOT stable: R3 has no ride and D2 prefers
+    # R3 (2) to R4 (7), so (D2, R3) is a blocking pair.
+    unstable = {"D1": ["R2"], "D2": ["R1", "R4"], "D3": []}
+    assert blocking_pairs(B, unstable, {"D1": 1, "D2": 2, "D3": 1})[0] >= 1

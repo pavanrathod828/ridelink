@@ -7,7 +7,7 @@ Never type a result: use placeholders like {{normal.flow.riders_matched}} (list 
 scripts/placeholders.py); the build fills them from results/metrics.csv.
 When you have rewritten these notes, change the part line below to: status: rewritten by <your name>
 -->
-<!-- part: Role 4 | status: rewritten by An Nguyen -->
+<!-- part: Role 4 | status: rewritten by An (James) Nguyen -->
 ## Talking points
 
 Let’s read the diagram from left to right. On the left, each driver can take as many riders as they have seats. In the middle, an arrow means that driver can pick up that rider. The cost is the extra driving time in seconds. R2 has two possible drivers, but the last arrow lets R2 get only one ride. Flow first tries to match as many riders as possible. If two plans match the same number of riders, it picks the one with less extra driving. In the normal scenario, Flow matched {{normal.flow.riders_matched}} riders, and Greedy matched {{normal.greedy.riders_matched}}.

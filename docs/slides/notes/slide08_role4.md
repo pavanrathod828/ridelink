@@ -7,7 +7,7 @@ Never type a result: use placeholders like {{normal.flow.riders_matched}} (list 
 scripts/placeholders.py); the build fills them from results/metrics.csv.
 When you have rewritten these notes, change the part line below to: status: rewritten by <your name>
 -->
-<!-- part: Role 4 | status: rewritten by An Nguyen -->
+<!-- part: Role 4 | status: rewritten by An (James) Nguyen -->
 ## Talking points
 
 Once we’ve matched the riders, we still have to check each car’s whole trip. Two pickups can work on their own, but doing both might make the car late. The app tries the pickup orders and keeps the fastest route. If that route still goes over a limit, we drop the driver-rider pair whose removal saves that driver the most time and run the same matching algorithm again. At the bottom, the first number shows how many repair rounds we ran, and the second shows how many pairs we removed. In this run, Flow needed no repair.

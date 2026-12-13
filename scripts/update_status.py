@@ -59,7 +59,7 @@ def checkboxes(body: str) -> tuple[int, int, bool]:
 
 def owner(issue: dict) -> str:
     """Assignee(s) plus the name in the issue title "... (Full Name)"; else a claim comment; else TBD."""
-    named = re.search(r"\(([^()]+)\)\s*$", issue.get("title", ""))
+    named = re.search(r"\(((?:[^()]|\([^()]*\))+)\)\s*$", issue.get("title", ""))  # allows "An (James) Nguyen"
     name = named.group(1) if named else ""
     if issue["assignees"]:
         who = ", ".join("@" + a["login"] for a in issue["assignees"])

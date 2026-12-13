@@ -40,10 +40,16 @@ lead developer); it is shown next to the member's name.
 - **Member:** Aryan Lakhani
 - **GitHub:** @Aryan4443
 - **Owns:** `app/graph_loader.py`, `app/scenario_gen.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/`
-- **Summary:** TODO
-- **What I did myself:** TODO
-- **AI assistance I used:** TODO
-- **Pull requests:** TODO
+- **Summary:** Road network stats and tests, with AI help
+- **What I did myself:** Claimed Role 2 and brainstormed with an AI assistant what to check and
+  add for the road network: which statistics to measure, which behaviors needed tests (snapping,
+  rush hour, scenario placement, closures). Ran the app, checked the results and reviewed the
+  changes before committing.
+- **AI assistance I used:** Claude Code (Anthropic) ran the measurements (graph counts from
+  `data/roads.json`, the snapping check on `tiny`, the seed check, rush-hour compatible pairs on
+  `normal`), drafted `docs/network_stats.md`, and wrote the 9 tests in
+  `tests/test_road_network.py`.
+- **Pull requests:** #13 (`role2-network-stats`)
 
 - **Title:** Team lead
 
@@ -52,16 +58,19 @@ lead developer); it is shown next to the member's name.
 - **Member:** Aryan Lakhani
 - **GitHub:** @Aryan4443
 - **Owns:** `app/shortest_path.py`, `app/compatibility.py`
-- **Summary:** TODO
-- **What I did myself:** TODO
-- **AI assistance I used:** TODO
-- **Pull requests:** TODO
+- **Summary:** Second hand-worked Dijkstra test, with AI help
+- **What I did myself:** Claimed Role 3 and brainstormed with an AI assistant what the new test
+  should cover (lazy deletion, fewest edges vs fastest route, one-way asymmetry). Ran the tests.
+- **AI assistance I used:** Claude Code (Anthropic) designed the 6-node graph, worked out the
+  Dijkstra steps by hand in the test comment, wrote the two tests in `tests/test_dijkstra.py`, and
+  read the compatibility graph stats for `normal` from the app's API.
+- **Pull requests:** #14 (`role3-dijkstra-test`)
 
 - **Title:** Team lead
 
 ## Role 4: Matching algorithms (greedy, min-cost flow, route repair)
 
-- **Member:** An Nguyen
+- **Member:** An (James) Nguyen
 - **GitHub:** @Pleikuuu
 - **Owns:** `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py`
 - **Summary:** Flow test, greedy-trap walkthrough, and slides 6-8
@@ -71,7 +80,7 @@ lead developer); it is shown next to the member's name.
   explaining the matching results and route repair.
 - **AI assistance I used:** Codex drafted the flow test, walkthrough, report section,
   and speaker notes, for me and helped me revise slides 6-8.
-- **Pull requests:** Issue #3, branch `role4-flow-test`. PR link to be added.
+- **Pull requests:** #17 (`role4-flow-test`), closes issue #3
 
 ## Role 5: Matching markets, stability and incentives
 

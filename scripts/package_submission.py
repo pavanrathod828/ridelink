@@ -1,6 +1,6 @@
 """Build the local submission folder (not committed; it lives outside the repo).
 
-    python scripts/package_submission.py                 # -> ~/Desktop/RideLink Submission/
+    python scripts/package_submission.py                 # -> ../Submission/ (next to the repo)
     python scripts/package_submission.py --out /some/dir
 
 1. Runs scripts/build_deliverables.py and STOPS if the report's 2-page limit fails (or can't be checked).
@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_report  # noqa: E402
 
-DEFAULT_OUT = Path.home() / "Desktop" / "RideLink Submission"
+DEFAULT_OUT = ROOT.parent / "Submission"  # ~/Documents/CECS427/Project/Submission, outside the repo
 REPO = "pavanrathod828/ridelink"
 REPO_URL = f"https://github.com/{REPO}"
 PLACEHOLDER = "[RECORDING LINK]"
@@ -189,7 +189,7 @@ def submit_steps(todo: list[str], built: str) -> str:
 ## 1. Record the Zoom
 
 All 6 members speak, 15–18 minutes, with the live demo (Fensi). Presenting order: Aryan (Roles 2 and 3),
-James / An, Varshal, Fensi (demo), Tejas, Pavan. Aryan hosts it (issue #7). Upload it as a YouTube
+An (James), Varshal, Fensi (demo), Tejas, Pavan. Aryan hosts it (issue #7). Upload it as a YouTube
 **unlisted** video or a Google Drive file shared with **"Anyone with the link"**, then copy the link.
 Open the link in a private window to make sure it plays without signing in.
 

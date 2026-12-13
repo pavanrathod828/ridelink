@@ -7,7 +7,7 @@ Never type a result: use placeholders like {{normal.flow.riders_matched}} (list 
 scripts/placeholders.py); the build fills them from results/metrics.csv.
 When you have rewritten these notes, change the part line below to: status: rewritten by <your name>
 -->
-<!-- part: Role 4 | status: rewritten by An Nguyen -->
+<!-- part: Role 4 | status: rewritten by An (James) Nguyen -->
 ## Talking points
 
 Greedy starts with the pickup that adds the least driving time. Here, Rider A is already on Dana’s way to campus, so Greedy fills Dana's only seat with Rider A. Rider B can only ride with Dana because Marco leaves too late. Once Dana’s seat is taken, B has no other ride. You can see the result on the right: Greedy matches {{greedy_trap.greedy.riders_matched}} rider, and Flow matches {{greedy_trap.flow.riders_matched}} riders. So how does Flow find room for both?

@@ -3,7 +3,7 @@
 What's done, what's left and who's on it. New here? Start with
 [docs/prompts/START_HERE.md](docs/prompts/START_HERE.md).
 
-_Tables last updated: Sat Dec 12, 2026 08:35 by `python scripts/update_status.py`._
+_Tables last updated: Sun Dec 13, 2026 10:58 by `python scripts/update_status.py`._
 
 ## Roles
 
@@ -14,12 +14,12 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 <!-- status:roles:start -->
 | Role | Owner | Issue | Tasks done | PR | Section rewritten | Notes edited | Quiz passed |
 |---|---|---|---|---|---|---|---|
-| 2: Road network & data (Aryan Lakhani) | Aryan Lakhani (@Aryan4443) | [#1](https://github.com/pavanrathod828/ridelink/issues/1) | 0/13 | [#13](https://github.com/pavanrathod828/ridelink/pull/13) open | N | N | N |
-| 3: Shortest paths & the compatibility graph (Aryan Lakhani) | Aryan Lakhani (@Aryan4443) | [#2](https://github.com/pavanrathod828/ridelink/issues/2) | 0/12 | [#14](https://github.com/pavanrathod828/ridelink/pull/14) open | N | N | N |
-| 4: Matching algorithms: greedy & min-cost flow (James / An Nguyen) | James / An Nguyen (@Pleikuuu) | [#3](https://github.com/pavanrathod828/ridelink/issues/3) | 0/15 | none | N | N | N |
-| 5: Matching markets, stability & incentives (Varshal Shingala) | Varshal Shingala | [#4](https://github.com/pavanrathod828/ridelink/issues/4) | 0/14 | none | N | N | N |
+| 2: Road network & data (Aryan Lakhani) | Aryan Lakhani (@Aryan4443) | [#1](https://github.com/pavanrathod828/ridelink/issues/1) | 0/13 | [#13](https://github.com/pavanrathod828/ridelink/pull/13) merged | N | N | N |
+| 3: Shortest paths & the compatibility graph (Aryan Lakhani) | Aryan Lakhani (@Aryan4443) | [#2](https://github.com/pavanrathod828/ridelink/issues/2) | 0/12 | [#14](https://github.com/pavanrathod828/ridelink/pull/14) merged | N | N | N |
+| 4: Matching algorithms: greedy & min-cost flow (An (James) Nguyen) | An (James) Nguyen (@Pleikuuu) | [#3](https://github.com/pavanrathod828/ridelink/issues/3) | 0/15 | [#17](https://github.com/pavanrathod828/ridelink/pull/17) open | N | N | N |
+| 5: Matching markets, stability & incentives (Varshal Shingala) | Varshal Shingala | [#4](https://github.com/pavanrathod828/ridelink/issues/4) | 0/14 | [#15](https://github.com/pavanrathod828/ridelink/pull/15) merged | N | N | N |
 | 6: Front end & live demo (Fensi Aghera) | Fensi Aghera | [#5](https://github.com/pavanrathod828/ridelink/issues/5) | 0/11 | none | N | N | N |
-| 7: Testing, results & report editor (Tejas Diyora) | Tejas Diyora | [#6](https://github.com/pavanrathod828/ridelink/issues/6) | 0/13 | none | N | N | N |
+| 7: Testing, results & report editor (Tejas Diyora) | Tejas Diyora | [#6](https://github.com/pavanrathod828/ridelink/issues/6) | 0/13 | [#16](https://github.com/pavanrathod828/ridelink/pull/16) merged | N | N | N |
 <!-- status:roles:end -->
 
 ## Admin items (Pavan) and shared tasks
@@ -46,7 +46,7 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 
 ## What's left, in priority order
 
-1. **Roles are assigned** (no claiming): Aryan Lakhani (team lead) Roles 2 and 3, James / An Nguyen
+1. **Roles are assigned** (no claiming): Aryan Lakhani (team lead) Roles 2 and 3, An (James) Nguyen
    Role 4, Varshal Shingala Role 5, Fensi Aghera Role 6, Tejas Diyora Role 7 + references (#12),
    Pavan Rathod lead developer (Role 1). Still to do: Varshal accepts the repo invite; Fensi and
    Tejas send their GitHub usernames so Pavan can invite them (#11). Group size: the handout says six
@@ -57,7 +57,7 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
    so the placeholder and the checklist are unchanged. Save the handout as `docs/assignment.md`
    and the checklist re-check can run.*
 3. **Speaker notes rewritten** by each presenter before the recording (`docs/slides/notes/`).
-   Presenting order: Aryan (Roles 2 and 3), James / An, Varshal, Fensi (live demo), Tejas, Pavan.
+   Presenting order: Aryan (Roles 2 and 3), An (James), Varshal, Fensi (live demo), Tejas, Pavan.
 4. **Rehearsal and Zoom recording** (#7, hosted by Aryan; it was planned for Fri Dec 11 and hasn't happened yet). Upload it and put the link in
    `docs/report/title.md` and the README.
 5. **Role PRs merged by Sat 6pm**: one real change, report part, notes, quiz and CONTRIBUTIONS.md
