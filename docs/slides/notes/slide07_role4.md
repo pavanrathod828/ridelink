@@ -7,10 +7,10 @@ Never type a result: use placeholders like {{normal.flow.riders_matched}} (list 
 scripts/placeholders.py); the build fills them from results/metrics.csv.
 When you have rewritten these notes, change the part line below to: status: rewritten by <your name>
 -->
-<!-- part: Role 4 | status: AI draft -->
+<!-- part: Role 4 | status: rewritten by An Nguyen -->
 ## Talking points
 
-We turn B into a flow network where one unit of flow is one rider getting a ride. The source feeds each driver with capacity equal to its seats. Each compatible pair is an edge of capacity one whose cost is the detour in whole seconds. Each rider reaches the sink with capacity one, so nobody rides twice. Maximum flow gives the most riders; among maximum flows, minimum cost gives the least total detour. On normal, flow serves all {{normal.flow.riders_matched}} riders with {{normal.flow.total_detour_min}} minutes of detour, while greedy serves {{normal.greedy.riders_matched}} with {{normal.greedy.total_detour_min}}.
+Let’s read the diagram from left to right. On the left, each driver can take as many riders as they have seats. In the middle, an arrow means that driver can pick up that rider. The cost is the extra driving time in seconds. R2 has two possible drivers, but the last arrow lets R2 get only one ride. Flow first tries to match as many riders as possible. If two plans match the same number of riders, it picks the one with less extra driving. In the normal scenario, Flow matched {{normal.flow.riders_matched}} riders, and Greedy matched {{normal.greedy.riders_matched}}.
 
 ## Likely questions
 

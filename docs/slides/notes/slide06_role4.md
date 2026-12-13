@@ -7,10 +7,10 @@ Never type a result: use placeholders like {{normal.flow.riders_matched}} (list 
 scripts/placeholders.py); the build fills them from results/metrics.csv.
 When you have rewritten these notes, change the part line below to: status: rewritten by <your name>
 -->
-<!-- part: Role 4 | status: AI draft -->
+<!-- part: Role 4 | status: rewritten by An Nguyen -->
 ## Talking points
 
-Greedy sorts every edge of B by detour, smallest first, and takes a pair if the driver still has a seat and the rider is still free. It runs in O(E log E): fast, but not optimal. The greedy_trap scenario shows why. Rider A can ride with either driver, but Rider B must arrive early and only D1 works for her. Greedy gives D1's single seat to Rider A because that detour is smaller, and Rider B gets nothing. Min-cost flow serves both riders.
+Greedy starts with the pickup that adds the least driving time. Here, Rider A is already on Dana’s way to campus, so Greedy fills Dana's only seat with Rider A. Rider B can only ride with Dana because Marco leaves too late. Once Dana’s seat is taken, B has no other ride. You can see the result on the right: Greedy matches {{greedy_trap.greedy.riders_matched}} rider, and Flow matches {{greedy_trap.flow.riders_matched}} riders. So how does Flow find room for both?
 
 ## Likely questions
 
