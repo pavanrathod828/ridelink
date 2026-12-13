@@ -5,14 +5,14 @@
   <img src="docs/readme/hero-light.svg" alt="RideLink: carpool matching on a real road network" width="100%">
 </picture>
 
-<br><br>
+<br>
 
 RideLink pairs CSULB drivers with riders so the most people get a ride for the least extra driving.
 
-![Python 3.11](https://img.shields.io/badge/Python-3.11-3f3f46?style=flat-square&labelColor=18181b)
-![FastAPI](https://img.shields.io/badge/API-FastAPI-3f3f46?style=flat-square&labelColor=18181b)
-![React](https://img.shields.io/badge/UI-React-3f3f46?style=flat-square&labelColor=18181b)
-[![Tests](https://img.shields.io/github/actions/workflow/status/pavanrathod828/ridelink/tests.yml?branch=main&style=flat-square&label=tests&labelColor=18181b&color=3f3f46)](https://github.com/pavanrathod828/ridelink/actions/workflows/tests.yml)
+![Python 3.11](https://img.shields.io/badge/Python-3.11-52525b?style=flat-square&labelColor=27272a)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-52525b?style=flat-square&labelColor=27272a)
+![React](https://img.shields.io/badge/UI-React-52525b?style=flat-square&labelColor=27272a)
+[![Tests](https://img.shields.io/github/actions/workflow/status/pavanrathod828/ridelink/tests.yml?branch=main&style=flat-square&label=tests&labelColor=27272a&color=52525b)](https://github.com/pavanrathod828/ridelink/actions/workflows/tests.yml)
 
 [Demo video](https://github.com/pavanrathod828/ridelink/releases/download/submitted-2026-12-13/demo_backup.mp4) &nbsp;·&nbsp; [Report](https://github.com/pavanrathod828/ridelink/releases/download/submitted-2026-12-13/RideLink_Report.pdf) &nbsp;·&nbsp; [Quick start](#quick-start)
 
