@@ -139,7 +139,7 @@ def gather_todo(has_placeholder: bool, has_link: bool) -> list[str]:
         todo.append("**Report parts not yet rewritten by their owner:** "
                     + ", ".join(f"Role {r} ({n})" for r, n in sorted(pending.items())) + ".")
     notes = [f.name for f in sorted((ROOT / "docs" / "slides" / "notes").glob("slide*_role*.md"))
-             if "status: rewritten by" not in f.read_text()]
+             if not re.search(r"<!-- part: Role \d \| status: rewritten by", f.read_text())]
     if notes:
         todo.append(f"**Speaker notes not yet rewritten:** {len(notes)} of 18 slides.")
 

@@ -11,6 +11,8 @@
 
 *CECS 427 (Dynamic Networks) group project · California State University, Long Beach*
 
+**[Presentation recording](https://github.com/pavanrathod828/ridelink/releases/tag/presentation-recording)** (Zoom talk and demo, 21:13)
+
 </div>
 
 &nbsp;

@@ -1,7 +1,7 @@
 <!--
 TITLE PAGE. Owner: Role 1 (Pavan).
-[[members]] is filled from CONTRIBUTIONS.md (name + role). Replace [RECORDING LINK] with the real
-Zoom recording link once it is uploaded (admin issue #7).
+[[members]] is filled from CONTRIBUTIONS.md (name + role). The recording is the video attached to the
+GitHub release "presentation-recording".
 -->
 # RideLink: Matching Carpool Drivers and Riders on the CSULB Road Network
 
@@ -13,4 +13,4 @@ Fall 2026
 [[members]]
 
 Repository: https://github.com/pavanrathod828/ridelink
-Recording: [RECORDING LINK]
+Recording: https://github.com/pavanrathod828/ridelink/releases/tag/presentation-recording
