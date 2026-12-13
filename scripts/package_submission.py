@@ -1,6 +1,6 @@
 """Build the local submission folder (not committed; it lives outside the repo).
 
-    python scripts/package_submission.py                 # -> ~/Desktop/RideLink Submission/
+    python scripts/package_submission.py                 # -> ../Submission/ (next to the repo)
     python scripts/package_submission.py --out /some/dir
 
 1. Runs scripts/build_deliverables.py and STOPS if the report's 2-page limit fails (or can't be checked).
@@ -36,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_report  # noqa: E402
 
-DEFAULT_OUT = Path.home() / "Desktop" / "RideLink Submission"
+DEFAULT_OUT = ROOT.parent / "Submission"  # ~/Documents/CECS427/Project/Submission, outside the repo
 REPO = "pavanrathod828/ridelink"
 REPO_URL = f"https://github.com/{REPO}"
 PLACEHOLDER = "[RECORDING LINK]"
