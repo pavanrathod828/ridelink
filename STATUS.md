@@ -3,7 +3,7 @@
 What's done, what's left and who's on it. New here? Start with
 [docs/prompts/START_HERE.md](docs/prompts/START_HERE.md).
 
-_Tables last updated: Sun Dec 13, 2026 11:07 by `python scripts/update_status.py`._
+_Tables last updated: Sun Dec 13, 2026 11:12 by `python scripts/update_status.py`._
 
 ## Roles
 

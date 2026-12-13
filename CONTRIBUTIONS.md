@@ -12,8 +12,8 @@ requires honest contribution records (see [docs/assignment.md](docs/assignment.m
 * the Team contributions table in [README.md](README.md).
 
 Keep the field names (`- **Member:**` and the others) exactly as they are, because the builder
-looks for them. `TODO` means nobody has filled the field in yet. `Title` is optional (team lead,
-lead developer); it is shown next to the member's name.
+looks for them. `Title` is optional (team lead, lead developer); it is shown next to the member's
+name. `—` under GitHub means the member has no GitHub account.
 
 ## Role 1: Lead developer and integration
 
@@ -21,14 +21,15 @@ lead developer); it is shown next to the member's name.
 - **GitHub:** @pavanrathod828
 - **Title:** Lead developer
 - **Owns:** whole repo, `app/main.py`, `app/pipeline.py`, README, submission
-- **Summary:** Directed the AI build; repo, deliverables; slides 16–18
+- **Summary:** AI build, repo, deliverables, talk script; slides 16–18
 - **What I did myself:** I directed the build with Claude Code, reviewed it, and set up the repo,
   issues and deliverables. In detail: planned the project and the team roles, and directed the build with
   Claude Code through written prompts (`docs/ai_build_prompt.md` and follow-up requests: iterative
   route repair for all matchers, blocking pairs counted on the final matching, the whole-trip
   blocking-pair column). Reviewed the code, tests and results it produced, ran the app and the
   tests, and decided what to fix. Set up the repository, collaborator invites, team tasks, GitHub
-  issues and the deliverable pipeline (deck, report draft, backup demo video).
+  issues and the deliverable pipeline (deck, report draft, backup demo video). Wrote the spoken
+  presentation script (the speaker notes each presenter reads) and presented slides 16–18.
 - **AI assistance I used:** Claude Code (Anthropic) wrote the application code, the tests, the
   documentation, the results scripts and the deliverable generators from my prompts, and ran the
   GitHub setup commands I asked for. I reviewed its output and asked for corrections.
@@ -103,7 +104,7 @@ lead developer); it is shown next to the member's name.
 ## Role 6: Front end and live demo
 
 - **Member:** Fensi Aghera
-- **GitHub:** TODO
+- **GitHub:** —
 - **Owns:** `frontend/src/`
 - **Summary:** Narrated the slide 12 demo video in the recording
 - **What I did myself:** Narrated the slide 12 demo video (the app running seven steps) during
@@ -114,7 +115,7 @@ lead developer); it is shown next to the member's name.
 ## Role 7: Testing, results and report editor
 
 - **Member:** Tejas Diyora
-- **GitHub:** TODO
+- **GitHub:** —
 - **Owns:** `tests/`, `scripts/run_scenarios.py`, `results/`, the final report
 - **Summary:** Presented testing and results (slides 13–15)
 - **What I did myself:** Presented slides 13–15 in the recorded presentation. Agreed that Aryan

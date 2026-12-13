@@ -21,8 +21,8 @@ and collects everyone's report sections by 6pm.
 | 2nd | Aryan Lakhani, team lead | @Aryan4443 | 3: Shortest paths and the compatibility graph | [#2](https://github.com/pavanrathod828/ridelink/issues/2) | 4–5 |
 | 3rd | An (James) Nguyen | @Pleikuuu | 4: Greedy, min-cost flow, route repair | [#3](https://github.com/pavanrathod828/ridelink/issues/3) | 6–8 |
 | 4th | Varshal Shingala | @varshalshingala227 | 5: Stability and incentives | [#4](https://github.com/pavanrathod828/ridelink/issues/4) | 9–11 |
-| 5th | Fensi Aghera | (no username yet) | 6: Front end and live demo | [#5](https://github.com/pavanrathod828/ridelink/issues/5) | 12 (live demo) |
-| 6th | Tejas Diyora | (no username yet) | 7: Testing, results and report editor; also reference verification ([#12](https://github.com/pavanrathod828/ridelink/issues/12)) | [#6](https://github.com/pavanrathod828/ridelink/issues/6) | 13–15 |
+| 5th | Fensi Aghera | — | 6: Front end and live demo | [#5](https://github.com/pavanrathod828/ridelink/issues/5) | 12 (live demo) |
+| 6th | Tejas Diyora | — | 7: Testing, results and report editor; also reference verification ([#12](https://github.com/pavanrathod828/ridelink/issues/12)) | [#6](https://github.com/pavanrathod828/ridelink/issues/6) | 13–15 |
 | 7th | Pavan Rathod, lead developer | @pavanrathod828 | 1: Lead developer and integration | admin #7–#11 | 16–18 |
 
 Each slide's tag shows the presenter's first name, read from [CONTRIBUTIONS.md](../CONTRIBUTIONS.md).

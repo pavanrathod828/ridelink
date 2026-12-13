@@ -429,15 +429,17 @@ edit the table here.
 **Presentation order** (slide order): Aryan Lakhani, team lead (Roles 2 and 3, back to back), then An (James) Nguyen (Role 4), Varshal Shingala (Role 5), Fensi Aghera (Role 6, live demo), Tejas Diyora (Role 7) and Pavan Rathod, lead developer (Role 1). Roles are assigned in [docs/TEAM_TASKS.md](docs/TEAM_TASKS.md#team-roles-and-presentation-order).
 
 <!-- contributions:start -->
-| Role | Member | Owns | What they did |
-|---|---|---|---|
-| 1. Lead developer and integration | Pavan Rathod, Lead developer (@pavanrathod828) | whole repo, `app/main.py`, `app/pipeline.py`, README, submission | Directed the AI build; repo, deliverables; slides 16–18 |
-| 2. Road network and data | Aryan Lakhani, Team lead (@Aryan4443) | `app/graph_loader.py`, `app/scenario_gen.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/` | Road stats + tests (#13), Role 5 PR (#15); slides 1–3 |
-| 3. Shortest paths and the compatibility graph | Aryan Lakhani, Team lead (@Aryan4443) | `app/shortest_path.py`, `app/compatibility.py` | Dijkstra test (#14), Role 7 PR (#16); slides 4–5 |
-| 4. Matching algorithms (greedy, min-cost flow, route repair) | An (James) Nguyen (@Pleikuuu) | `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py` | Flow test, greedy-trap walkthrough, and slides 6-8 |
-| 5. Matching markets, stability and incentives | Varshal Shingala (@varshalshingala227) | `app/matchers/stable.py`, `app/stability_check.py`, `app/constricted.py`, `app/cost_sharing.py` | Presented stability and incentives (slides 9–11) |
-| 6. Front end and live demo | Fensi Aghera | `frontend/src/` | Narrated the slide 12 demo video in the recording |
-| 7. Testing, results and report editor | Tejas Diyora | `tests/`, `scripts/run_scenarios.py`, `results/`, the final report | Presented testing and results (slides 13–15) |
+| Role | Member | Owns |
+|---|---|---|
+| 1. Lead developer and integration | Pavan Rathod, Lead developer (@pavanrathod828) | whole repo, `app/main.py`, `app/pipeline.py`, README, submission |
+| 2. Road network and data | Aryan Lakhani, Team lead (@Aryan4443) | `app/graph_loader.py`, `app/scenario_gen.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/` |
+| 3. Shortest paths and the compatibility graph | Aryan Lakhani, Team lead (@Aryan4443) | `app/shortest_path.py`, `app/compatibility.py` |
+| 4. Matching algorithms (greedy, min-cost flow, route repair) | An (James) Nguyen (@Pleikuuu) | `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py` |
+| 5. Matching markets, stability and incentives | Varshal Shingala (@varshalshingala227) | `app/matchers/stable.py`, `app/stability_check.py`, `app/constricted.py`, `app/cost_sharing.py` |
+| 6. Front end and live demo | Fensi Aghera | `frontend/src/` |
+| 7. Testing, results and report editor | Tejas Diyora | `tests/`, `scripts/run_scenarios.py`, `results/`, the final report |
+
+Each member's contributions: see [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 <!-- contributions:end -->
 
 &nbsp;

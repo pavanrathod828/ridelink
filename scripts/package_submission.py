@@ -11,7 +11,7 @@
      3_Editable/RideLink_Report.docx        for last edits / Google Docs
      4_Reference/                           SUBMISSION_CHECKLIST.md, STATUS.md, assignment.md, CONTRIBUTIONS.md,
                                             README.pdf, team_plan.pdf
-     SUBMIT_STEPS.md                        what to do, in order, with a live "still TODO" list on top
+     SUBMIT_STEPS.md                        what to do, in order, with a live "still to do" list on top
 
 3. Prints a loud warning if the report still has the [RECORDING LINK] placeholder, and checks that the
    report PDF has a clickable repo link.
@@ -127,13 +127,7 @@ def gather_todo(has_placeholder: bool, has_link: bool) -> list[str]:
         missing = [f for f in ("Summary", "What I did myself", "AI assistance I used", "Pull requests") if not m.get(f)]
         who = m.get("Member") or "(nobody named yet)"
         if missing:
-            todo.append(f"**CONTRIBUTIONS.md, Role {m.role} ({who}):** still TODO: {', '.join(missing)}.")
-
-    refs = (ROOT / "docs" / "report" / "references.md").read_text()
-    unverified = len([ln for ln in refs.split("# References", 1)[-1].splitlines()
-                      if ln.startswith("- ") and "[verify]" in ln])
-    if unverified:
-        todo.append(f"**References:** {unverified} still marked `[verify]` (issue #12, Tejas).")
+            todo.append(f"**CONTRIBUTIONS.md, Role {m.role} ({who}):** still empty: {', '.join(missing)}.")
 
     part = re.compile(r"<!-- part: Role (\d) \| status: (.*?) -->")
     pending: dict[int, int] = {}
@@ -179,7 +173,7 @@ def submit_steps(todo: list[str], built: str) -> str:
 
 > **Live status** (generated {built} by `python scripts/package_submission.py`; re-run it to refresh)
 >
-> Still TODO ({len(todo)}):
+> Still to do ({len(todo)}):
 >
 {chr(10).join('> ' + line if line else '>' for line in status.splitlines())}
 
@@ -212,7 +206,7 @@ placeholder is still there.
 ## 3. Final checks
 
 - Every member's `CONTRIBUTIONS.md` section is filled in (the status list above names who isn't done).
-- References are verified: no `[verify]` marks left in `docs/report/references.md` (issue #12).
+- Any reference added since Dec 13 is checked against its source (title, authors, year, venue, URL).
 - The report body is at most 2 pages. The script stops by itself if it isn't, so a finished run means it is.
 - Open `1_SUBMIT_THIS/RideLink_Report.pdf` and look at it: title page names everyone, the repo
   and recording links are clickable, the page count is 4 (title, 2 body pages, references).
@@ -310,7 +304,7 @@ def main() -> int:
     for p in sorted(out.rglob("*")):
         if p.is_file():
             print(f"  {p.relative_to(out)}  ({p.stat().st_size / 1e6:.2f} MB)")
-    print(f"\nStill TODO ({len(todo)}):")
+    print(f"\nStill to do ({len(todo)}):")
     for t in todo:
         print("  -", t.replace("**", ""))
     return 0

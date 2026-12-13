@@ -40,15 +40,16 @@ START, END = "<!-- contributions:start -->", "<!-- contributions:end -->"
 
 def update_readme(members) -> bool:
     """Rewrite the README contributions table between the markers; True if README changed."""
-    rows = ["| Role | Member | Owns | What they did |", "|---|---|---|---|"]
+    rows = ["| Role | Member | Owns |", "|---|---|---|"]
     for m in members:
-        who = m.get("Member") or "TODO"
+        who = m.get("Member") or "—"
         if m.get("Title"):
             who += f", {m.get('Title')}"
-        if m.get("GitHub"):
+        if m.get("GitHub") and m.get("GitHub") != "—":
             who += f" ({m.get('GitHub')})"
-        rows.append(f"| {m.role}. {m.role_name} | {who} | {m.get('Owns') or 'TODO'} | {m.get('Summary') or 'TODO'} |")
-    table = "\n".join(rows)
+        rows.append(f"| {m.role}. {m.role_name} | {who} | {m.get('Owns') or '—'} |")
+    table = "\n".join(rows) + "\n\nEach member's contributions: see [CONTRIBUTIONS.md](CONTRIBUTIONS.md)."
+
     text = README.read_text()
     if START not in text or END not in text:
         raise build_report.ReportError(f"README.md: the {START} ... {END} markers are missing")

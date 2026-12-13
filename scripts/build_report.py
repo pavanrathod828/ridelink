@@ -307,7 +307,7 @@ def build(include_optional: bool = True) -> int:
             para(doc, data, bold=True, align=center, before=24, after=6)
         elif kind == "special" and data == "members":
             for mem in members:
-                who = mem.get("Member") or "TODO: member name"
+                who = mem.get("Member") or "(member name missing)"
                 if mem.get("Title"):
                     who += f", {mem.get('Title')}"
                 para(doc, f"{who} (Role {mem.role}: {ROLE_SHORT[mem.role]})", align=center, after=0)
@@ -347,7 +347,7 @@ def build(include_optional: bool = True) -> int:
                 para(doc, cap, italic=True, align=center)
             elif kind == "special" and data == "contributions_table":
                 rows = [["Role", "Member", "Contribution"]]
-                rows += [[str(m.role), m.get("Member") or "TODO", m.get("Summary") or "TODO"] for m in members]
+                rows += [[str(m.role), m.get("Member") or "—", m.get("Summary") or "—"] for m in members]
                 table(doc, rows, "CONTRIBUTIONS.md")
             else:
                 raise ReportError(f"{rel}: can't use '{kind}' ({data!r}) in a body section")
