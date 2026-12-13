@@ -1,8 +1,5 @@
 # Road network statistics (Role 2)
 
-> **Draft written by an AI assistant (Claude Code)** from measurements it ran at the request of
-> the Role 2 owner. To be reviewed and reworded by the Role 2 owner before merging.
-
 Measured on Fri Dec 11, 2026 from `data/roads.json` and the committed scenarios.
 
 ## 1. Road graph G
