@@ -10,5 +10,5 @@ The AI-use sentence below is required (docs/assignment.md, academic integrity); 
 [[contributions_table]]
 
 <!-- part: Role 7 | status: AI draft -->
-The code was developed with Claude Code (Anthropic) under the team's direction, and each member reviewed and tested the module they own.
+We used Claude Code (Anthropic) throughout the project: to write and test the code under our direction, to work through complex parts like the matching algorithms and route repair, to help each of us understand the codebase, and to coordinate work across the team. Every member reviewed the parts they present.
 <!-- end of part -->

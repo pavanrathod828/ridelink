@@ -15,5 +15,5 @@ docs/TEAM_TASKS.md "Q&A gotchas" (repair is a heuristic; whole-trip rule).
 Min-cost flow matched the most riders, tied or ahead, in all {{runs.count}} runs (observed, not proven), and stable matching had no blocking pairs on the repaired graph in every run. The trade-off is efficiency against stability: on normal, stable drove {{normal.stable.total_detour_min}} minutes of detour against flow's {{normal.flow.total_detour_min}}.
 <!-- end of part -->
 <!-- part: Role 1 | status: AI draft -->
-Limitations: a single morning batch, speed-limit travel times instead of live traffic, and simulated people. Route repair is a heuristic that never restores a removed pair, so flow is optimal only on the reduced graph, and under the whole-trip rule stable has {{normal.stable.blocking_pairs_whole_trip}} hidden blocking pairs on normal. Natural improvements are live travel times, return trips, and re-adding removed pairs that fit a driver's final car.
+Limitations: a single morning batch, speed-limit travel times instead of live traffic, and simulated people. Route repair is a heuristic that never restores a removed pair, so flow is optimal only on the reduced graph, and under the whole-trip rule stable has {{normal.stable.blocking_pairs_whole_trip}} hidden blocking pairs on normal.
 <!-- end of part -->

@@ -433,7 +433,9 @@ def L_cards(s, sp):
 
 def L_closing(s, sp):
     bullets(s, 0.6, 1.8, 5.5, 4.0, _bullets(sp))
-    text(s, 0.6, 5.3, 5.5, 1.3, sp["footer"], size=16, color=MUTED)
+    # footer_top / footer_size (optional) make room for a longer footer, e.g. the AI-use statement
+    top = sp.get("footer_top", 5.3)
+    text(s, 0.6, top, 5.5, 6.6 - top, sp["footer"], size=sp.get("footer_size", 16), color=MUTED)
     picture(s, sp["image"], 6.5, 1.6, w=6.23)
     caption(s, 6.5, 5.55, 6.23, sp["caption"])
 

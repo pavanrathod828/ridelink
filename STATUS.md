@@ -3,7 +3,7 @@
 What's done, what's left and who's on it. New here? Start with
 [docs/prompts/START_HERE.md](docs/prompts/START_HERE.md).
 
-_Tables last updated: Sun Dec 13, 2026 10:58 by `python scripts/update_status.py`._
+_Tables last updated: Sun Dec 13, 2026 11:07 by `python scripts/update_status.py`._
 
 ## Roles
 
@@ -16,7 +16,7 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 |---|---|---|---|---|---|---|---|
 | 2: Road network & data (Aryan Lakhani) | Aryan Lakhani (@Aryan4443) | [#1](https://github.com/pavanrathod828/ridelink/issues/1) | 0/13 | [#13](https://github.com/pavanrathod828/ridelink/pull/13) merged | N | N | N |
 | 3: Shortest paths & the compatibility graph (Aryan Lakhani) | Aryan Lakhani (@Aryan4443) | [#2](https://github.com/pavanrathod828/ridelink/issues/2) | 0/12 | [#14](https://github.com/pavanrathod828/ridelink/pull/14) merged | N | N | N |
-| 4: Matching algorithms: greedy & min-cost flow (An (James) Nguyen) | An (James) Nguyen (@Pleikuuu) | [#3](https://github.com/pavanrathod828/ridelink/issues/3) | 0/15 | [#17](https://github.com/pavanrathod828/ridelink/pull/17) open | N | N | N |
+| 4: Matching algorithms: greedy & min-cost flow (An (James) Nguyen) | An (James) Nguyen (@Pleikuuu) | [#3](https://github.com/pavanrathod828/ridelink/issues/3) (closed) | 0/15 | [#17](https://github.com/pavanrathod828/ridelink/pull/17) merged | Y | Y | N |
 | 5: Matching markets, stability & incentives (Varshal Shingala) | Varshal Shingala | [#4](https://github.com/pavanrathod828/ridelink/issues/4) | 0/14 | [#15](https://github.com/pavanrathod828/ridelink/pull/15) merged | N | N | N |
 | 6: Front end & live demo (Fensi Aghera) | Fensi Aghera | [#5](https://github.com/pavanrathod828/ridelink/issues/5) | 0/11 | none | N | N | N |
 | 7: Testing, results & report editor (Tejas Diyora) | Tejas Diyora | [#6](https://github.com/pavanrathod828/ridelink/issues/6) | 0/13 | [#16](https://github.com/pavanrathod828/ridelink/pull/16) merged | N | N | N |

@@ -15,7 +15,7 @@ To sum up: min-cost flow served the most riders with the least detour in every r
 ## Likely questions
 
 **Q:** How did you use AI?
-**A:** The code was developed with Claude Code (Anthropic) under the team's direction; the prompt is in docs/ai_build_prompt.md, and each member reviewed and tested their module.
+**A:** We used Claude Code (Anthropic) throughout the project: to write and test the code under our direction, to work through complex parts like the matching algorithms and route repair, to help each of us understand the codebase, and to coordinate work across the team. Every member reviewed the parts they present. The prompt is in docs/ai_build_prompt.md.
 
 **Q:** What would you do next?
 **A:** Live traffic times, return trips, and putting back removed pairs that fit a driver's final car (see the limitations slide).

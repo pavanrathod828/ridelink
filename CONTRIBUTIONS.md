@@ -21,7 +21,7 @@ lead developer); it is shown next to the member's name.
 - **GitHub:** @pavanrathod828
 - **Title:** Lead developer
 - **Owns:** whole repo, `app/main.py`, `app/pipeline.py`, README, submission
-- **Summary:** Directed the Claude Code build; repo, issues, deliverables
+- **Summary:** Directed the AI build; repo, deliverables; slides 16–18
 - **What I did myself:** I directed the build with Claude Code, reviewed it, and set up the repo,
   issues and deliverables. In detail: planned the project and the team roles, and directed the build with
   Claude Code through written prompts (`docs/ai_build_prompt.md` and follow-up requests: iterative
@@ -40,16 +40,18 @@ lead developer); it is shown next to the member's name.
 - **Member:** Aryan Lakhani
 - **GitHub:** @Aryan4443
 - **Owns:** `app/graph_loader.py`, `app/scenario_gen.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/`
-- **Summary:** Road network stats and tests, with AI help
+- **Summary:** Road stats + tests (#13), Role 5 PR (#15); slides 1–3
 - **What I did myself:** Claimed Role 2 and brainstormed with an AI assistant what to check and
   add for the road network: which statistics to measure, which behaviors needed tests (snapping,
   rush hour, scenario placement, closures). Ran the app, checked the results and reviewed the
-  changes before committing.
+  changes before committing. As team lead, also asked for the Role 5 work in PR #15, agreed it with
+  Varshal (his repo invite was pending), reviewed it and merged it. Presented slides 1–3.
 - **AI assistance I used:** Claude Code (Anthropic) ran the measurements (graph counts from
   `data/roads.json`, the snapping check on `tiny`, the seed check, rush-hour compatible pairs on
   `normal`), drafted `docs/network_stats.md`, and wrote the 9 tests in
-  `tests/test_road_network.py`.
-- **Pull requests:** #13 (`role2-network-stats`)
+  `tests/test_road_network.py`. For PR #15 it designed and hand-solved the second Gale–Shapley test
+  and wrote `docs/constricted_set_scarce.md`.
+- **Pull requests:** #13 (`role2-network-stats`); #15 (`role5-stability-tests`, Role 5 work)
 
 - **Title:** Team lead
 
@@ -58,13 +60,17 @@ lead developer); it is shown next to the member's name.
 - **Member:** Aryan Lakhani
 - **GitHub:** @Aryan4443
 - **Owns:** `app/shortest_path.py`, `app/compatibility.py`
-- **Summary:** Second hand-worked Dijkstra test, with AI help
+- **Summary:** Dijkstra test (#14), Role 7 PR (#16); slides 4–5
 - **What I did myself:** Claimed Role 3 and brainstormed with an AI assistant what the new test
   should cover (lazy deletion, fewest edges vs fastest route, one-way asymmetry). Ran the tests.
+  As team lead, also asked for the Role 7 work in PR #16, agreed it with Tejas (not in the repo
+  yet), reviewed it and merged it. Presented slides 4–5.
 - **AI assistance I used:** Claude Code (Anthropic) designed the 6-node graph, worked out the
   Dijkstra steps by hand in the test comment, wrote the two tests in `tests/test_dijkstra.py`, and
-  read the compatibility graph stats for `normal` from the app's API.
-- **Pull requests:** #14 (`role3-dijkstra-test`)
+  read the compatibility graph stats for `normal` from the app's API. For PR #16 it ran the
+  fresh-clone README check, reran the scenarios, checked Table 1 against `results/metrics.csv` and
+  wrote `results/report_table.md`.
+- **Pull requests:** #14 (`role3-dijkstra-test`); #16 (`role7-results-table`, Role 7 work)
 
 - **Title:** Team lead
 
@@ -87,27 +93,33 @@ lead developer); it is shown next to the member's name.
 - **Member:** Varshal Shingala
 - **GitHub:** @varshalshingala227
 - **Owns:** `app/matchers/stable.py`, `app/stability_check.py`, `app/constricted.py`, `app/cost_sharing.py`
-- **Summary:** TODO: add what you did in your PR
-- **What I did myself:** TODO: add what you did in your PR
-- **AI assistance I used:** TODO
-- **Pull requests:** TODO
-
+- **Summary:** Presented stability and incentives (slides 9–11)
+- **What I did myself:** Presented slides 9–11 (Gale–Shapley, constricted sets, cost sharing)
+  in the recorded presentation. Agreed that Aryan would prepare the Role 5 PR (#15) while my repo
+  invite was pending.
+- **AI assistance I used:** None in the repository under my name. The Role 5 test and
+  constricted-set document in #15 were prepared by Aryan with Claude Code.
+- **Pull requests:** none; the Role 5 work is in #15 (prepared by Aryan)
 ## Role 6: Front end and live demo
 
 - **Member:** Fensi Aghera
 - **GitHub:** TODO
 - **Owns:** `frontend/src/`
-- **Summary:** TODO: add what you did in your PR
-- **What I did myself:** TODO: add what you did in your PR
-- **AI assistance I used:** TODO
-- **Pull requests:** TODO
-
+- **Summary:** Narrated the slide 12 demo video in the recording
+- **What I did myself:** Narrated the slide 12 demo video (the app running seven steps) during
+  the recorded presentation.
+- **AI assistance I used:** None in the repository under my name. The demo video was recorded
+  by a Playwright script that Claude Code wrote for Pavan.
+- **Pull requests:** none
 ## Role 7: Testing, results and report editor
 
 - **Member:** Tejas Diyora
 - **GitHub:** TODO
 - **Owns:** `tests/`, `scripts/run_scenarios.py`, `results/`, the final report
-- **Summary:** TODO: add what you did in your PR
-- **What I did myself:** TODO: add what you did in your PR
-- **AI assistance I used:** TODO
-- **Pull requests:** TODO
+- **Summary:** Presented testing and results (slides 13–15)
+- **What I did myself:** Presented slides 13–15 in the recorded presentation. Agreed that Aryan
+  would prepare the Role 7 PR (#16) while I wasn't in the repo yet.
+- **AI assistance I used:** None in the repository under my name. The Role 7 results check in
+  #16 was prepared by Aryan with Claude Code, and the references were checked against their
+  sources with Claude Code for Pavan.
+- **Pull requests:** none; the Role 7 work is in #16 (prepared by Aryan)

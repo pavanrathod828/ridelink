@@ -7,7 +7,7 @@
 
 **Pair carpool drivers with riders so the most riders get a ride with the least extra driving.**
 
-[![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](#quick-start) [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com) [![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://react.dev) [![NetworkX](https://img.shields.io/badge/NetworkX-3.x-4c78a8)](https://networkx.org) [![OpenStreetMap](https://img.shields.io/badge/OpenStreetMap-road%20data-7EBC6F?logo=openstreetmap&logoColor=white)](https://www.openstreetmap.org/copyright) <!-- tests-badge:start -->[![tests: 179 passing](https://img.shields.io/badge/tests-179%20passing-2ea44f?logo=pytest&logoColor=white)](#testing)<!-- tests-badge:end --> [![CI](https://github.com/pavanrathod828/ridelink/actions/workflows/tests.yml/badge.svg)](https://github.com/pavanrathod828/ridelink/actions/workflows/tests.yml)
+[![Python 3.11](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)](#quick-start) [![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com) [![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://react.dev) [![NetworkX](https://img.shields.io/badge/NetworkX-3.x-4c78a8)](https://networkx.org) [![OpenStreetMap](https://img.shields.io/badge/OpenStreetMap-road%20data-7EBC6F?logo=openstreetmap&logoColor=white)](https://www.openstreetmap.org/copyright) <!-- tests-badge:start -->[![tests: 192 passing](https://img.shields.io/badge/tests-192%20passing-2ea44f?logo=pytest&logoColor=white)](#testing)<!-- tests-badge:end --> [![CI](https://github.com/pavanrathod828/ridelink/actions/workflows/tests.yml/badge.svg)](https://github.com/pavanrathod828/ridelink/actions/workflows/tests.yml)
 
 *CECS 427 (Dynamic Networks) group project · California State University, Long Beach*
 
@@ -256,7 +256,7 @@ All three closures change the matching. Closing the I-405 costs one rider their 
 ## Testing
 
 ```bash
-pytest                                  # 179 tests, about 20 s
+pytest                                  # 192 tests, about 20 s
 pip install -r requirements-dev.txt     # adds matplotlib (and OSMnx for rebuilding the map)
 python scripts/run_scenarios.py         # rewrites results/metrics.csv, summary.md and the charts
 ```
@@ -431,13 +431,13 @@ edit the table here.
 <!-- contributions:start -->
 | Role | Member | Owns | What they did |
 |---|---|---|---|
-| 1. Lead developer and integration | Pavan Rathod, Lead developer (@pavanrathod828) | whole repo, `app/main.py`, `app/pipeline.py`, README, submission | Directed the Claude Code build; repo, issues, deliverables |
-| 2. Road network and data | Aryan Lakhani, Team lead (@Aryan4443) | `app/graph_loader.py`, `app/scenario_gen.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/` | Road network stats and tests, with AI help |
-| 3. Shortest paths and the compatibility graph | Aryan Lakhani, Team lead (@Aryan4443) | `app/shortest_path.py`, `app/compatibility.py` | Second hand-worked Dijkstra test, with AI help |
-| 4. Matching algorithms (greedy, min-cost flow, route repair) | An (James) Nguyen (@Pleikuuu) | `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py` | TODO |
-| 5. Matching markets, stability and incentives | Varshal Shingala (@varshalshingala227) | `app/matchers/stable.py`, `app/stability_check.py`, `app/constricted.py`, `app/cost_sharing.py` | TODO |
-| 6. Front end and live demo | Fensi Aghera | `frontend/src/` | TODO |
-| 7. Testing, results and report editor | Tejas Diyora | `tests/`, `scripts/run_scenarios.py`, `results/`, the final report | TODO |
+| 1. Lead developer and integration | Pavan Rathod, Lead developer (@pavanrathod828) | whole repo, `app/main.py`, `app/pipeline.py`, README, submission | Directed the AI build; repo, deliverables; slides 16–18 |
+| 2. Road network and data | Aryan Lakhani, Team lead (@Aryan4443) | `app/graph_loader.py`, `app/scenario_gen.py`, `scripts/build_map.py`, `scripts/generate_scenario.py`, `data/` | Road stats + tests (#13), Role 5 PR (#15); slides 1–3 |
+| 3. Shortest paths and the compatibility graph | Aryan Lakhani, Team lead (@Aryan4443) | `app/shortest_path.py`, `app/compatibility.py` | Dijkstra test (#14), Role 7 PR (#16); slides 4–5 |
+| 4. Matching algorithms (greedy, min-cost flow, route repair) | An (James) Nguyen (@Pleikuuu) | `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py` | Flow test, greedy-trap walkthrough, and slides 6-8 |
+| 5. Matching markets, stability and incentives | Varshal Shingala (@varshalshingala227) | `app/matchers/stable.py`, `app/stability_check.py`, `app/constricted.py`, `app/cost_sharing.py` | Presented stability and incentives (slides 9–11) |
+| 6. Front end and live demo | Fensi Aghera | `frontend/src/` | Narrated the slide 12 demo video in the recording |
+| 7. Testing, results and report editor | Tejas Diyora | `tests/`, `scripts/run_scenarios.py`, `results/`, the final report | Presented testing and results (slides 13–15) |
 <!-- contributions:end -->
 
 &nbsp;
@@ -451,4 +451,4 @@ edit the table here.
 * OpenStreetMap contributors. Map data © OpenStreetMap contributors, available under the Open Database License (ODbL). https://www.openstreetmap.org/copyright
 * Documentation: FastAPI (https://fastapi.tiangolo.com), React (https://react.dev), Vite (https://vite.dev), React-Leaflet (https://react-leaflet.js.org), react-force-graph (https://github.com/vasturiano/react-force-graph), Recharts (https://recharts.org), Axios (https://axios-http.com).
 
-**AI assistance.** Code was written with Claude Code (Anthropic) under the team's direction; every member reviewed and tested the module they own. The README's animated assets were also generated with Claude Code (`scripts/build_readme_assets.py`).
+**AI assistance.** We used Claude Code (Anthropic) throughout the project: to write and test the code under our direction, to work through complex parts like the matching algorithms and route repair, to help each of us understand the codebase, and to coordinate work across the team. Every member reviewed the parts they present. The README's animated assets were also generated with Claude Code (`scripts/build_readme_assets.py`).
