@@ -107,3 +107,59 @@ def test_detour_zero_on_real_map():
     for mid in path[1:-1:5]:
         tt2 = TravelTimes(G, [home, mid], campus)
         assert tt2.detour(home, mid) == pytest.approx(0, abs=1e-6)
+
+
+# ------------------------------------------------------------- second hand-worked graph (Role 3)
+# Hand-made 6-node directed graph (weights in seconds). <-> = two-way, -> = one-way.
+#
+#   S <--4--> A <--5--> C
+#   |       ^  |      ^ |
+#   1      2   10    8  3
+#   v     /    v    /   v
+#   B ---+     D   B    T      (B -> A is 2, B -> C is 8; D -> T is 1)
+#
+# Edges: S<->A 4, A<->C 5 (two-way); S->B 1, B->A 2, B->C 8, A->D 10, C->T 3, D->T 1 (one-way).
+#
+# Dijkstra from S, by hand (heap entries are (distance, node); "stale" = lazy deletion):
+#   pop (0,S):  A = 4, B = 1                         heap: (1,B) (4,A)
+#   pop (1,B):  A: 1+2 = 3 < 4  -> A = 3             (4,A) is now stale
+#               C: 1+8 = 9                           heap: (3,A) (4,A) (9,C)
+#   pop (3,A):  S: 3+4 = 7, no; C: 3+5 = 8 < 9 -> C = 8   (9,C) is now stale
+#               D: 3+10 = 13                         heap: (4,A) (8,C) (9,C) (13,D)
+#   pop (4,A):  stale (A already settled), skip
+#   pop (8,C):  A: 13, no; T: 8+3 = 11
+#   pop (9,C):  stale, skip
+#   pop (11,T): no outgoing edges
+#   pop (13,D): T: 13+1 = 14, no
+# Result: S 0, B 1, A 3, C 8, T 11, D 13.
+#
+# Fastest S -> T is S-B-A-C-T (4 edges, 11 s). The fewest-edges route S-A-C-T (3 edges) takes
+# 4+5+3 = 12 s, so BFS (fewest edges) would pick the slower route.
+#
+# One-way edges make times asymmetric. From A:
+#   A->S 4, A->C 5, A->D 10; then S->B: 4+1 = 5; C->T: 5+3 = 8; D->T: 11, no.
+#   Result: A 0, S 4, B 5, C 5, T 8, D 10.  So t(A, B) = 5 via S, but t(B, A) = 2 (direct).
+ROLE3_EDGES = {
+    ("S", "A"): 4, ("A", "S"): 4,
+    ("A", "C"): 5, ("C", "A"): 5,
+    ("S", "B"): 1, ("B", "A"): 2, ("B", "C"): 8,
+    ("A", "D"): 10, ("C", "T"): 3, ("D", "T"): 1,
+}
+
+
+def test_second_hand_worked_graph_with_lazy_deletion():
+    G = road(ROLE3_EDGES)
+    dist, pred = dijkstra(G, "S")
+    assert dist == {"S": 0, "B": 1, "A": 3, "C": 8, "T": 11, "D": 13}
+    assert path_from_pred(pred, "S", "T") == ["S", "B", "A", "C", "T"]  # 4 edges beats 3 edges
+    assert path_from_pred(pred, "S", "D") == ["S", "B", "A", "D"]
+
+
+def test_second_hand_worked_graph_one_way_asymmetry():
+    G = road(ROLE3_EDGES)
+    dist_a, pred_a = dijkstra(G, "A")
+    assert dist_a == {"A": 0, "S": 4, "B": 5, "C": 5, "T": 8, "D": 10}
+    assert path_from_pred(pred_a, "A", "B") == ["A", "S", "B"]
+    dist_b, _ = dijkstra(G, "B")
+    assert dist_b["A"] == 2  # B -> A is direct, but A -> B takes 5
+    assert dijkstra(G, "T")[0] == {"T": 0}  # T has no outgoing edges
