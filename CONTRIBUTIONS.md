@@ -1,19 +1,10 @@
 # Contributions
 
-One section per member. **Each member writes their own section, in their own PR**, and lists only
-what really happened: what you did yourself, and what an AI assistant did for you. The course
-requires honest contribution records (see [docs/assignment.md](docs/assignment.md)).
-
-`python scripts/build_deliverables.py` reads this file to fill:
-
-* the report's Team Contributions table (from **Summary**: at most 60 characters, so it fits on one line;
-  the report body must stay within 2 pages);
-* the group-members list on the report's title page (from **Member**);
-* the Team contributions table in [README.md](README.md).
-
-Keep the field names (`- **Member:**` and the others) exactly as they are, because the builder
-looks for them. `Title` is optional (team lead, lead developer); it is shown next to the member's
-name.
+One section per member, listing only what really happened: what each person did, and what an AI
+assistant did for them. The course requires honest contribution records (see
+[docs/assignment.md](docs/assignment.md)). Slides, report parts and other files named here that are
+no longer in the repository are in the
+[submitted version](https://github.com/pavanrathod828/ridelink/releases/tag/submitted-2026-12-13) release.
 
 ## Role 1: Lead developer and integration
 

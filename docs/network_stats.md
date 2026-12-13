@@ -17,8 +17,7 @@ How one-way edges were counted: every `(u, v)` pair goes into a set, and an edge
 its reverse `(v, u)` is not in the set. A two-way street is stored as two edges, so it never
 counts.
 
-Node and edge counts match the build's own values:
-`python scripts/placeholders.py "{{graph.nodes}} {{graph.edges}}"` → `4,338 11,610`.
+Node and edge counts match the values used in the submitted report: 4,338 and 11,610.
 
 Why it matters: about one edge in six has no reverse, so the time from a to b is not always the
 time from b to a. That is why G is a **directed** graph.

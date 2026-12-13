@@ -1,8 +1,0 @@
-# Everything `python scripts/build_deliverables.py` needs (slides, report, page check).
-# Small on purpose: teammates install this, not the full requirements-dev.txt.
-# The PDF and page check also need LibreOffice (free, libreoffice.org), installed separately.
--r requirements.txt
-python-pptx        # scripts/build_presentation.py
-python-docx        # scripts/build_report.py
-pyyaml             # docs/slides/slides.yaml
-pypdf              # scripts/build_report.py: count the report's pages

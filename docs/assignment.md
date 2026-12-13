@@ -3,8 +3,8 @@
 ## Summary of the Canvas handout
 
 This is a summary, not the full text. Pavan supplied it from the Canvas page on Dec 13, 2026. If it
-and Canvas ever differ, Canvas is right. [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) tracks
-each requirement.
+and Canvas ever differ, Canvas is right. The project was submitted on Dec 13, 2026; that version is
+archived in the [submitted version](https://github.com/pavanrathod828/ridelink/releases/tag/submitted-2026-12-13) release.
 
 * **Teams** of six.
 * **Application:** represents a network with nodes and edges, implements a CECS 427 algorithm,
@@ -22,7 +22,7 @@ each requirement.
 
 ## Extra rules from the team plan (not the handout)
 
-These come from [team_plan.pdf](team_plan.pdf):
+These come from the team plan, which is archived in the same release:
 
 * Report font: Times New Roman.
 * The presentation includes a demo of the app.

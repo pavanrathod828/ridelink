@@ -21,8 +21,8 @@ refreshed after they merge.
 
 ## Table 1: riders matched (total detour in minutes), after route repair
 
-Values from `results/metrics.csv`. These are exactly what the placeholders in
-`docs/report/sections/05_results.md` fill in.
+Values from `results/metrics.csv`. These are the numbers in the
+[submitted report](https://github.com/pavanrathod828/ridelink/releases/tag/submitted-2026-12-13).
 
 | Scenario | Greedy | Flow | Stable |
 |---|---|---|---|

@@ -7,7 +7,7 @@ step label at the bottom-left of the video shows where you are). Every number be
 the app's screen while the video was recorded. Paced at 2.3 words per second, with at least 3
 seconds to spare in every block.
 
-Backup if the video doesn't play: `deliverables/demo_backup.mp4`, or the app itself
+Backup if the video doesn't play: [demo_backup.mp4](https://github.com/pavanrathod828/ridelink/releases/tag/submitted-2026-12-13), or the app itself
 (`uvicorn app.main:app`, then http://localhost:8000).
 
 ## [0:00]
