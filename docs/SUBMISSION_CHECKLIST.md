@@ -35,7 +35,7 @@ Last updated: Dec 10, 2026.
 | README: each member's real contributions | done | README "Team contributions" table (role, member, files owned) points to [CONTRIBUTIONS.md](../CONTRIBUTIONS.md), where every role is filled in. Issue #9 |
 | Sample data and how to generate more | done | `data/scenarios/`, `scripts/generate_scenario.py`, README "Sample data" |
 | Each teammate's "one real change" merged | **pending** | Issues #1–#6, [TEAM_TASKS.md](TEAM_TASKS.md) |
-| Instructor can open the repo (make it public, or add as collaborator) | **pending** | Issue #10. If made public, check the PDFs in `docs/` are OK to publish |
+| Instructor can open the repo (make it public, or add as collaborator) | done | Public since Dec 13 (#10 closed). `docs/` PDFs checked first; README renders logged out |
 
 ## 3. Report
 

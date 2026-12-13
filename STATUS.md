@@ -3,7 +3,7 @@
 What's done, what's left and who's on it. New here? Start with
 [docs/prompts/START_HERE.md](docs/prompts/START_HERE.md).
 
-_Tables last updated: Sun Dec 13, 2026 11:31 by `python scripts/update_status.py`._
+_Tables last updated: Sun Dec 13, 2026 11:40 by `python scripts/update_status.py`._
 
 ## Roles
 
@@ -30,7 +30,7 @@ done when every column is filled (see the Definition of done in [CLAUDE.md](CLAU
 | [#7](https://github.com/pavanrathod828/ridelink/issues/7) | Record Zoom presentation (15–18 min, all members speak) + upload link | open (0/7 ticked) | @Aryan4443 |
 | [#8](https://github.com/pavanrathod828/ridelink/issues/8) | Final 2-page report PDF with repo + recording links | open (0/7 ticked) | @pavanrathod828 |
 | [#9](https://github.com/pavanrathod828/ridelink/issues/9) | Fill Team contributions table in README (real contributions only) | open (1/4 ticked) | @pavanrathod828 |
-| [#10](https://github.com/pavanrathod828/ridelink/issues/10) | Give instructor repo access (public or add as collaborator) before submitting | open (0/3 ticked) | @pavanrathod828 |
+| [#10](https://github.com/pavanrathod828/ridelink/issues/10) | Give instructor repo access (public or add as collaborator) before submitting | closed (0/3 ticked) | @pavanrathod828 |
 | [#11](https://github.com/pavanrathod828/ridelink/issues/11) | Invite remaining members | closed (0/5 ticked) | @pavanrathod828 |
 | [#12](https://github.com/pavanrathod828/ridelink/issues/12) | Verify every reference at its source (Tejas Diyora) | open (0/5 ticked) | unassigned |
 <!-- status:admin:end -->
