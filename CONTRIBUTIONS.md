@@ -70,7 +70,7 @@ lead developer); it is shown next to the member's name.
 
 ## Role 4: Matching algorithms (greedy, min-cost flow, route repair)
 
-- **Member:** James / An Nguyen
+- **Member:** An (James) Nguyen
 - **GitHub:** @Pleikuuu
 - **Owns:** `app/matchers/base.py`, `app/matchers/greedy.py`, `app/matchers/min_cost_flow.py`, `app/routing.py`
 - **Summary:** TODO: add what you did in your PR

@@ -189,7 +189,7 @@ def submit_steps(todo: list[str], built: str) -> str:
 ## 1. Record the Zoom
 
 All 6 members speak, 15–18 minutes, with the live demo (Fensi). Presenting order: Aryan (Roles 2 and 3),
-James / An, Varshal, Fensi (demo), Tejas, Pavan. Aryan hosts it (issue #7). Upload it as a YouTube
+An (James), Varshal, Fensi (demo), Tejas, Pavan. Aryan hosts it (issue #7). Upload it as a YouTube
 **unlisted** video or a Google Drive file shared with **"Anyone with the link"**, then copy the link.
 Open the link in a private window to make sure it plays without signing in.
 
