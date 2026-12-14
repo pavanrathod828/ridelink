@@ -161,7 +161,7 @@ talk() {                                      # the presentation poster and trai
   FFMPEG=$FFMPEG "$PY" "$SRC/talk_clips.py" "$recording" "$HF/trailer/assets" "$HF/poster/assets"
 
   frames poster "$BUILD/poster" 1
-  cp "$BUILD/poster/frame_000001.png" "$OUT/presentation-poster.png"
+  "$PY" "$SRC/encode_webp.py" "$BUILD/poster" "$OUT/presentation-poster.png" --width 1600 --fps 1 --radius 20 --at 0
   size "$OUT/presentation-poster.png"
 
   "$HF/node_modules/.bin/hyperframes" render "$HF/trailer" -o "$master" --fps 25 --quality high --strict \
