@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Render every README animation from docs/readme/src/.
 #
-#   scripts/render_readme_media.sh                        # everything, about 3 minutes
+#   scripts/render_readme_media.sh                        # everything, about 2 minutes
 #   scripts/render_readme_media.sh hero demo              # only these: hero demo explainers results
 #
 # Writes docs/readme/*.webp, docs/readme/still/*.webp (shown under prefers-reduced-motion) and
@@ -90,6 +90,9 @@ hero() {
     frames hero "$BUILD/hero-$theme" "$FPS" "{\"theme\":\"$theme\"}"
     webp "$BUILD/hero-$theme/frame_%06d.png" "$FPS" "$OUT/hero-$theme.webp" 1600x520 20 5.5
   done
+  # One still for both themes: GitHub's theme switch overwrites a media query that mentions the color
+  # scheme, so a dark-and-reduced-motion source would also freeze the hero for everyone else.
+  rm -f "$OUT/still/hero-light.webp"
 }
 
 demo() {

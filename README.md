@@ -1,15 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/readme/still/hero-dark.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/still/hero-light.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/still/hero-dark.webp">
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.webp">
   <img src="docs/readme/hero-light.webp" alt="RideLink: carpool matching on a real road network. Three driver routes trace across the streets around CSULB, picking up riders on the way to campus." width="100%">
 </picture>
 
 <!-- VIDEO 1 (optional): drop deliverables-media/hero-dark.mp4 on the next line. A video cannot follow the reader's light or dark theme. -->
 
-<br>
+<br><br>
 
 RideLink pairs CSULB drivers with riders so the most people get a ride for the least extra driving.
 
