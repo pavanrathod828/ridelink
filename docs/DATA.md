@@ -49,7 +49,7 @@ Coordinates are `[latitude, longitude]`, times are `HH:MM`.
 | OSMnx | Downloading the map, in `scripts/build_map.py` only | `requirements-dev.txt` |
 | matplotlib | Charts in `scripts/run_scenarios.py` | `requirements-dev.txt` |
 | Playwright, Pillow | README visuals in `scripts/render_readme_media.sh` | `requirements-dev.txt` |
-| HyperFrames, GSAP, Manim Community | The same visuals; the script installs them, the app never uses them | `docs/readme/src/` |
+| HyperFrames, GSAP, Lemo-Opuscar engine, Manim Community | The same visuals; the script installs them, the app never uses them | `docs/readme/src/` |
 | React, Vite, React-Leaflet, Leaflet, react-force-graph-2d, Recharts, Axios, Overpass font | Front end | `frontend/package.json` |
 
 Built and tested with Python 3.11.5 (NetworkX 3.6, FastAPI 0.167, OSMnx 2.1) and Node 25.

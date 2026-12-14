@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
 # Render every README animation from docs/readme/src/.
 #
-#   scripts/render_readme_media.sh                        # everything, about 2 minutes
-#   scripts/render_readme_media.sh hero demo              # only these: hero demo explainers results
+#   scripts/render_readme_media.sh                        # everything, about 10 minutes
+#   scripts/render_readme_media.sh hero demo              # only these, see TARGETS below
 #
-# Writes docs/readme/*.webp, docs/readme/still/*.webp (shown under prefers-reduced-motion) and
-# docs/readme/results.svg, plus full-quality MP4s in deliverables-media/ (git-ignored).
+# Writes docs/readme/*.webp, docs/readme/still/* (shown under prefers-reduced-motion) and
+# docs/readme/presentation-poster.png, plus full-quality MP4s in deliverables-media/ (git-ignored).
+# `talk` (the poster and the trailer) needs the class recording: RECORDING=/path/to.mp4, or it is
+# downloaded once from the presentation-recording release (51 MB).
+#
+# What each film uses, and the licenses: docs/readme/src/README.md
 #
 # Render-time tools, installed here on first use and never needed by the app:
 #   HyperFrames and GSAP, with a static ffmpeg   docs/readme/src/hyperframes/node_modules
@@ -24,15 +28,18 @@ HF=$SRC/hyperframes
 MANIM=$SRC/manim/.venv
 PY=${PYTHON:-$ROOT/.venv/bin/python}
 FPS=24                                        # for the WebPs; the MP4s are 60
+RELEASE=https://github.com/pavanrathod828/ridelink/releases/download/presentation-recording/RideLink_Presentation_Recording_trimmed.mp4
+# Lemo-Opuscar's isometric engine (MIT), fetched at a fixed commit and checked
+LEMO_ISO=https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles/iso-infographic/demo/engine.js
+LEMO_ISO_SHA=0c2fd6fb834acda6bbe708caa3360e59e4c1573e34bf3d5edb6f624c9f2a3eae
 BUILD=$(mktemp -d)
 trap 'rm -rf "$BUILD"' EXIT
 mkdir -p "$OUT/still" "$MP4"
 
 export HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1
 
-want() { [[ " ${TARGETS[*]} " == *" $1 "* ]]; }
 TARGETS=("$@")
-[[ $# -gt 0 ]] || TARGETS=(hero demo explainers results)
+[[ $# -gt 0 ]] || TARGETS=(hero demo pipeline explainers results talk)
 size() { printf '  %-34s %6d KB\n' "${1#"$ROOT"/}" "$(($(wc -c <"$1") / 1024))"; }
 
 setup_node() {
@@ -47,7 +54,7 @@ setup_node() {
 setup_project() {                             # copy what a composition needs next to it
   mkdir -p "$HF/$1/assets/fonts"
   cp "$SRC"/fonts/*.ttf "$HF/$1/assets/fonts/"
-  cp "$HF"/node_modules/gsap/dist/{gsap,DrawSVGPlugin}.min.js "$HF/$1/assets/"
+  cp "$HF/kit/kit.css" "$HF/node_modules/gsap/dist/gsap.min.js" "$HF/$1/assets/"
 }
 
 frames() {                                    # frames PROJECT DIR FPS [VARIABLES]: lossless PNGs
@@ -62,8 +69,19 @@ mp4() {                                       # mp4 PATTERN FPS OUT CRF
   size "$3"
 }
 
-# Lossless: these are flat graphics, so it costs about 1 MB, and the lossy animation encoder leaves
-# ghosts of anything that fades out. The demo is a photograph-like map and has its own encoder.
+film() {                                      # film PROJECT NAME STILL_AT ENCODER_OPTIONS... [-- VARIABLES]
+  local project=$1 name=$2 at=$3 vars='' opts=()
+  shift 3
+  while (($#)); do [[ $1 == -- ]] && { vars=$2; break; }; opts+=("$1"); shift; done
+  frames "$project" "$BUILD/$name-60" 60 "$vars"
+  mp4 "$BUILD/$name-60/frame_%06d.png" 60 "$MP4/$name.mp4" 18
+  rm -rf "$BUILD/$name-60"
+  frames "$project" "$BUILD/$name" "$FPS" "$vars"
+  "$PY" "$SRC/encode_webp.py" "$BUILD/$name" "$OUT/$name.webp" --fps "$FPS" "${opts[@]}"
+  "$PY" "$SRC/encode_webp.py" "$BUILD/$name" "$OUT/still/$name.webp" --fps "$FPS" "${opts[@]}" --at "$at"
+}
+
+# Lossless, for Manim's flat graphics: about 0.5 MB each.
 webp() {                                      # webp PATTERN IN_FPS OUT SIZE RADIUS STILL_AT
   local mask=$BUILD/mask-$4-$5.png alpha w=${4%x*} h=${4#*x}
   [[ -f $mask ]] || "$FFMPEG" -nostdin -v error -y -f lavfi -i "color=black:s=$((w * 2))x$((h * 2)),format=gray,geq=lum='255*lte(hypot(max(0,abs(X-$w+.5)-$w+2*$5),max(0,abs(Y-$h+.5)-$h+2*$5)),2*$5)',scale=$w:$h:flags=area" -frames:v 1 "$mask"
@@ -84,11 +102,7 @@ hero() {
   setup_node; setup_project hero
   "$PY" "$SRC/hero_data.py" "$HF/hero/assets/hero.js"
   for theme in dark light; do
-    frames hero "$BUILD/hero-$theme" 60 "{\"theme\":\"$theme\"}"
-    mp4 "$BUILD/hero-$theme/frame_%06d.png" 60 "$MP4/hero-$theme.mp4" 18
-    rm -rf "$BUILD/hero-$theme"
-    frames hero "$BUILD/hero-$theme" "$FPS" "{\"theme\":\"$theme\"}"
-    webp "$BUILD/hero-$theme/frame_%06d.png" "$FPS" "$OUT/hero-$theme.webp" 1600x520 20 5.5
+    film hero "hero-$theme" 5.5 --width 1600 --radius 20 --still 86 --moving 60 --start 5.2 -- "{\"theme\":\"$theme\"}"
   done
   # One still for both themes: GitHub's theme switch overwrites a media query that mentions the color
   # scheme, so a dark-and-reduced-motion source would also freeze the hero for everyone else.
@@ -98,13 +112,16 @@ hero() {
 demo() {
   setup_node; setup_project demo
   "$PY" "$SRC/capture_app.py" "$HF/demo/assets"
-  frames demo "$BUILD/demo60" 60
-  mp4 "$BUILD/demo60/frame_%06d.png" 60 "$MP4/demo.mp4" 23
-  rm -rf "$BUILD/demo60"
-  frames demo "$BUILD/demo" "$FPS"
-  "$PY" "$SRC/encode_webp.py" "$BUILD/demo" "$OUT/demo.webp" --width 1200 --fps "$FPS" --radius 15 --still 80 --moving 32
-  "$PY" "$SRC/encode_webp.py" "$BUILD/demo" "$OUT/still/demo.webp" --width 1200 --fps "$FPS" --radius 15 --at 12.5
-  size "$OUT/demo.webp"
+  film demo demo 12.5 --width 1200 --radius 15 --still 80 --moving 30
+}
+
+pipeline() {
+  setup_node; setup_project pipeline
+  "$PY" "$SRC/pipeline_data.py" "$HF/pipeline/assets/pipeline.js"
+  local engine=$HF/pipeline/assets/lemo-iso.js
+  [[ -f $engine ]] || curl -fsSL "$LEMO_ISO" -o "$engine"
+  [[ $(openssl dgst -sha256 -r "$engine" | cut -d' ' -f1) == "$LEMO_ISO_SHA" ]] || { echo "$engine: wrong checksum" >&2; exit 1; }
+  film pipeline pipeline 0 --width 1600 --radius 20 --still 84 --moving 45
 }
 
 explainers() {
@@ -128,8 +145,39 @@ GreedyVsFlow greedy_vs_flow 8.5
 StableMatching stable_matching 7"
 }
 
-results() { "$PY" "$SRC/results_svg.py" "$OUT/results.svg"; }
+results() {
+  setup_node; setup_project results
+  "$PY" "$SRC/results_data.py" "$HF/results/assets/results.js"
+  film results results 5 --width 1600 --radius 20 --still 88 --moving 70 --start 4.2
+  "$FFMPEG" -nostdin -v error -y -i "$OUT/still/results.webp" "$OUT/still/results.png"
+  rm "$OUT/still/results.webp"
+  size "$OUT/still/results.png"
+}
 
-for target in hero demo explainers results; do
-  if want "$target"; then echo "$target"; "$target"; fi
+talk() {                                      # the presentation poster and trailer
+  setup_node; setup_project poster; setup_project trailer
+  local recording=${RECORDING:-$MP4/presentation-recording.mp4} master=$BUILD/trailer.mp4 pass
+  [[ -f $recording ]] || curl -fL "$RELEASE" -o "$recording"
+  FFMPEG=$FFMPEG "$PY" "$SRC/talk_clips.py" "$recording" "$HF/trailer/assets" "$HF/poster/assets"
+
+  frames poster "$BUILD/poster" 1
+  cp "$BUILD/poster/frame_000001.png" "$OUT/presentation-poster.png"
+  size "$OUT/presentation-poster.png"
+
+  "$HF/node_modules/.bin/hyperframes" render "$HF/trailer" -o "$master" --fps 25 --quality high --strict \
+    >"$BUILD/log" 2>&1 || { cat "$BUILD/log"; exit 1; }
+  for pass in 1 2; do                         # two passes, to land under 9.5 MB: what GitHub accepts on any plan
+    local out=(-an -f null /dev/null)
+    [[ $pass == 1 ]] || out=(-c:a aac -b:a 128k -movflags +faststart "$MP4/presentation-trailer.mp4")
+    "$FFMPEG" -nostdin -v error -y -i "$master" -c:v libx264 -preset slower -tune animation -b:v 740k -pass "$pass" \
+      -passlogfile "$BUILD/x264" -pix_fmt yuv420p "${out[@]}"
+  done
+  size "$MP4/presentation-trailer.mp4"
+}
+
+for target in "${TARGETS[@]}"; do
+  case $target in
+    hero | demo | pipeline | explainers | results | talk) echo "$target"; "$target" ;;
+    *) echo "unknown target: $target" >&2; exit 2 ;;
+  esac
 done

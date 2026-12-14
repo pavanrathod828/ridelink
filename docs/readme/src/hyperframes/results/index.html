@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- The results chart, 1600x640, 8 s loop. Every value comes from results/metrics.csv (results_data.py).
+
+     Catalog part: data-chart (HeyGen, Apache-2.0), adapted: same cast and order (grid, bars with counted labels, then
+     lines that draw behind a moving dot), split into two panels so that minutes and riders never share an axis,
+     restyled to the kit, timed as a loop, and exiting together.
+
+     Cast: bars lead; the lines answer; values support. Titles, axes and key: static. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RideLink results</title>
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+  #root { width: 1600px; height: 640px; }
+  #stage { position: absolute; inset: 0; background: radial-gradient(1000px 560px at 62% 45%, #141417, var(--bg) 100%); }
+  h1 { position: absolute; left: 88px; top: 60px; margin: 0; font-weight: 600; font-size: 44px; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+  #note { position: absolute; left: 88px; top: 120px; font-size: 26px; line-height: 1.2; letter-spacing: -.01em; color: var(--muted); white-space: nowrap; }
+  svg { position: absolute; inset: 0; font-family: "Inter UI"; }
+  .panel-title { font-size: 26px; font-weight: 600; letter-spacing: -.01em; fill: var(--fg); }
+  .axis-label { font-size: 23px; fill: var(--muted); }
+  .name { font-size: 25px; font-weight: 600; letter-spacing: -.01em; fill: var(--fg); text-anchor: middle; }
+  .bar-label { font-feature-settings: "tnum"; font-size: 40px; font-weight: 600; letter-spacing: -.03em; fill: var(--fg); text-anchor: middle; }
+  .line-label { font-size: 25px; font-weight: 600; letter-spacing: -.01em; fill: var(--fg); text-anchor: middle; }
+  #edge { position: absolute; inset: 0; border: 1px solid var(--border); border-radius: 20px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="data-chart" data-start="0" data-duration="8" data-width="1600" data-height="640">
+  <div id="stage"></div>
+  <h1>Min-cost flow matches every rider with the least extra driving</h1>
+  <div id="note"></div>
+  <svg viewBox="0 0 1600 640" width="1600" height="640" fill="none">
+    <g id="grid" stroke="var(--border)" stroke-width="1"></g>
+    <g id="labels"></g><g id="marks"></g><g id="points"></g>
+  </svg>
+  <div id="edge"></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/results.js"></script>
+<script>
+  const ALGO = [["greedy", "Greedy", "var(--greedy)"], ["flow", "Min-cost flow", "var(--flow)"], ["stable", "Stable", "var(--stable)"]];
+  const R = window.RESULTS, $ = (id) => document.getElementById(id);
+  const add = (parent, tag, attrs, text = "") => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    el.textContent = text;
+    return $(parent).appendChild(el);
+  };
+  $("note").textContent = `Normal scenario: 30 drivers, ${R.flow.riders} riders on the real road network`;
+
+  const tl = gsap.timeline({ paused: true }), BASE = 500, TOP = 262, OUT = 7.35;
+
+  // ---- left: total detour, one bar each
+  const L = { x: 88, w: 560, max: 136 }, BAR = 84, slot = L.w / 3, hOf = (v) => (v / L.max) * (BASE - TOP);
+  add("labels", "text", { class: "panel-title", x: L.x, y: 222 }, `Total detour in minutes, ${R.flow.limit} min limit`);
+  add("grid", "line", { x1: L.x, x2: L.x + L.w, y1: BASE, y2: BASE });
+  ALGO.forEach(([key, name, color], i) => {
+    const r = R[key], cx = L.x + slot * (i + 0.5), h = hOf(r.detour), at = 0.45 + [0, 0.16, 0.28][i];
+    add("labels", "text", { class: "name", x: cx, y: BASE + 42 }, name);
+    add("labels", "text", { class: "axis-label", x: cx, y: BASE + 74, "text-anchor": "middle" }, `${r.matched} of ${r.riders} riders`);
+    const bar = add("marks", "path", { fill: color }), label = add("marks", "text", { class: "bar-label", x: cx, y: BASE - h - 18 });
+    const s = { v: 0 }, draw = () => {                                    // rounded at the data end, square on the baseline
+      const H = hOf(s.v), q = Math.min(4, H), a = cx - BAR / 2, b = cx + BAR / 2, y = BASE - H;
+      bar.setAttribute("d", `M${a} ${BASE}V${y + q}q0 ${-q} ${q} ${-q}H${b - q}q${q} 0 ${q} ${q}V${BASE}Z`);
+      label.textContent = s.v.toFixed(1); label.setAttribute("y", y - 18);
+    };
+    draw();
+    tl.fromTo([bar, label], { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, at);
+    tl.to(s, { v: r.detour, duration: 1.2, ease: "expo.out", onUpdate: draw }, at);
+    tl.to([bar, label], { opacity: 0, duration: 0.35, ease: "power2.out" }, OUT);
+    tl.set(s, { v: 0 }, OUT + 0.4);
+  });
+
+  // ---- right: riders matched at each detour limit
+  const P = { x: 800, w: 712, xmax: 20, ymax: 60 }, X = (v) => P.x + (v / P.xmax) * P.w, Y = (v) => BASE - (v / P.ymax) * (BASE - TOP - 34);
+  add("labels", "text", { class: "panel-title", x: P.x - 46, y: 222 }, "Riders matched, by detour limit");
+  for (const v of [0, 20, 40, 60]) {
+    add("grid", "line", { x1: P.x, x2: P.x + P.w, y1: Y(v), y2: Y(v) });
+    add("labels", "text", { class: "axis-label", x: P.x - 16, y: Y(v) + 8, "text-anchor": "end" }, v);
+  }
+  for (const v of [0, 5, 10, 15, 20]) add("labels", "text", { class: "axis-label", x: X(v), y: BASE + 42, "text-anchor": v === 20 ? "end" : "middle" }, v === 20 ? "20 min" : v);
+  let kx = P.x;
+  for (const [, name, color] of ALGO) {                                   // the key, in the bars' order
+    add("labels", "rect", { x: kx, y: BASE + 61, width: 14, height: 14, rx: 2, fill: color });
+    add("labels", "text", { class: "axis-label", x: kx + 24, y: BASE + 76 }, name);
+    kx += 24 + name.length * 12.2 + 34;
+  }
+  for (const [key, at] of [["stable", 2.15], ["greedy", 2.0], ["flow", 1.75]]) {          // flow is drawn last, on top
+    const r = R[key], color = ALGO.find((a) => a[0] === key)[2], d = "M" + r.sweep.map(([x, y]) => `${X(x)} ${Y(y)}`).join("L");
+    const under = add("marks", "path", { d, stroke: "#0E0E10", "stroke-width": 9, "stroke-linejoin": "round" });
+    const line = add("marks", "path", { d, stroke: color, "stroke-width": 4, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    const dot = add("marks", "circle", { r: 7, fill: color, stroke: "#0E0E10", "stroke-width": 3 });
+    const len = line.getTotalLength(), s = { p: 0 }, place = () => {
+      for (const l of [under, line]) l.style.strokeDasharray = `${s.p * len} ${len + 20}`;
+      const pt = line.getPointAtLength(s.p * len); dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y);
+    };
+    place();
+    tl.fromTo([under, line, dot], { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, at);
+    tl.to(s, { p: 1, duration: 1.9, ease: "power3.inOut", onUpdate: place }, at);
+    // where this algorithm first serves everyone
+    const x = X(r.everyone), y = Y(r.riders);
+    const full = add("points", "circle", { cx: x, cy: y, r: 9, fill: color, stroke: "#0E0E10", "stroke-width": 3 });
+    const label = add("points", "text", { class: "line-label", x, y: y - 22 }, key === "flow" ? `all ${r.riders} at ${r.everyone} min` : r.everyone);
+    tl.fromTo([full, label], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, at + 1.25);
+    tl.to(dot, { opacity: 0, duration: 0.2, ease: "power2.out" }, at + 1.9);
+    tl.to([under, line, full, label], { opacity: 0, duration: 0.35, ease: "power2.out" }, OUT);
+    tl.set(s, { p: 0 }, OUT + 0.4);
+  }
+  tl.set({}, {}, 8);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["data-chart"] = tl;
+</script>
+</body>
+</html>

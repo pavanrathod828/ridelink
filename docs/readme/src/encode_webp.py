@@ -65,6 +65,7 @@ def main() -> None:
     ap.add_argument("--still", type=int, default=80)
     ap.add_argument("--moving", type=int, default=32)
     ap.add_argument("--at", type=float, help="write only the frame at this second, as a still")
+    ap.add_argument("--start", type=float, default=0, help="open the loop at this second: what a reader sees first")
     a = ap.parse_args()
 
     files, corners = sorted(a.frames.glob("*.png")), []
@@ -73,6 +74,8 @@ def main() -> None:
         Image.fromarray(np.dstack([im.astype(np.uint8), corners[0]])).save(a.out, quality=85, method=6)
         return
 
+    first = round(a.start * a.fps)
+    files = files[first:] + files[:first]
     u24 = lambda v: int(v).to_bytes(3, "little")
     frames: list[list] = []                                 # [header without duration, ms, flags, data]
     sent, rough, busy = None, None, 0
