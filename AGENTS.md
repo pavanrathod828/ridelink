@@ -28,7 +28,7 @@ release. (`AGENTS.md` is a copy of this file for other AI tools. Edit `CLAUDE.md
 | `app/routing.py` | Pickup order per car; iterative route repair |
 | `app/stability_check.py`, `app/constricted.py`, `app/cost_sharing.py` | Blocking pairs; constricted sets; gas split |
 | `frontend/src/` | React app. `frontend/dist/` is the committed build |
-| `scripts/` | `build_map.py`, `generate_scenario.py`, `make_greedy_trap.py`, `run_scenarios.py`, `build_readme_assets.py` |
+| `scripts/` | `build_map.py`, `generate_scenario.py`, `make_greedy_trap.py`, `run_scenarios.py`, `render_readme_media.sh` (sources in `docs/readme/src/`) |
 | `results/` | Written by `scripts/run_scenarios.py`. Never edit numbers by hand |
 | `tests/` | pytest |
 
@@ -44,7 +44,7 @@ pytest                                   # 192 tests, about 20 s
 pip install -r requirements-dev.txt      # only for the scripts below
 python scripts/run_scenarios.py          # rewrites results/
 python -m playwright install chromium    # once, for:
-python scripts/build_readme_assets.py    # rewrites docs/readme/
+scripts/render_readme_media.sh           # rewrites docs/readme/; its header lists what to install
 
 cd frontend && npm install && npm run build   # rebuild frontend/dist after front-end changes; Node 20+
 ```

@@ -1,5 +1,5 @@
 -r requirements.txt
 osmnx>=1.9         # scripts/build_map.py (the map is already in data/roads.json)
 matplotlib>=3.8    # scripts/run_scenarios.py charts
-playwright>=1.45   # scripts/build_readme_assets.py: drives the app for demo.webp
-pillow>=10         # scripts/build_readme_assets.py: encodes demo.webp
+playwright>=1.45   # scripts/render_readme_media.sh: drives the app for demo.webp
+pillow>=10         # scripts/render_readme_media.sh: encodes demo.webp
