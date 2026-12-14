@@ -1,11 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg">
-  <img src="docs/readme/hero-light.svg" alt="RideLink: carpool matching on a real road network" width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/still/hero-dark.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.webp">
+  <img src="docs/readme/hero-light.webp" alt="RideLink: carpool matching on a real road network. Three driver routes trace across the streets around CSULB, picking up riders on the way to campus." width="100%">
 </picture>
 
-<br>
+<!-- VIDEO 1 (optional): drop deliverables-media/hero-dark.mp4 on the next line. A video cannot follow the reader's light or dark theme. -->
+
+<br><br>
 
 RideLink pairs CSULB drivers with riders so the most people get a ride for the least extra driving.
 
@@ -18,9 +21,14 @@ RideLink pairs CSULB drivers with riders so the most people get a ride for the l
 
 <br>
 
-<img src="docs/readme/demo.webp" alt="Greedy matching leaves one of two riders without a ride, min-cost flow serves both, then 60 riders are matched on the full scenario" width="100%">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/still/demo.webp">
+  <img src="docs/readme/demo.webp" alt="The RideLink app: greedy leaves one of two riders without a ride, min-cost flow serves both, then 60 of 60 riders are matched on the full scenario" width="100%">
+</picture>
 
 <sub>Greedy strands a rider. Min-cost flow finds both a ride, then does it for 60.</sub>
+
+<!-- VIDEO 2: drop deliverables-media/demo.mp4 on the next line. -->
 
 </div>
 
@@ -41,7 +49,46 @@ Open [localhost:8000](http://localhost:8000). Windows: use `py -m venv .venv` an
 
 ## How it works
 
-<img src="docs/readme/pipeline.svg" alt="Four stages: shortest paths, build B, match, route repair" width="100%">
+<table>
+<tr>
+<td width="33%" align="center" valign="top">
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/still/shortest_paths.webp">
+  <img src="docs/readme/shortest_paths.webp" alt="Dijkstra settles the nearest node first, then the detour is worked out as 4 + 5 − 7 = 2 minutes" width="100%">
+</picture>
+
+<b>Shortest paths</b><br><sub>What does one pickup cost the driver?</sub>
+
+<!-- VIDEO 3: drop deliverables-media/shortest_paths.mp4 on the next line. -->
+
+</td>
+<td width="33%" align="center" valign="top">
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/still/greedy_vs_flow.webp">
+  <img src="docs/readme/greedy_vs_flow.webp" alt="Greedy takes the 0.0 minute pair and serves 1 of 2 riders; min-cost flow serves 2 of 2" width="100%">
+</picture>
+
+<b>Greedy vs. min-cost flow</b><br><sub>The cheapest pair first can strand a rider.</sub>
+
+<!-- VIDEO 4: drop deliverables-media/greedy_vs_flow.mp4 on the next line. -->
+
+</td>
+<td width="33%" align="center" valign="top">
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/still/stable_matching.webp">
+  <img src="docs/readme/stable_matching.webp" alt="Riders propose, drivers keep the best offer, and the result has 0 blocking pairs" width="100%">
+</picture>
+
+<b>Stable matching</b><br><sub>No rider and driver would rather switch.</sub>
+
+<!-- VIDEO 5: drop deliverables-media/stable_matching.mp4 on the next line. -->
+
+</td>
+</tr>
+</table>
 
 A rider is worth picking up when the detour is small:
 
@@ -117,5 +164,7 @@ Who did what is in [Contributions](CONTRIBUTIONS.md). Our talk is in the [presen
 ## Credits
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Built on [OSMnx](https://github.com/gboeing/osmnx), [NetworkX](https://networkx.org), and the ideas in Easley & Kleinberg's *Networks, Crowds, and Markets* and Gale & Shapley (1962). Front end: React, Vite, Leaflet, react-force-graph, Recharts and Axios. Full citations are in [References](docs/ARCHITECTURE.md#references).
+
+README animations: [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) with [GSAP](https://gsap.com) (free under its [standard license](https://gsap.com/standard-license)), [Manim Community](https://www.manim.community) (MIT), [Emil Kowalski's design skills](https://github.com/emilkowalski/skills) (MIT) and [Inter](https://rsms.me/inter/) (OFL-1.1). The sources are in [docs/readme/src](docs/readme/src); `scripts/render_readme_media.sh` renders them.
 
 Built with Claude Code (Anthropic) under the team's direction; prompt in [docs/ai_build_prompt.md](docs/ai_build_prompt.md).

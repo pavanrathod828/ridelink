@@ -1,0 +1,166 @@
+<!doctype html>
+<!-- The README product demo, 1600x1000, 14 s loop. Layers come from capture_app.py, which runs the
+     real app: the basemap, stats strip, controls, routes, people and colors are the app's own. The
+     app draws routes at once; here they draw in, so the eye can follow each car.
+
+     One camera, three beats:
+       0.5   greedy   route draws, rider B turns red, slow push-in on the rider
+       4.6   flow     same two riders, both served; the camera opens up to hold both routes
+       8.3   normal   the same camera keeps pulling back (real zoom, same map) to 60 riders
+       12.9  return to the first frame -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RideLink demo</title>
+<style>
+  @font-face { font-family: "Inter UI"; font-weight: 400; src: url("assets/fonts/Inter-Regular.ttf"); }
+  @font-face { font-family: "Inter UI"; font-weight: 600; src: url("assets/fonts/Inter-SemiBold.ttf"); }
+  html, body { margin: 0; }
+  #root { position: relative; width: 1600px; height: 1000px; overflow: hidden; background: #0A0A0B; color: #EDEDED;
+    font-family: "Inter UI"; -webkit-font-smoothing: antialiased; }
+  #bg { position: absolute; inset: 0; background: #0A0A0B; }
+  #window { position: absolute; left: 160px; top: 52px; width: 1280px; height: 827px; box-sizing: border-box; overflow: hidden;
+    border-radius: 14px; background: #111113; }
+  #edge { position: absolute; left: 160px; top: 52px; width: 1280px; height: 827px; box-sizing: border-box; border-radius: 14px;
+    border: 1px solid #26262B; }
+  #bar { position: absolute; left: 0; right: 0; top: 0; height: 44px; border-bottom: 1px solid #26262B; box-sizing: border-box; }
+  #bar i { position: absolute; top: 17px; width: 10px; height: 10px; border-radius: 50%; background: #3A3A40; }
+  .name { position: absolute; left: 0; right: 0; top: 0; line-height: 43px; text-align: center; font-size: 18px; color: #8B8B93; }
+  /* The app's own pixels: 1240 px wide, shown at 1280. */
+  #app { position: absolute; left: 0; top: 44px; width: 1240px; height: 758px; zoom: 1.032258; background: #fff; overflow: hidden; }
+  .strip { position: absolute; left: 0; top: 0; width: 1240px; height: 74px; }
+  #view { position: absolute; left: 0; top: 74px; width: 1240px; height: 684px; overflow: hidden; }
+  #cam, #trap, #normal { position: absolute; left: 0; top: 0; width: 1240px; height: 684px; transform-origin: 0 0; }
+  #cam img, #cam svg, #controls { position: absolute; left: 0; top: 0; width: 1240px; height: 684px; display: block; overflow: visible; }
+  .caption { position: absolute; left: 160px; top: 914px; margin: 0; font-size: 34px; line-height: 1.2; font-weight: 600;
+    letter-spacing: -.02em; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="demo" data-start="0" data-duration="14" data-width="1600" data-height="1000">
+  <div id="bg"></div>
+  <div id="window" data-layout-ignore>
+    <div id="bar"><i style="left:20px"></i><i style="left:38px"></i><i style="left:56px"></i>
+      <span class="name" id="name-ready">RideLink</span><span class="name" id="name-greedy"></span><span class="name" id="name-flow"></span><span class="name" id="name-normal"></span>
+    </div>
+    <div id="app">
+      <img class="strip" id="strip-ready" src="assets/strip-ready.png" alt=""><img class="strip" id="strip-greedy" src="assets/strip-greedy.png" alt=""><img class="strip" id="strip-flow" src="assets/strip-flow.png" alt=""><img class="strip" id="strip-normal" src="assets/strip-normal.png" alt="">
+      <div id="view">
+        <div id="cam">
+          <div id="normal"><img src="assets/map-normal.png" alt=""><svg id="normal-svg" viewBox="0 0 1240 684"><g id="normal-routes"></g><g id="normal-people"></g></svg><img id="normal-star" src="assets/star-normal.png" alt=""></div>
+          <div id="trap"><img id="trap-map" src="assets/map-trap.png" alt=""><svg id="trap-svg" viewBox="0 0 1240 684"><g id="greedy-routes"></g><g id="flow-routes"></g><g id="trap-people"></g></svg><img id="trap-star" src="assets/star-trap.png" alt=""></div>
+        </div>
+        <img id="controls" src="assets/controls.png" alt="">
+      </div>
+    </div>
+  </div>
+  <div id="edge"></div>
+  <p class="caption" id="cap-greedy">Greedy strands a rider</p>
+  <p class="caption" id="cap-flow">Min-cost flow serves both</p>
+  <p class="caption" id="cap-normal">60 of 60 riders on a real network</p>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/DrawSVGPlugin.min.js"></script>
+<script src="assets/capture.js"></script>
+<script>
+  gsap.registerPlugin(DrawSVGPlugin);
+  const NS = "http://www.w3.org/2000/svg", $ = (id) => document.getElementById(id);
+  const { map: [W, H], states: S } = CAPTURE;
+  const add = (parent, tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    return (typeof parent === "string" ? $(parent) : parent).appendChild(el);
+  };
+  const drawRoutes = (state, parent) => S[state].routes.map((r) => add(parent, "path", {
+    d: r.d, transform: `translate(${S[state].origin})`, fill: "none", stroke: r.stroke, "stroke-width": r.width,
+    "stroke-opacity": r.opacity, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+  const drawPeople = (state, parent) => S[state].people.map((p) => add(parent, "circle", {
+    cx: p.x, cy: p.y, r: p.r, fill: p.fill, stroke: "#fff", "stroke-width": 2 }));
+
+  const RED = "#c8202f", ORANGE = "#e8871e";                        // the app's own state colors
+  const greedy = drawRoutes("greedy", "greedy-routes"), flow = drawRoutes("flow", "flow-routes");
+  const normal = drawRoutes("normal", "normal-routes");
+  const lost = S.greedy.people.findIndex((p) => p.fill === RED), B = S.ready.people[lost];
+  const halo = add("trap-people", "circle", { cx: B.x, cy: B.y, r: 20, fill: RED });
+  const people = drawPeople("ready", "trap-people"), crowd = drawPeople("normal", "normal-people");
+  for (const s of ["greedy", "flow", "normal"]) $("name-" + s).textContent = S[s].context;
+
+  const tl = gsap.timeline({ paused: true });
+
+  // One camera over one map. `normal` sits under `trap` at its true position and scale.
+  const k = 2 ** (S.ready.zoom - S.normal.zoom), [tx, ty] = S.ready.campus, [nx, ny] = S.normal.campus;
+  gsap.set("#normal", { x: tx - k * nx, y: ty - k * ny, scale: k });
+  const look = (x, y, z) => ({ scale: z, x: W / 2 - x * z, y: H / 2 - y * z });
+  const HOME = { scale: 1, x: 0, y: 0 }, WIDE = { scale: 1 / k, x: nx - tx / k, y: ny - ty / k };
+  // Interpolate the zoom by ratio, so the move feels even at every scale.
+  const camera = (from, to, at, duration, ease) => {
+    const pin = (a, b) => (a.scale === b.scale ? 0 : (b.x * a.scale - a.x * b.scale) / (a.scale - b.scale));
+    const pinY = (a, b) => (b.y * a.scale - a.y * b.scale) / (a.scale - b.scale);
+    const px = pin(from, to), py = pinY(from, to);                  // the point that stays still on screen
+    const mx = (px - from.x) / from.scale, my = (py - from.y) / from.scale, o = { p: 0 };
+    tl.fromTo(o, { p: 0 }, { p: 1, duration, ease, immediateRender: false, onUpdate() {
+      const z = from.scale * (to.scale / from.scale) ** o.p;
+      gsap.set("#cam", { scale: z, x: px - mx * z, y: py - my * z });
+    } }, at);
+  };
+  gsap.set("#cam", HOME);
+
+  const swap = (from, to, at) => {                                  // strip and window title, together
+    for (const part of ["strip-", "name-"]) {
+      tl.to("#" + part + from, { opacity: 0, duration: 0.22, ease: "power2.out" }, at);
+      tl.fromTo("#" + part + to, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, at + 0.1);
+    }
+  };
+  const say = (id, at, until) => {
+    tl.fromTo(id, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.9, ease: "expo.out", immediateRender: false }, at);
+    tl.to(id, { opacity: 0, duration: 0.3, ease: "power2.out" }, until);
+  };
+  const draw = (path, at, duration) => {
+    tl.set(path, { opacity: 1 }, at);
+    tl.fromTo(path, { drawSVG: "0% 0%" }, { drawSVG: "0% 100%", duration, ease: "power3.inOut" }, at);
+  };
+  gsap.set([".caption", "#strip-greedy", "#strip-flow", "#strip-normal", "#name-greedy", "#name-flow", "#name-normal",
+    greedy, flow, normal, crowd, halo, "#normal-star"], { opacity: 0 });
+
+  // 1. Greedy
+  swap("ready", "greedy", 0.5);
+  draw(greedy[0], 0.5, 1.3);
+  tl.to(people[lost], { attr: { fill: RED }, duration: 0.3, ease: "power2.out" }, 1.45);
+  tl.fromTo(halo, { opacity: 0, scale: 0.9, svgOrigin: `${B.x} ${B.y}` }, { opacity: 0.22, scale: 1, duration: 0.8, ease: "expo.out" }, 1.45);
+  say("#cap-greedy", 1.5, 4.35);
+  const CLOSE = look(B.x + 70, B.y + 12, 1.55), BOTH = look(610, 352, 1.14);
+  camera(HOME, CLOSE, 1.45, 2.1, "power3.inOut");
+
+  // 2. Min-cost flow
+  swap("greedy", "flow", 4.45);
+  tl.to(greedy[0], { opacity: 0, duration: 0.3, ease: "power2.out" }, 4.45);
+  camera(CLOSE, BOTH, 4.45, 1.5, "power3.inOut");
+  draw(flow[0], 4.75, 1.5);
+  tl.to(people[lost], { attr: { fill: ORANGE }, duration: 0.3, ease: "power2.out" }, 5.4);
+  tl.to(halo, { opacity: 0, duration: 0.3, ease: "power2.out" }, 5.4);
+  draw(flow[1], 5.1, 1.7);
+  say("#cap-flow", 4.85, 8.05);
+
+  // 3. Normal: keep pulling back
+  tl.to([flow, people, "#trap-star"], { opacity: 0, duration: 0.3, ease: "power2.out" }, 8.1);
+  camera(BOTH, WIDE, 8.15, 1.5, "power3.inOut");
+  tl.to("#trap-map", { opacity: 0, duration: 0.5, ease: "power1.inOut" }, 8.65);
+  tl.to("#normal-star", { opacity: 1, duration: 0.4, ease: "power2.out" }, 9.1);
+  swap("flow", "normal", 9.2);
+  say("#cap-normal", 9.4, 12.75);
+  crowd.forEach((c, i) => tl.to(c, { opacity: 1, duration: 0.4, ease: "power2.out" }, 9.2 + 0.7 * Math.sqrt(i / crowd.length)));
+  normal.forEach((p, i) => draw(p, 9.5 + 1.0 * (i / normal.length) ** 0.8, 1.3));
+
+  // Back to the first frame
+  swap("normal", "ready", 12.8);
+  tl.to([normal, crowd, "#normal-star"], { opacity: 0, duration: 0.3, ease: "power2.out" }, 12.8);
+  camera(WIDE, HOME, 12.85, 1.05, "power3.inOut");
+  tl.to("#trap-map", { opacity: 1, duration: 0.4, ease: "power1.inOut" }, 13.2);
+  tl.to([people, "#trap-star"], { opacity: 1, duration: 0.3, ease: "power2.out" }, 13.6);
+  tl.set({}, {}, 14);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines.demo = tl;
+</script>
+</body>
+</html>

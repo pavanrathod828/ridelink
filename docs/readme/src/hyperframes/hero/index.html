@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- The README hero, 1600x520, 8 s. Rendered twice (theme = dark, light) by scripts/render_readme_media.sh.
+
+     Cast (lead, support, decoration, static):
+       routes    lead        draw toward campus, then leave the same way they travelled
+       subtitle  support     fades and rises 12 px
+       riders    support     light up at the moment their route reaches them
+       campus    decoration  one soft glow per arriving car
+       title, label, roads   static: the name never moves, so the loop has an anchor -->
+<html lang="en" data-composition-variables='[{"id":"theme","type":"enum","label":"Theme","default":"dark","options":[{"value":"dark","label":"Dark"},{"value":"light","label":"Light"}]}]'>
+<head>
+<meta charset="utf-8">
+<title>RideLink hero</title>
+<style>
+  @font-face { font-family: "Inter UI"; font-weight: 400; src: url("assets/fonts/Inter-Regular.ttf"); }
+  @font-face { font-family: "Inter UI"; font-weight: 600; src: url("assets/fonts/Inter-SemiBold.ttf"); }
+  html, body { margin: 0; }
+  #root { --bg: #0A0A0B; --text: #EDEDED; --muted: #8B8B93; --amber: #F5B83D; --road: .12;
+    position: relative; width: 1600px; height: 520px; overflow: hidden; background: var(--bg);
+    font-family: "Inter UI"; color: var(--text); -webkit-font-smoothing: antialiased; }
+  #root.light { --bg: #FFFFFF; --text: #0A0A0B; --muted: #6B6B73; --road: .16; }
+  #stage { position: absolute; inset: 0; background: var(--bg); }
+  #map { position: absolute; inset: 0; }
+  #copy { position: absolute; left: 88px; top: 0; bottom: 0; }
+  #label { position: absolute; top: 84px; left: 4px; font-size: 22px; line-height: 1; color: var(--muted); white-space: nowrap; }
+  #title { position: absolute; bottom: 148px; left: -5px; margin: 0; font-size: 136px; font-weight: 600; line-height: 1;
+    letter-spacing: -.02em; white-space: nowrap; }
+  #subtitle { position: absolute; bottom: 84px; left: 4px; margin: 0; font-size: 32px; line-height: 1.2;
+    letter-spacing: -.01em; color: var(--muted); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="hero" data-start="0" data-duration="8" data-width="1600" data-height="520">
+  <div id="stage">
+    <svg id="map" viewBox="0 0 1600 520" width="1600" height="520" fill="none" data-layout-ignore>
+      <defs>
+        <radialGradient id="fade" gradientUnits="userSpaceOnUse" cx="1190" cy="262" r="600" gradientTransform="translate(0 52) scale(1 .8)">
+          <stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+        </radialGradient>
+        <mask id="edge" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="520"><rect width="1600" height="520" fill="url(#fade)"/></mask>
+        <radialGradient id="halo"><stop offset="0" stop-color="#F5B83D" stop-opacity=".95"/><stop offset=".18" stop-color="#F5B83D" stop-opacity=".6"/><stop offset=".4" stop-color="#F5B83D" stop-opacity=".26"/><stop offset=".65" stop-color="#F5B83D" stop-opacity=".08"/><stop offset=".85" stop-color="#F5B83D" stop-opacity=".015"/><stop offset="1" stop-color="#F5B83D" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path id="roads" mask="url(#edge)" stroke="var(--text)" stroke-opacity="var(--road)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle id="glow" r="140" fill="url(#halo)"/>
+      <g id="routes" stroke="#F5B83D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></g>
+      <g id="marks"></g>
+      <circle id="campus" r="8.500" fill="#F5B83D" stroke="var(--bg)" stroke-width="4"/>
+    </svg>
+    <div id="copy">
+      <div id="label">CECS 427 · CSULB</div>
+      <h1 id="title">RideLink</h1>
+      <p id="subtitle">Carpool matching on a real road network</p>
+    </div>
+  </div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/DrawSVGPlugin.min.js"></script>
+<script src="assets/hero.js"></script>
+<script>
+  gsap.registerPlugin(DrawSVGPlugin);
+  const vars = window.__hyperframes ? window.__hyperframes.getVariables() : {};
+  document.getElementById("root").classList.toggle("light", vars.theme === "light");
+
+  const NS = "http://www.w3.org/2000/svg", $ = (id) => document.getElementById(id);
+  const add = (parent, tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    return $(parent).appendChild(el);
+  };
+  const [cx, cy] = HERO.campus;
+  $("roads").setAttribute("d", HERO.roads);
+  for (const id of ["glow", "campus"]) { $(id).setAttribute("cx", cx); $(id).setAttribute("cy", cy); }
+
+  const tl = gsap.timeline({ paused: true });
+  const glowRest = vars.theme === "light" ? 0.22 : 0.16, glowPeak = vars.theme === "light" ? 0.62 : 0.55;
+  gsap.set("#glow", { opacity: glowRest });
+
+  tl.fromTo("#subtitle", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out" }, 0.25);
+
+  // When does this ease reach `p`? Riders light up exactly as the line arrives.
+  const timeAt = (ease, p) => {
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; ease(m) < p ? (lo = m) : (hi = m); }
+    return lo;
+  };
+  const DRAW = "power3.inOut", draw = gsap.parseEase(DRAW), LEAVE = 6.35;
+  const starts = [0.45, 0.8, 1.3];                       // gaps grow: a wave, not a metronome
+  let last = 0;
+
+  for (const [x, y] of HERO.waiting) add("marks", "circle", { cx: x, cy: y, r: 5, fill: "var(--muted)" });
+  HERO.routes.forEach((r, i) => {
+    const line = add("routes", "path", { d: r.d });
+    const start = starts[i], dur = 2.3 + 1.0 * (r.length / HERO.routes[0].length);
+    gsap.set(line, { opacity: 0 });
+    tl.fromTo(line, { drawSVG: "0% 0%" }, { drawSVG: "0% 100%", duration: dur, ease: DRAW }, start);
+    tl.to(line, { drawSVG: "100% 100%", duration: 1.15, ease: DRAW }, LEAVE + i * 0.08);
+    tl.set(line, { opacity: 0 }, LEAVE + i * 0.08 + 1.15);
+    tl.set(line, { opacity: 1 }, start);
+    add("marks", "circle", { cx: r.start[0], cy: r.start[1], r: 5.5, fill: "var(--bg)", stroke: "var(--text)", "stroke-width": 2 });
+    for (const s of r.stops) {
+      add("marks", "circle", { cx: s.x, cy: s.y, r: 5, fill: "var(--muted)" });
+      const lit = add("marks", "g", { opacity: 0 });
+      lit.innerHTML = `<circle cx="${s.x}" cy="${s.y}" r="15" fill="#F5B83D" opacity=".2"/><circle cx="${s.x}" cy="${s.y}" r="6.5" fill="#F5B83D" stroke="var(--bg)" stroke-width="2"/>`;
+      const on = start + dur * timeAt(draw, s.at), off = LEAVE + i * 0.08 + 1.15 * timeAt(draw, s.at);
+      tl.fromTo(lit, { opacity: 0, scale: 0.9, svgOrigin: `${s.x} ${s.y}` }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, on);
+      tl.to(lit, { opacity: 0, duration: 0.3, ease: "power2.out" }, off);
+    }
+    // The car arrives: one soft pulse.
+    const at = start + dur * timeAt(draw, 0.985);
+    tl.to("#glow", { opacity: glowPeak, duration: 0.35, ease: "power2.out", overwrite: "auto" }, at);
+    tl.to("#glow", { opacity: glowRest + 0.12, duration: 1.1, ease: "power2.inOut", overwrite: "auto" }, at + 0.35);
+    last = Math.max(last, at);
+  });
+  tl.to("#glow", { opacity: glowRest, duration: 0.6, ease: "power2.inOut" }, 7.2);
+  tl.to("#subtitle", { opacity: 0, duration: 0.45, ease: "power2.out" }, 7.25);
+  tl.set({}, {}, 8);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines.hero = tl;
+</script>
+</body>
+</html>
