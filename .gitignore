@@ -19,3 +19,14 @@ npm-debug.log*
 
 # OSMnx cache (raw downloads; the compact data/roads.json IS committed)
 cache/
+
+# README animations: render-time tools and full-quality MP4s (scripts/render_readme_media.sh)
+deliverables-media/
+docs/readme/src/**/build/
+docs/readme/src/**/media/
+docs/readme/src/hyperframes/*/assets/
+docs/readme/src/hyperframes/*/.hyperframes/
+
+# Claude Code skills installed locally
+.claude/
+skills-lock.json

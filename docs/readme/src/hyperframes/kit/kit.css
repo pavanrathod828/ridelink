@@ -1,0 +1,16 @@
+/* One look for every film: Huashu Design's "Dark Hairline Terminal" specimen (near-black, 1 px lines, tight sans,
+   one accent mark) in RideLink's colors. The names are the HyperFrames catalog's tokens, so its blocks pick them up. */
+@font-face { font-family: "Inter UI"; font-weight: 400; src: url("fonts/Inter-Regular.ttf"); }
+@font-face { font-family: "Inter UI"; font-weight: 600; src: url("fonts/Inter-SemiBold.ttf"); }
+html, body { margin: 0; }
+#root {
+  --bg: #0A0A0B; --surface: #111113; --border: #26262B; --fg: #EDEDED; --muted: #8B8B93;
+  --brand: #F5B83D; --accent: #F5B83D; --accent-2: #F5B83D;
+  --greedy: #F97316; --flow: #10B981; --stable: #6366F1;
+  --font-display: "Inter UI"; --font-body: "Inter UI"; --font-mono: "Inter UI";
+  position: relative; overflow: hidden; background: var(--bg); color: var(--fg); font-family: "Inter UI";
+  -webkit-font-smoothing: antialiased;
+}
+#root.light { --bg: #FFFFFF; --surface: #FAFAFA; --border: #E6E6E9; --fg: #0A0A0B; --muted: #6B6B73; }
+/* The specimen's mark: a small accent square before a label. */
+.mark::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .6em; background: var(--brand); vertical-align: .1em; }

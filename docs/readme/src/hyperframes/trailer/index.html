@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- The presentation trailer, 1920x1080, 76.65 s. Clips, names and topics come from talk_clips.py; the voices are the originals.
+
+     Catalog parts: titlecard-lockup (intro, mounted), cta-close (outro, mounted), lt-dark-card (the name cards, merged:
+     it has fixed text and one use per film, so its markup and timing are repeated here per speaker), fade-through
+     (the joins, merged; its wash is the window's own dark surface).
+
+     Cast: the recording leads; the name card answers each join; the progress line supports. Window and stage: static. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RideLink presentation trailer</title>
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+  #root { width: 1920px; height: 1080px; }
+  #stage { position: absolute; inset: 0; background: radial-gradient(1300px 800px at 50% 42%, #1A1A1E, var(--bg) 100%); }
+  #window { position: absolute; left: 160px; top: 50px; width: 1600px; height: 900px; overflow: hidden; border-radius: 16px; background: var(--surface); }
+  #window video { position: absolute; inset: 0; width: 1600px; height: 900px; object-fit: cover; }
+  #rim { position: absolute; left: 160px; top: 50px; width: 1600px; height: 900px; box-sizing: border-box; border: 1px solid #34343B; border-radius: 16px; }
+  .lt { position: absolute; left: 148px; top: 838px; opacity: 0; }
+  /* wide enough to cover the slide's own name pill; the app in clip 4 has none, and its legend must stay readable */
+  .lt-card { min-width: 512px; padding: 24px 36px 24px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 13px; background: var(--surface); border: 1px solid #34343B; border-radius: 14px; box-shadow: 0 18px 50px rgba(0, 0, 0, .4); }
+  .lt:nth-child(4) .lt-card { min-width: 0; }
+  .lt-name { font-size: 46px; font-weight: 600; line-height: 1.05; letter-spacing: -.02em; white-space: nowrap; }
+  .lt-underline { height: 3px; background: var(--brand); border-radius: 2px; transform-origin: 0 50%; }
+  .lt-role { font-size: 28px; line-height: 1.2; letter-spacing: -.01em; color: #A6A6AE; white-space: nowrap; }
+  #progress { position: absolute; right: 160px; top: 1010px; display: flex; gap: 10px; }
+  #progress i { width: 72px; height: 3px; border-radius: 2px; background: #2E2E34; overflow: hidden; }
+  #progress b { display: block; height: 100%; background: var(--brand); transform: scaleX(0); transform-origin: 0 50%; }
+  .card { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="trailer" data-start="0" data-duration="76.65" data-width="1920" data-height="1080">
+  <div id="stage"></div>
+  <div id="window">
+    <video id="clip0" class="clip" src="assets/clip0.mp4" data-start="3.2" data-duration="10.1" data-track-index="1" muted playsinline></video>
+    <video id="clip1" class="clip" src="assets/clip1.mp4" data-start="13.5" data-duration="14.65" data-track-index="2" muted playsinline></video>
+    <video id="clip2" class="clip" src="assets/clip2.mp4" data-start="28.35" data-duration="9.82" data-track-index="1" muted playsinline></video>
+    <video id="clip3" class="clip" src="assets/clip3.mp4" data-start="38.37" data-duration="10.06" data-track-index="2" muted playsinline></video>
+    <video id="clip4" class="clip" src="assets/clip4.mp4" data-start="48.63" data-duration="9.42" data-track-index="1" muted playsinline></video>
+    <video id="clip5" class="clip" src="assets/clip5.mp4" data-start="58.25" data-duration="14.0" data-track-index="2" muted playsinline></video>
+  </div>
+  <div id="rim"></div>
+  <div id="names"></div>
+  <div id="progress"></div>
+  <audio id="voice0" src="assets/clip0.wav" data-start="3.2" data-duration="10.1" data-track-index="4"></audio>
+  <audio id="voice1" src="assets/clip1.wav" data-start="13.5" data-duration="14.65" data-track-index="5"></audio>
+  <audio id="voice2" src="assets/clip2.wav" data-start="28.35" data-duration="9.82" data-track-index="4"></audio>
+  <audio id="voice3" src="assets/clip3.wav" data-start="38.37" data-duration="10.06" data-track-index="5"></audio>
+  <audio id="voice4" src="assets/clip4.wav" data-start="48.63" data-duration="9.42" data-track-index="4"></audio>
+  <audio id="voice5" src="assets/clip5.wav" data-start="58.25" data-duration="14.0" data-track-index="5"></audio>
+  <div id="intro" class="card" data-composition-id="titlecard-lockup" data-composition-src="compositions/titlecard-lockup.html"
+       data-variable-values='{"kicker":"CECS 427 class presentation","wordmark":"RideLink","label":"Carpool matching on a real road network","exit":"fade"}'
+       data-start="0" data-duration="3.4" data-track-index="7" data-width="1920" data-height="1080"></div>
+  <div id="outro" class="card" data-composition-id="cta-close" data-composition-src="compositions/cta-close.html"
+       data-variable-values='{"action_line":"Watch the full 20-min talk","button_label":"github.com/pavanrathod828/ridelink"}'
+       data-start="72.45" data-duration="4.2" data-track-index="7" data-width="1920" data-height="1080"></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/talk.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id), tl = gsap.timeline({ paused: true }), OUTRO = 72.45;
+  TALK.forEach((c, i) => {
+    const v = $("clip" + i), at = +v.dataset.start, end = at + c.length;
+    if (Math.abs(+v.dataset.duration - c.length) > 0.001) throw new Error(`clip ${i}: index.html and talk_clips.py disagree on its length`);
+    $("progress").insertAdjacentHTML("beforeend", "<i><b></b></i>");
+    $("names").insertAdjacentHTML("beforeend", `<div class="lt"><div class="lt-card"><div class="lt-name">${c.name}</div><div class="lt-underline"></div><div class="lt-role">${c.topic}</div></div></div>`);
+    const lt = $("names").lastChild, [name, rule, role] = lt.firstChild.children;
+
+    // ---- fade-through (catalog): out to the wash, then in; a little blur hides the cut
+    tl.fromTo(v, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, at);
+    tl.to(v, { opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power2.inOut" }, end - 0.3);
+
+    // ---- lt-dark-card (catalog): card, name, underline, role
+    const t = at + 0.3;
+    tl.fromTo(lt, { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, t);
+    tl.fromTo(name, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "expo.out" }, t + 0.12);
+    tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, t + 0.24);
+    tl.fromTo(role, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, t + 0.34);
+    tl.to(lt, { opacity: 0, duration: 0.25, ease: "power2.out" }, end - 0.35);
+
+    tl.to($("progress").children[i].firstChild, { scaleX: 1, duration: c.length, ease: "none" }, at);
+  });
+  tl.fromTo("#outro", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" }, OUTRO);
+  tl.set({}, {}, 76.65);
+  window.__timelines = window.__timelines || {};
+  window.__timelines.trailer = tl;
+</script>
+</body>
+</html>

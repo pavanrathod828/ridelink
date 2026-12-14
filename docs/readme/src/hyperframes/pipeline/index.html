@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- The pipeline film, 1600x560, 12 s loop: the app's four stages as four lit plates on one line.
+
+     Direction: Lemo-Opuscar's "Isometric Infographic" (true isometric plates, one thought per plate, a line always
+     runs ahead of the camera), in RideLink's dark kit. Its MIT engine (assets/lemo-iso.js) does the projection and the
+     solids. Data: pipeline_data.py runs the real app on the `normal` scenario.
+
+     Catalog part: count-up (the counters; here one clock drives the number and the drawing, so they always agree).
+
+     Cast: the camera leads; each plate's drawing answers; the counter, then the caption, support. Grid and slabs: static. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RideLink pipeline</title>
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+  #root { width: 1600px; height: 560px; }
+  #stage { position: absolute; inset: 0; background: radial-gradient(900px 480px at 62% 42%, #17171A, var(--bg) 100%); }
+  #film { position: absolute; inset: 0; width: 1600px; height: 560px; }
+  #fade { position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 24%, color-mix(in srgb, var(--bg) 0%, transparent) 50%); opacity: 0; }
+  #label { position: absolute; left: 88px; top: 64px; font-size: 24px; line-height: 1; color: var(--muted); white-space: nowrap; }
+  .name { position: absolute; top: 414px; width: 380px; margin-left: -190px; text-align: center; white-space: nowrap; }
+  .name b { display: block; font-weight: 600; font-size: 30px; line-height: 1.2; letter-spacing: -.02em; }
+  .name span { display: block; margin-top: 6px; font-size: 26px; line-height: 1.2; letter-spacing: -.01em; color: var(--muted); }
+  .hud { position: absolute; left: 88px; top: 150px; opacity: 0; white-space: nowrap; }
+  .hud .step { font-size: 24px; line-height: 1; color: var(--muted); }
+  .hud h2 { margin: 26px 0 0; font-weight: 600; font-size: 46px; line-height: 1.1; letter-spacing: -.02em; }
+  .hud .num { margin-top: 18px; font-weight: 600; font-size: 116px; line-height: 1; letter-spacing: -.045em; font-feature-settings: "tnum"; color: var(--brand); }
+  .hud .cap { margin-top: 14px; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; color: var(--muted); }
+  #edge { position: absolute; inset: 0; border: 1px solid var(--border); border-radius: 20px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="pipeline" data-start="0" data-duration="12" data-width="1600" data-height="560">
+  <div id="stage"></div>
+  <canvas id="film" width="1600" height="560"></canvas>
+  <div id="fade"></div>
+  <div id="label" class="mark">How one run works, on the normal scenario</div>
+  <div id="names"></div>
+  <div id="huds"></div>
+  <div id="edge"></div>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/pipeline.js"></script>
+<script type="module">
+  import { Iso, clamp, seg, eo, C30 } from "./assets/lemo-iso.js";
+
+  const D = window.PIPELINE, $ = (id) => document.getElementById(id), fmt = (n) => Math.round(n).toLocaleString("en-US");
+  const FG = (a) => `rgba(237,237,237,${a})`, AMBER = (a) => `rgba(245,184,61,${a})`;
+  const g = $("film").getContext("2d"), iso = new Iso(g, 1600, 560);
+  const STEP = 11.2, TOP = 0.5, at = (i) => [STEP * i, -STEP * i];        // the plates run straight to the right on screen
+  const WIDE = { i: 1.5, k: 20, dx: 0, dy: -24 }, CLOSE = { k: 46, dx: 250, dy: 4 };
+
+  const stages = [
+    { name: "Shortest paths", wide: `${fmt(D.nodes.length)} intersections`, cap: "intersections timed to campus",
+      count: (p) => { let n = 0; while (n < D.nodes.length && D.nodes[n] <= p) n++; return fmt(n); } },
+    { name: "Build graph B", wide: `${fmt(D.pairs.length)} compatible pairs`, cap: "compatible pairs", count: (p) => fmt(D.pairs.length * p) },
+    { name: "Match", wide: `${D.matched.length} of ${D.riders} riders`, cap: "riders matched", count: (p) => `${Math.floor(D.matched.length * p + 1e-6)}/${D.riders}` },
+    { name: "Route repair", wide: `${D.routes.length} of ${D.routes.length} routes pass`, cap: "routes pass the check", count: (p) => `${Math.floor(D.routes.length * p + 1e-6)}/${D.routes.length}` },
+  ];
+  stages.forEach((s, i) => {
+    $("names").insertAdjacentHTML("beforeend", `<div class="name" style="left:${800 + (i - 1.5) * STEP * 2 * C30 * WIDE.k}px"><b>${s.name}</b><span>${s.wide}</span></div>`);
+    $("huds").insertAdjacentHTML("beforeend", `<div class="hud"><div class="step mark">Stage ${i + 1} of 4</div><h2>${s.name}</h2><div class="num"></div><div class="cap">${s.cap}</div></div>`);
+  });
+  const huds = [...document.querySelectorAll(".hud")], nums = huds.map((h) => h.querySelector(".num"));
+
+  // ---- geometry, prepared once
+  const BINS = 90, all = new Path2D(), bins = Array.from({ length: BINS }, () => new Path2D());
+  for (const [a, b, c, d, t] of D.roads) for (const p of [all, bins[Math.min(BINS - 1, Math.floor(t * BINS))]]) { p.moveTo(a, b); p.lineTo(c, d); }
+  const driver = (i) => [-3.9, -4.1 + 8.2 * i / (D.drivers - 1)], rider = (i) => [3.9, -4.25 + 8.5 * i / (D.riders - 1)];
+  const fans = Array.from({ length: D.drivers }, () => new Path2D());       // one path per driver, so overlaps add up
+  for (const [d, r] of D.pairs) { fans[d].moveTo(...driver(d)); fans[d].lineTo(...rider(r)); }
+  const routes = D.routes.map((pts) => {
+    const path = new Path2D(); let L = 0;
+    pts.forEach(([x, y], i) => { i ? path.lineTo(x, y) : path.moveTo(x, y); if (i) L += Math.hypot(x - pts[i - 1][0], y - pts[i - 1][1]); });
+    return { path, L };
+  });
+  const grid = new Path2D();
+  for (let v = -60; v <= 100; v += 2.8) { grid.moveTo(v, -100); grid.lineTo(v, 60); grid.moveTo(-60, v - 40); grid.lineTo(100, v - 40); }
+
+  // ---- the state every tween writes to; draw() is a pure function of it
+  const cam = { ...WIDE }, on = [1, 1, 1, 1].map((p) => ({ p, lit: 1 })), link = [1, 1, 1].map((p) => ({ p, lit: 1 }));
+
+  // Draw flat on a plate: the plate's own axes become the canvas axes.
+  const flat = (i, z, fn) => {
+    const [x, y] = iso.P(...at(i), z), k = iso.cam.k, [tx, ty] = [cam.dx, cam.dy];
+    g.save(); g.setTransform(C30 * k, 0.5 * k, -C30 * k, 0.5 * k, x + tx, y + ty); g.lineCap = g.lineJoin = "round"; fn(1 / k); g.restore();
+  };
+  const line = (path, w, style) => { g.lineWidth = w; g.strokeStyle = style; g.stroke(path); };
+  const near = () => seg(cam.k, WIDE.k, CLOSE.k);
+  const glow = ([x, y], r, a) => { const h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, AMBER(a)); h.addColorStop(0.4, AMBER(a * 0.35)); h.addColorStop(1, AMBER(0)); g.fillStyle = h; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+  const SLAB = ["#131316", "#0E0E10", "#0B0B0D"], NEUTRAL = ["#A6A6AE", "#6E6E77", "#4C4C54"], LIT = ["#F5B83D", "#C4902A", "#8F681C"];
+  const block = (i, [x, y], s, h, t3) => { const [X, Y] = at(i); iso.box(X + x - s / 2, Y + y - s / 2, TOP, s, s, h, t3, { cull: false }); };
+
+  const plate = [
+    ({ p, lit }) => {
+      flat(0, TOP, (px) => {
+        line(all, px * 1.1, FG(0.10 + 0.06 * near()));
+        const f = p * BINS;
+        for (let b = 0; b < BINS && b < f; b++) {                         // bright where the search is now, calm behind it
+          const age = f - b, hot = p < 1 ? Math.exp(-age / 5) : 0, a = clamp(age) * lit * (0.42 + 0.1 * near() + 0.5 * hot);
+          line(bins[b], px * (1.15 + 1.1 * hot), AMBER(a));
+        }
+        glow(D.campus, 1.5, 0.5 * lit);
+      });
+      block(0, D.campus, 0.34, 0.5, LIT);
+    },
+    ({ p, lit }) => {
+      const reach = p * (D.drivers + 5);
+      flat(1, TOP, (px) => {
+        if (p >= 1) for (const f of fans) line(f, px * 0.9, FG(0.075 * lit * (0.55 + 0.45 * near())));
+        else D.pairs.forEach(([d, r]) => {
+          const q = eo(clamp((reach - d) / 5)); if (q <= 0) return;
+          const [x, y] = driver(d), [X, Y] = rider(r), fresh = 1 - clamp((reach - d - 2) / 4);
+          g.beginPath(); g.moveTo(x, y); g.lineTo(x + (X - x) * q, y + (Y - y) * q); g.lineWidth = px * 0.9;
+          g.strokeStyle = fresh > 0 ? AMBER(0.075 + 0.16 * fresh) : FG(0.075); g.stroke();
+        });
+      });
+      for (let d = 0; d < D.drivers; d++) block(1, driver(d), 0.17, 0.34, p < 1 && reach > d && reach < d + 5 ? LIT : NEUTRAL);
+      for (let r = 0; r < D.riders; r++) block(1, rider(r), 0.09, 0.2, NEUTRAL);
+    },
+    ({ p, lit }) => {
+      const n = p * D.matched.length, got = new Map();
+      flat(2, TOP, (px) => {
+        for (const f of fans) line(f, px * 0.9, FG(0.02));
+        D.matched.forEach(([d, r], j) => {
+          const q = p >= 1 ? 1 : eo(clamp((n - j) / 6 + 1 / 6)); if (n <= j || q <= 0) return;
+          const [x, y] = driver(d), [X, Y] = rider(r);
+          g.beginPath(); g.moveTo(x, y); g.lineTo(x + (X - x) * q, y + (Y - y) * q);
+          g.lineWidth = px * 5; g.strokeStyle = AMBER(0.1 * lit); g.stroke(); g.lineWidth = px * 1.5; g.strokeStyle = AMBER(0.85 * lit); g.stroke();
+          got.set(r, lit);
+        });
+      });
+      for (let d = 0; d < D.drivers; d++) block(2, driver(d), 0.17, 0.34, NEUTRAL);
+      for (let r = 0; r < D.riders; r++) block(2, rider(r), 0.1, 0.2 + 0.18 * (got.get(r) || 0), got.get(r) > 0.5 ? LIT : NEUTRAL);
+    },
+    ({ p, lit }) => {
+      const n = p * (routes.length + 6);
+      flat(3, TOP, (px) => {
+        line(all, px * 1.1, FG(0.07 + 0.04 * near()));
+        glow(D.campus, 1.9, (0.25 + 0.3 * p) * lit);
+        routes.forEach(({ path, L }, j) => {
+          const q = eo(clamp((n - j) / 7)); if (q <= 0) return;
+          g.setLineDash([L * q, L + 1]); line(path, px * 8, AMBER(0.1 * lit)); line(path, px * 2.4, AMBER(0.95 * lit)); g.setLineDash([]);
+        });
+      });
+      D.routes.forEach((pts) => block(3, pts[0], 0.13, 0.22, NEUTRAL));
+      block(3, D.campus, 0.34, 0.5, LIT);
+    },
+  ];
+
+  function draw() {
+    iso.cam = { x: at(cam.i)[0], y: at(cam.i)[1], z: 0, k: cam.k };
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 1600, 560);
+    flat(0, -0.02, (px) => line(grid, px, FG(0.035)));
+    for (let i = 0; i < 4; i++) {
+      g.setTransform(1, 0, 0, 1, cam.dx, cam.dy);
+      const [X, Y] = at(i);
+      iso.box(X - 5, Y - 5, 0, 10, 10, TOP, SLAB, { cull: false }); iso.flush();
+      flat(i, TOP, (px) => { g.lineWidth = px * 1.2; g.strokeStyle = "#34343B"; g.strokeRect(-5, -5, 10, 10); });
+      plate[i](on[i]);
+      g.setTransform(1, 0, 0, 1, cam.dx, cam.dy); iso.flush();
+    }
+    link.forEach(({ p, lit }, i) => flat(i, TOP, (px) => {                 // the line that runs ahead of the camera
+      const a = 5, b = STEP - 5, to = a + (b - a) * p;
+      g.setLineDash([]); g.lineWidth = px * 2; g.strokeStyle = "#34343B"; g.beginPath(); g.moveTo(a, -a); g.lineTo(b, -b); g.stroke();
+      if (p > 0) { g.lineWidth = px * 4; g.strokeStyle = AMBER(lit); g.beginPath(); g.moveTo(a, -a); g.lineTo(to, -to); g.stroke(); }
+    }));
+    nums.forEach((el, i) => { const s = stages[i].count(on[i].p); if (el.textContent !== s) el.textContent = s; });
+  }
+
+  // ---- the film
+  const tl = gsap.timeline({ paused: true, onUpdate: draw }), MOVE = "power3.inOut";
+  // Work starts as the camera settles: [arrive, work, length, leave]
+  const beats = [[0.8, 1.6, 1.6, 3.4], [3.4, 4.05, 1.4, 5.7], [5.7, 6.35, 1.4, 8.0], [8.0, 8.65, 1.15, 10.0]];
+
+  tl.to("#names, #label", { opacity: 0, duration: 0.3, ease: "power2.out" }, 0.85);
+  tl.to([...on, ...link], { lit: 0, duration: 0.6, ease: "power2.inOut" }, 0.8);
+  tl.set([...on, ...link], { p: 0, lit: 1 }, 1.45);
+  tl.to("#fade", { opacity: 1, duration: 0.9, ease: MOVE }, 0.85);
+
+  beats.forEach(([arrive, work, len, leave], i) => {
+    const [step, title, num, cap] = huds[i].children, dur = i ? 1.05 : 1.2;
+    tl.to(cam, { i, dx: CLOSE.dx, dy: CLOSE.dy, duration: dur, ease: MOVE }, arrive);
+    if (i) {                                                              // a short breath out, mid-travel
+      tl.to(cam, { k: CLOSE.k - 7, duration: dur / 2, ease: "power2.inOut" }, arrive);
+      tl.to(cam, { k: CLOSE.k, duration: dur / 2, ease: "power2.inOut" }, arrive + dur / 2);
+      tl.to(link[i - 1], { p: 1, duration: 0.45, ease: "power2.inOut" }, arrive - 0.12);
+    } else tl.to(cam, { k: CLOSE.k, duration: dur, ease: MOVE }, arrive);
+    tl.to(on[i], { p: 1, duration: len, ease: "power2.inOut" }, work);
+
+    const enter = arrive + dur * 0.5;
+    tl.set(huds[i], { opacity: 1 }, enter);
+    [[title, 0, 18], [num, 0.07, 18], [step, 0.12, 8], [cap, 0.16, 8]].forEach(([el, wait, y]) =>
+      tl.fromTo(el, { opacity: 0, y }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, enter + wait));
+    tl.to(huds[i], { opacity: 0, duration: 0.22, ease: "power2.out" }, leave + 0.05);
+  });
+
+  tl.to(cam, { ...WIDE, duration: 1.15, ease: MOVE }, 10);
+  tl.to("#fade", { opacity: 0, duration: 0.7, ease: MOVE }, 10.05);
+  tl.to("#names, #label", { opacity: 1, duration: 0.4, ease: "power2.out" }, 10.75);
+  tl.set({}, {}, 12);
+
+  draw();
+  window.__timelines = window.__timelines || {};
+  window.__timelines.pipeline = tl;
+</script>
+</body>
+</html>
